@@ -4,8 +4,7 @@ import { wa } from "@/lib/data";
 
 export const metadata = {
   title: "About Us",
-  description:
-    "Know more about meSothing and its real estate vision in Jaipur."
+  description: "Know more about meSothing and its real estate vision in Jaipur."
 };
 
 export default function AboutPage() {
@@ -41,26 +40,24 @@ export default function AboutPage() {
             explore suitable real estate opportunities with
             clear information and a customer-first approach.
           </p>
-          <a href={wa("Hello Anudesh, I would like to know more about meSothing.")}
-            className="btn inline-block">
+          <a
+            href={wa("Hello Anudesh, I would like to know more about meSothing.")}
+            className="btn inline-block"
+          >
             Connect with Anudesh
           </a>
         </div>
 
-        
-<div className="rounded-2xl border border-gold/30 p-6 text-center space-y-4">
-  <img
-    src="/images/anudesh-saini.jpg"
-    alt="Anudesh Saini - Founder of meSothing"
-    className="w-full max-w-sm h-96 mx-auto rounded-2xl object-cover"
-  />
-  <h2 className="text-2xl font-bold">Anudesh Saini</h2>
-  <p className="text-gold">Founder – meSothing</p>
-  <p className="text-gray-500">
-    Your Wealth Creator Anudesh
-  </p>
-</div>
-
+        <div className="rounded-2xl border border-gold/30 p-6 text-center space-y-4">
+          <img
+            src="/images/anudesh-saini.jpg"
+            alt="Anudesh Saini - Founder of meSothing"
+            className="block w-full max-w-sm h-96 mx-auto rounded-2xl object-cover"
+          />
+          <h2 className="text-2xl font-bold">Anudesh Saini</h2>
+          <p className="text-gold">Founder – meSothing</p>
+          <p className="text-gray-500">Your Wealth Creator Anudesh</p>
+        </div>
       </section>
 
       <section className="text-center space-y-6 py-10">
