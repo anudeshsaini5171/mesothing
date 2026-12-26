@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import { wa } from "@/lib/data";
+import { Lead } from "@/components/Client";
 export const metadata = {
   title: "Contact Us | Highfly Real Estate - Anudesh Saini",
   description:
