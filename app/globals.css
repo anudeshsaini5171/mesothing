@@ -1,0 +1,8 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-ink text-neutral-100;font-family:Inter,"Noto Sans Devanagari",sans-serif}
+h1,h2,h3{font-family:"Playfair Display","Noto Sans Devanagari",serif}
+.wrap{@apply mx-auto max-w-6xl px-5}
+.btn{@apply inline-block bg-gold text-ink px-5 py-3 font-semibold transition hover:bg-white disabled:opacity-50}
+.input{@apply w-full bg-white text-ink px-3 py-3 border border-neutral-300}
+.rise{animation:rise .8s ease both}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion){*{animation:none!important;transition:none!important}}
