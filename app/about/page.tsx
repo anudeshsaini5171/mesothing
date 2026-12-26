@@ -47,14 +47,20 @@ export default function AboutPage() {
           </a>
         </div>
 
-        <div className="rounded-2xl border border-gold/30 p-10 text-center space-y-4">
-          <div className="text-6xl text-gold font-bold">A</div>
-          <h2 className="text-2xl font-bold">Anudesh Saini</h2>
-          <p className="text-gold">Founder – meSothing</p>
-          <p className="text-gray-500">
-            Your Wealth Creator Anudesh
-          </p>
-        </div>
+        
+<div className="rounded-2xl border border-gold/30 p-6 text-center space-y-4">
+  <img
+    src="/images/anudesh-saini.jpg"
+    alt="Anudesh Saini - Founder of meSothing"
+    className="w-full max-w-sm h-96 mx-auto rounded-2xl object-cover"
+  />
+  <h2 className="text-2xl font-bold">Anudesh Saini</h2>
+  <p className="text-gold">Founder – meSothing</p>
+  <p className="text-gray-500">
+    Your Wealth Creator Anudesh
+  </p>
+</div>
+
       </section>
 
       <section className="text-center space-y-6 py-10">
