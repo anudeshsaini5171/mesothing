@@ -8,7 +8,7 @@ export default function ManageDocuments(){
   useEffect(()=>{(async()=>{
     if(!db) return setOk(false);
     const {data}=await db.rpc("is_admin"); setOk(!!data);
-    if(data) setTowns((await db.from("properties").select("id,title").eq("type","township").order("title")).data??[]);
+    if(data) setTowns((await db.from("properties").select("id,title").order("title")).data??[]);
   })()},[]);
   async function load(id:string){
     if(!db||!id) return setDocs([]);
@@ -65,7 +65,7 @@ export default function ManageDocuments(){
     <h1 className="mb-4 text-3xl">Township Documents Management</h1>
     <select className="input max-w-md" aria-label="Township" value={town} disabled={busy} onChange={e=>{setTown(e.target.value);setEdit(null);setMsg("");load(e.target.value)}}>
       <option value="">Select Township</option>{towns.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</select>
-    {!towns.length&&<p className="mt-3">First add a property with type &quot;township&quot; under Properties.</p>}
+    {!towns.length&&<p className="mt-3">No projects found.</p>}
     <p role="status" className="my-3 text-gold">{msg}</p>
     {town&&<form key={edit?.id??"new"} onSubmit={save} className="grid gap-3 border border-gold/30 p-5 sm:grid-cols-2">
       <select name="category" className="input" aria-label="Category" defaultValue={edit?.category}>{CATEGORIES.map(c=><option key={c[0]} value={c[0]}>{c[1]}</option>)}</select>
