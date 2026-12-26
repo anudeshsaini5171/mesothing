@@ -11,7 +11,9 @@ export function Lead({hi,property=""}:{hi:boolean;property?:string}){
     e.preventDefault(); const form=e.currentTarget;
     if(!db) return setMsg(t("Form is not connected yet. Please use WhatsApp.","फ़ॉर्म अभी जुड़ा नहीं है। कृपया व्हाट्सऐप करें।"));
     setBusy(true);
-    const {error}=await db.from("leads").insert({...Object.fromEntries(new FormData(form)),property});
+    const data:Record<string,FormDataEntryValue>={};
+    new FormData(form).forEach((value,key)=>{data[key]=value;});
+    const {error}=await db.from("leads").insert({...data,property});
     setBusy(false);
     if(error) return setMsg(t("Could not send. Check your details and try again.","भेजा नहीं जा सका। विवरण जाँचकर दोबारा प्रयास करें।"));
     form.reset(); setMsg(t("Inquiry sent.","पूछताछ भेज दी गई।"));
