@@ -1,7 +1,21 @@
 
 import Link from "next/link";
 import { wa } from "@/lib/data";
-import { Lead } from "@/components/Client";
+export const metadata = {
+  title: "Contact Us | Highfly Real Estate - Anudesh Saini",
+  description:
+    "Contact Anudesh Saini at Highfly Real Estate for residential plots, commercial properties, investment opportunities and site visits in Jaipur.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    url: "/contact",
+    title: "Contact Us | Highfly Real Estate",
+    description:
+      "Connect with Anudesh Saini for property details and site visits in Jaipur.",
+    type: "website",
+  },
+};
 
 export default function ContactPage() {
   return (
