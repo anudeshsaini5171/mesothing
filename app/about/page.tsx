@@ -1,4 +1,5 @@
-
+export const metadata = {
+  export const dynamic = "force-dynamic";
 import Link from "next/link";
 import { wa } from "@/lib/data";
 
