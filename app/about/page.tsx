@@ -3,9 +3,19 @@ import Link from "next/link";
 import { wa } from "@/lib/data";
 
 export const metadata = {
-  title: "About Us",
+  title: "About Us | meSothing - Anudesh Saini",
   description:
-    "Know more about meSothing and its real estate vision in Jaipur."
+    "Know more about Anudesh Saini and meSothing, your trusted real estate destination for residential plots and commercial properties in Jaipur.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    url: "/about",
+    title: "About Us | meSothing",
+    description:
+      "Know more about Anudesh Saini and explore real estate opportunities in Jaipur.",
+    type: "website",
+  },
 };
 
 export default function AboutPage() {
