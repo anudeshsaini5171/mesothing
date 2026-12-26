@@ -1,9 +1,10 @@
 import "./globals.css";
 import Link from "next/link";
+import { SITE_URL } from "@/lib/site";
 import { getT } from "@/lib/i18n";
 import { wa } from "@/lib/data";
 import { Lang } from "@/components/Client";
-export const metadata={metadataBase:new URL(process.env.NEXT_PUBLIC_SITE_URL||"http://localhost:3000"),title:{default:"meSothing | Real Estate in Jaipur",template:"%s | meSothing"},description:"Residential plots, commercial properties, townships, flats and villas in Jaipur, Rajasthan."};
+export const metadata={metadataBase:new URL(SITE_URL),alternates:{canonical:"./"},openGraph:{url:"./",siteName:"meSothing",type:"website" as const},title:{default:"meSothing | Real Estate in Jaipur",template:"%s | meSothing"},description:"Residential plots, commercial properties, townships, flats and villas in Jaipur, Rajasthan."};
 export default async function Layout({children}:{children:React.ReactNode}){
   const {hi,t}=await getT();
   const nav=[["/",t("Home","होम")],["/properties",t("Properties","संपत्तियाँ")],["/residential-plots",t("Plots","प्लॉट")],["/commercial-properties",t("Commercial","व्यावसायिक")],["/townships",t("Townships","टाउनशिप")],["/township-documents",t("Documents","दस्तावेज़")],["/about",t("About","परिचय")],["/investment-guide",t("Guide","निवेश गाइड")],["/contact",t("Contact","संपर्क")]];

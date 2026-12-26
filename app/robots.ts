@@ -1,1 +1,2 @@
-export default function robots(){return {rules:{userAgent:"*",allow:"/",disallow:"/admin"},sitemap:`${process.env.NEXT_PUBLIC_SITE_URL||"http://localhost:3000"}/sitemap.xml`};}
+import { SITE_URL } from "@/lib/site";
+export default function robots(){return {rules:{userAgent:"*",allow:"/",disallow:"/admin"},sitemap:`${SITE_URL}/sitemap.xml`};}
