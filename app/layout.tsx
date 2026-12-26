@@ -6,7 +6,7 @@ import { Lang } from "@/components/Client";
 export const metadata={metadataBase:new URL(process.env.NEXT_PUBLIC_SITE_URL||"http://localhost:3000"),title:{default:"meSothing | Real Estate in Jaipur",template:"%s | meSothing"},description:"Residential plots, commercial properties, townships, flats and villas in Jaipur, Rajasthan."};
 export default async function Layout({children}:{children:React.ReactNode}){
   const {hi,t}=await getT();
-  const nav=[["/",t("Home","होम")],["/properties",t("Properties","संपत्तियाँ")],["/residential-plots",t("Plots","प्लॉट")],["/commercial-properties",t("Commercial","व्यावसायिक")],["/townships",t("Townships","टाउनशिप")],["/about",t("About","परिचय")],["/investment-guide",t("Guide","निवेश गाइड")],["/contact",t("Contact","संपर्क")]];
+  const nav=[["/",t("Home","होम")],["/properties",t("Properties","संपत्तियाँ")],["/residential-plots",t("Plots","प्लॉट")],["/commercial-properties",t("Commercial","व्यावसायिक")],["/townships",t("Townships","टाउनशिप")],["/township-documents",t("Documents","दस्तावेज़")],["/about",t("About","परिचय")],["/investment-guide",t("Guide","निवेश गाइड")],["/contact",t("Contact","संपर्क")]];
   return <html lang={hi?"hi":"en"}><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@500;700&family=Noto+Sans+Devanagari&display=swap"/></head><body>
     <header className="border-b border-gold/30"><nav className="wrap flex flex-wrap items-center gap-4 py-4 text-sm"><Link href="/" className="mr-auto text-2xl font-bold text-gold">meSothing</Link>{nav.map(([h,l])=><Link key={h} href={h} className="hover:text-gold">{l}</Link>)}<Lang hi={hi}/></nav></header>
     <main className="min-h-screen">{children}</main>
