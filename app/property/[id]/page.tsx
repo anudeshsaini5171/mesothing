@@ -5,7 +5,7 @@ import ProjectLocation from "@/components/ProjectLocation";
 import { Lead } from "@/components/Client";
 type P={params:Promise<{id:string}>};
 const find=async(p:P["params"])=>{const {id}=await p;return (await getProperties()).find(x=>x.id===id);};
-export async function generateMetadata({params}:P){const p=await find(params);return p?{title:p.title,description:p.description.slice(0,155),openGraph:{images:p.images.slice(0,1)}}:{};}
+export async function generateMetadata({params}:P){const p=await find(params);return p?{title:p.title,description:p.description.slice(0,155),openGraph:{url:"./",images:p.images.slice(0,1)}}:{};}
 export default async function Detail({params}:P){
   const p=await find(params); if(!p) notFound(); const {hi,t}=await getT();
   const yt=p.video_url?.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/)?.[1];
