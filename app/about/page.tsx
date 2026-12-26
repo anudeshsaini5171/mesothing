@@ -1,85 +1,42 @@
-export const metadata = {
-  export const dynamic = "force-dynamic";
-import Link from "next/link";
-import { wa } from "@/lib/data";
+import { getT } from "@/lib/i18n";
+
+const title = "About Anudesh Saini | Highfly Real Estate";
+const description = "Anudesh Saini is the founder of Highfly Real Estate, a premium real estate consultancy in Jaipur, Rajasthan.";
 
 export const metadata = {
-  title: "About Us",
-  description: "Know more about meSothing and its real estate vision in Jaipur."
+  title: { absolute: title },
+  description,
+  alternates: { canonical: "/about" },
+  openGraph: { title, description },
 };
 
-export default function AboutPage() {
+export default async function About() {
+  const { t } = await getT();
+  const details = [
+    [t("Brand Name", "ब्रांड का नाम"), "Highfly Real Estate"],
+    [t("Founder", "संस्थापक"), t("Anudesh Saini", "अनुदेश सैनी")],
+    [t("Tagline", "टैगलाइन"), "Your Wealth Creator Anudesh"],
+    [t("Location", "स्थान"), t("Jaipur, Rajasthan, India", "जयपुर, राजस्थान, भारत")],
+  ];
   return (
-    <main className="wrap py-12 space-y-16">
-
-      <section className="text-center space-y-5 py-12">
-        <p className="text-gold tracking-widest font-semibold">
-          ABOUT MESOTHING
-        </p>
-        <h1 className="text-4xl md:text-6xl font-bold">
-          Building Trust. Creating Wealth.
-        </h1>
-        <p className="text-lg max-w-2xl mx-auto text-gray-500">
-          Your trusted destination to explore residential plots,
-          commercial properties and real estate opportunities in Jaipur.
-        </p>
-      </section>
-
-      <section className="grid gap-10 md:grid-cols-2 items-center">
-        <div className="space-y-5">
-          <p className="text-gold font-semibold">MEET THE FOUNDER</p>
-          <h2 className="text-3xl font-bold">Anudesh Saini</h2>
-          <h3 className="text-xl text-gold">
-            Your Wealth Creator Anudesh
-          </h3>
-          <p className="text-gray-500 leading-8">
-            Welcome to meSothing, your real estate connection
-            in Jaipur, Rajasthan.
-          </p>
-          <p className="text-gray-500 leading-8">
-            Our vision is to help property buyers and investors
-            explore suitable real estate opportunities with
-            clear information and a customer-first approach.
-          </p>
-          <a
-            href={wa("Hello Anudesh, I would like to know more about meSothing.")}
-            className="btn inline-block"
-          >
-            Connect with Anudesh
-          </a>
+    <section className="wrap rise py-12 sm:py-20">
+      <p className="text-gold">Your Wealth Creator Anudesh</p>
+      <h1 className="mt-2 text-4xl sm:text-5xl">{t("About Anudesh Saini", "अनुदेश सैनी के बारे में")}</h1>
+      <div className="mt-8 grid gap-10 lg:grid-cols-5">
+        <div className="space-y-5 text-lg leading-relaxed text-neutral-300 lg:col-span-3">
+          <p>{t("Anudesh Saini is the founder of Highfly Real Estate, a premium real estate consultancy based in Jaipur, Rajasthan.", "अनुदेश सैनी Highfly Real Estate के संस्थापक हैं। यह जयपुर, राजस्थान स्थित एक प्रीमियम रियल एस्टेट कंसल्टेंसी है।")}</p>
+          <p>{t("Highfly Real Estate specializes in residential plots, commercial properties, premium townships, flats and villas.", "Highfly Real Estate आवासीय प्लॉट, व्यावसायिक संपत्ति, प्रीमियम टाउनशिप, फ़्लैट और विला में विशेषज्ञता रखती है।")}</p>
+          <p className="border-l-2 border-gold pl-5 text-white">{t("Our mission is to help people make smart property investment decisions and build long-term wealth through real estate.", "हमारा लक्ष्य लोगों को संपत्ति निवेश के समझदार निर्णय लेने और रियल एस्टेट से दीर्घकालिक संपत्ति बनाने में मदद करना है।")}</p>
         </div>
-
-        <div className="rounded-2xl border border-gold/30 p-6 text-center space-y-4">
-          <img
-            src="/images/anudesh-saini.jpg"
-            alt="Anudesh Saini - Founder of meSothing"
-            className="block w-full max-w-sm h-96 mx-auto rounded-2xl object-cover"
-          />
-          <h2 className="text-2xl font-bold">Anudesh Saini</h2>
-          <p className="text-gold">Founder – meSothing</p>
-          <p className="text-gray-500">Your Wealth Creator Anudesh</p>
-        </div>
-      </section>
-
-      <section className="text-center space-y-6 py-10">
-        <h2 className="text-3xl font-bold">Our Vision</h2>
-        <p className="max-w-3xl mx-auto text-gray-500 leading-8">
-          To make property discovery simpler by connecting
-          people with real estate opportunities and helping
-          them make informed property decisions.
-        </p>
-      </section>
-
-      <section className="rounded-2xl border border-gold/30 p-10 text-center space-y-5">
-        <h2 className="text-3xl font-bold">Let's Find Your Next Property</h2>
-        <p className="text-gray-500">
-          Connect with us for property details and site visits in Jaipur.
-        </p>
-        <Link href="/properties" className="btn inline-block">
-          Explore Properties
-        </Link>
-      </section>
-
-    </main>
+        <dl className="h-fit border border-gold/30 p-6 lg:col-span-2">
+          {details.map(([label, value]) => (
+            <div key={label} className="border-b border-gold/20 py-3 last:border-0">
+              <dt className="text-sm text-gold">{label}</dt>
+              <dd className="mt-1 text-xl">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
   );
 }
