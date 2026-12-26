@@ -11,7 +11,7 @@ export default async function Layout({children}:{children:React.ReactNode}){
   return <html lang={hi?"hi":"en"}><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@500;700&family=Noto+Sans+Devanagari&display=swap"/></head><body>
     <header className="border-b border-gold/30"><nav className="wrap flex flex-wrap items-center gap-4 py-4 text-sm"><Link href="/" className="mr-auto flex items-center gap-3">
   <img src="/logo.png" alt="Highfly Real Estate" className="h-12 w-auto object-contain" />
-  <span className="text-2xl font-bold text-gold">meSothing</span>
+  <span className="font-serif text-3xl font-bold tracking-wide text-gold">meSothing</span>
 </Link>{nav.map(([h,l])=><Link key={h} href={h} className="hover:text-gold">{l}</Link>)}<Lang hi={hi}/></nav></header>
     <main className="min-h-screen">{children}</main>
     <footer className="border-t border-gold/30 py-8"><div className="wrap"><p className="text-gold">Your Wealth Creator Anudesh</p><p>meSothing, Jaipur, Rajasthan, India</p></div></footer>
