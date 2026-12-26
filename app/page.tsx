@@ -4,7 +4,13 @@ import { getProperties } from "@/lib/data";
 import { Card } from "@/components/List";
 export default async function Home(){
   const {hi,t}=await getT(); const items=await getProperties();
-  return <><section className="rise border-b border-gold/30 bg-[radial-gradient(ellipse_at_top_right,#4a3a14,transparent_60%)] py-24"><div className="wrap">
+  return <><section
+  className="rise border-b border-gold/30 bg-cover bg-center bg-no-repeat py-24"
+  style={{
+    backgroundImage:
+      "linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('/background.jpg')",
+  }}
+><div className="wrap">
     <h1 className="max-w-3xl text-4xl leading-tight sm:text-6xl">Your Wealth Creator Anudesh</h1>
     <p className="mt-4 max-w-xl text-neutral-300">{t("Plots, commercial spaces, townships, flats and villas in Jaipur.","जयपुर में प्लॉट, व्यावसायिक स्थान, टाउनशिप, फ़्लैट और विला।")}</p>
     <form action="/properties" className="mt-8 flex max-w-xl flex-col gap-2 sm:flex-row"><input name="q" className="input" aria-label="Search" placeholder={t("Search a location","स्थान खोजें")}/><button className="btn">{t("Search","खोजें")}</button></form></div></section>
