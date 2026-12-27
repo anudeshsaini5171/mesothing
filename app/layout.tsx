@@ -1,3 +1,4 @@
+import Script from "next/script";
 import "./globals.css";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
@@ -39,5 +40,17 @@ export default async function Layout({children}:{children:React.ReactNode}){
     <main className="min-h-screen">{children}</main>
     <footer className="border-t border-gold/30 py-8"><div className="wrap"><p className="text-gold">Your Wealth Creator Anudesh</p><p>meSothing, Jaipur, Rajasthan, India</p></div></footer>
     <a href={wa("Hello meSothing, I have a property inquiry.")} className="btn fixed bottom-4 right-4">WhatsApp</a>
-  </body></html>;
+  <Script
+  src="https://www.googletagmanager.com/gtag/js?id=G-FFTJ8BM2MP"
+  strategy="afterInteractive"
+/>
+<Script id="google-analytics" strategy="afterInteractive">
+  {`
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FFTJ8BM2MP');
+  `}
+</Script>
+</body></html>;
 }
