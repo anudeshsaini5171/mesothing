@@ -5,7 +5,36 @@ import ProjectLocation from "@/components/ProjectLocation";
 import { Lead } from "@/components/Client";
 type P={params:Promise<{id:string}>};
 const find=async(p:P["params"])=>{const {id}=await p;return (await getProperties()).find(x=>x.id===id);};
-export async function generateMetadata({params}:P){const p=await find(params);return p?{title:p.title,description:p.description.slice(0,155),openGraph:{url:"./",images:p.images.slice(0,1)}}:{};}
+export async function generateMetadata({ params }: P) {
+  const p = await find(params);
+
+  if (!p) return {};
+
+  const description = p.description.slice(0, 155);
+
+  return {
+    title: `${p.title} | Property in Jaipur`,
+    description,
+    alternates: {
+      canonical: `/property/${p.id}`,
+    },
+    keywords: [
+      p.title,
+      p.location,
+      "Property in Jaipur",
+      "Residential Plots in Jaipur",
+      "Real Estate Investment in Jaipur",
+    ],
+    openGraph: {
+      title: `${p.title} | meSothing`,
+      description,
+      url: `/property/${p.id}`,
+      siteName: "meSothing",
+      type: "website",
+      images: p.images.slice(0, 1),
+    },
+  };
+}
 export default async function Detail({params}:P){
   const p=await find(params); if(!p) notFound(); const {hi,t}=await getT();
   const yt=p.video_url?.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/)?.[1];
