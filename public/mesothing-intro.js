@@ -60,15 +60,10 @@
     '<button type="button">Skip Intro</button>';
 
   var photo = self && self.getAttribute('data-bg');
-  if (photo) {
-    var img = new Image();
-    img.onload = function () {
-      var bg = el.querySelector('.meso-bg');
-      bg.innerHTML = '';
-      bg.style.backgroundImage = 'linear-gradient(rgba(13,27,46,.5),rgba(13,27,46,.35)),url("' + photo + '")';
-    };
-    img.src = photo;
-  }
+if (photo) {
+  el.querySelector('.meso-bg').style.backgroundImage =
+    'linear-gradient(rgba(13,27,46,.5),rgba(13,27,46,.35)),url("' + photo + '")';
+}
 
   function done() {
     clearTimeout(timer);
