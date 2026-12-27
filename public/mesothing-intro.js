@@ -76,6 +76,7 @@ if (photo) {
 
   d.head.appendChild(css);
   d.body.appendChild(el);
+  el.style.visibility = 'visible';
   var button = el.querySelector('button');
   button.addEventListener('click', done);
   button.focus({ preventScroll: true });
