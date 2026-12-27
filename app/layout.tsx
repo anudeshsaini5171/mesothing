@@ -38,7 +38,7 @@ export default async function Layout({children}:{children:React.ReactNode}){
   data-bg="/images/township.PNG"
 ></script>
     <header className="border-b border-gold/30"><nav className="wrap flex flex-wrap items-center gap-4 py-4 text-sm"><Link href="/" className="mr-auto flex items-center gap-3">
-  <img src="/logo.png" alt="Highfly Real Estate" className="h-12 w-auto object-contain" />
+  <img src="/new-logo.PNG" alt="meSothing logo" className="h-12 w-12 rounded-full object-cover ring-2 ring-gold/50" />
   <span className="font-serif text-3xl font-bold tracking-wide text-gold">meSothing</span>
 </Link>{nav.map(([h,l])=><Link key={h} href={h} className="hover:text-gold">{l}</Link>)}<Lang hi={hi}/></nav></header>
     <main className="min-h-screen">{children}</main>
