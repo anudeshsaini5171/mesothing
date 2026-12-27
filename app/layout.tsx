@@ -35,7 +35,7 @@ export default async function Layout({children}:{children:React.ReactNode}){
 </head><body>
   <script
   src="/mesothing-intro.js"
-  data-bg="/images/township.jpg"
+  data-bg="/images/township.PNG"
 ></script>
     <header className="border-b border-gold/30"><nav className="wrap flex flex-wrap items-center gap-4 py-4 text-sm"><Link href="/" className="mr-auto flex items-center gap-3">
   <img src="/logo.png" alt="Highfly Real Estate" className="h-12 w-auto object-contain" />
