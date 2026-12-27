@@ -8,7 +8,30 @@ export const metadata={metadataBase:new URL(SITE_URL),alternates:{canonical:"./"
 export default async function Layout({children}:{children:React.ReactNode}){
   const {hi,t}=await getT();
   const nav=[["/",t("Home","होम")],["/properties",t("Properties","संपत्तियाँ")],["/residential-plots",t("Plots","प्लॉट")],["/commercial-properties",t("Commercial","व्यावसायिक")],["/townships",t("Townships","टाउनशिप")],["/township-documents",t("Documents","दस्तावेज़")],["/about",t("About","परिचय")],["/investment-guide",t("Guide","निवेश गाइड")],["/contact",t("Contact","संपर्क")]];
-  return <html lang={hi?"hi":"en"}><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@500;700&family=Noto+Sans+Devanagari&display=swap"/></head><body>
+  return <html lang={hi?"hi":"en"}><head>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@500;700&family=Noto+Sans+Devanagari&display=swap"
+  />
+  <script
+    type="application/ld+json"
+    dangerouslySetInnerHTML={{
+      __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "RealEstateAgent",
+        "name": "meSothing",
+        "url": SITE_URL,
+        "description": "Residential plots, commercial properties, townships, flats and villas in Jaipur, Rajasthan.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Jaipur",
+          "addressRegion": "Rajasthan",
+          "addressCountry": "IN"
+        }
+      })
+    }}
+  />
+</head><body>
     <header className="border-b border-gold/30"><nav className="wrap flex flex-wrap items-center gap-4 py-4 text-sm"><Link href="/" className="mr-auto flex items-center gap-3">
   <img src="/logo.png" alt="Highfly Real Estate" className="h-12 w-auto object-contain" />
   <span className="font-serif text-3xl font-bold tracking-wide text-gold">meSothing</span>
