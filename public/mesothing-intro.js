@@ -51,6 +51,7 @@
     '@keyframes meso-out{to{opacity:0;visibility:hidden}}';
 
   var el = d.createElement('div');
+  el.style.visibility = 'hidden';
   el.id = 'meso-intro';
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-label', 'meSothing introduction');
