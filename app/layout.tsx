@@ -86,9 +86,9 @@ export default async function Layout({children}:{children:React.ReactNode}){
 ></script>
     <header className="border-b border-gold/30"><nav className="wrap flex flex-wrap items-center gap-4 py-4 text-sm"><Link href="/" className="relative mr-auto flex items-center gap-3">
   <img src="/new-logo.PNG" alt="meSothing logo" className="h-12 w-12 rounded-full object-cover ring-2 ring-gold/50" />
-  <span className="meso-wordmark font-serif text-3xl font-bold tracking-wide text-gold">meSothin<span className="meso-final-g">g</span></span>
+  <span className="meso-wordmark font-serif text-3xl font-bold tracking-wide text-gold"><span className="meso-letter meso-letter-1">m</span><span className="meso-letter meso-letter-2">e</span><span className="meso-letter meso-letter-3">S</span><span className="meso-letter meso-letter-4">o</span><span className="meso-letter meso-letter-5">t</span><span className="meso-letter meso-letter-6">h</span><span className="meso-letter meso-letter-7">i</span><span className="meso-letter meso-letter-8">n</span><span className="meso-final-g">g</span></span>
   <svg className="meso-trail-svg" viewBox="0 0 260 64" aria-hidden="true">
-    <path className="meso-continuous-trail" pathLength="1000" d="M24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 C32 48 44 48 54 48 C61 48 64 44 64 39 C64 34 68 31 73 31 C79 31 82 36 82 42 C82 46 79 48 74 48 L242 48" />
+    <path className="meso-continuous-trail" pathLength="1000" d="M24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47" />
   </svg>
 </Link>{nav.map(([h,l])=><Link key={h} href={h} className="hover:text-gold">{l}</Link>)}<Lang hi={hi}/></nav></header>
     <main className="min-h-screen">{children}</main>
