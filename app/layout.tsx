@@ -88,7 +88,7 @@ export default async function Layout({children}:{children:React.ReactNode}){
   <img src="/new-logo.PNG" alt="meSothing logo" className="h-12 w-12 rounded-full object-cover ring-2 ring-gold/50" />
   <span className="meso-wordmark font-serif text-3xl font-bold tracking-wide text-gold">meSothin<span className="meso-final-g">g</span></span>
   <svg className="meso-trail-svg" viewBox="0 0 260 64" aria-hidden="true">
-    <path className="meso-continuous-trail" pathLength="1000" d="M24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 C32 58 46 58 60 58 L242 58" />
+    <path className="meso-continuous-trail" pathLength="1000" d="M24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 C32 58 43 58 52 58 C59 58 62 54 62 49 C62 44 66 41 71 41 C77 41 80 46 80 52 C80 56 77 58 72 58 L242 58" />
   </svg>
 </Link>{nav.map(([h,l])=><Link key={h} href={h} className="hover:text-gold">{l}</Link>)}<Lang hi={hi}/></nav></header>
     <main className="min-h-screen">{children}</main>
