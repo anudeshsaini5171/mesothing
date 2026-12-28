@@ -10,6 +10,10 @@ export default async function Layout({children}:{children:React.ReactNode}){
   const {hi,t}=await getT();
   const nav=[["/",t("Home","होम")],["/properties",t("Properties","संपत्तियाँ")],["/residential-plots",t("Plots","प्लॉट")],["/commercial-properties",t("Commercial","व्यावसायिक")],["/townships",t("Townships","टाउनशिप")],["/township-documents",t("Documents","दस्तावेज़")],["/about",t("About","परिचय")],["/investment-guide",t("Guide","निवेश गाइड")],["/contact",t("Contact","संपर्क")]];
   return <html lang={hi?"hi":"en"}><head>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#111111" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="meSothing" />
   <link
     rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@500;700&family=Noto+Sans+Devanagari&display=swap"
@@ -33,6 +37,9 @@ export default async function Layout({children}:{children:React.ReactNode}){
     }}
   />
 </head><body>
+  <Script id="pwa-register" strategy="afterInteractive">
+  {`if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function (error) { console.error("Service worker registration failed:", error); }); }); }`}
+  </Script>
   <script
   src="/mesothing-intro.js"
   data-bg="/images/township.PNG"
