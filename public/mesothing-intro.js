@@ -13,7 +13,7 @@
 
   var css = d.createElement('style');
   css.textContent =
-    '#meso-intro{position:fixed;inset:0;z-index:2147483647;overflow:hidden;background:linear-gradient(145deg,#0b1728 0%,#26334a 48%,#85556a 78%,#d49a65 100%);animation:meso-out .65s ease 2.55s forwards}' +
+    '#meso-intro{position:fixed;inset:0;z-index:2147483647;overflow:hidden;background:linear-gradient(145deg,#0b1728 0%,#26334a 48%,#85556a 78%,#d49a65 100%);animation:meso-out .65s ease 3.2s forwards}' +
     '#meso-intro .meso-bg{position:absolute;inset:0;background-color:#0d1b2e;background-size:cover;background-position:center;background-repeat:no-repeat}' +
     '#meso-intro .meso-logo{position:absolute;z-index:2;object-fit:cover;border-radius:50%;box-shadow:0 0 0 3px rgba(255,218,160,.8),0 0 38px rgba(255,190,112,.65);will-change:left,top,width,height,transform}' +
     '#meso-intro .meso-tag{position:absolute;left:20px;right:20px;top:calc(50% + 94px);text-align:center;color:#fff1dc;font:clamp(17px,3vw,25px) Georgia,serif;letter-spacing:.08em;text-shadow:0 2px 18px #000;animation:meso-rise 1s ease .45s both}' +
@@ -72,5 +72,5 @@
     ], { duration: 650, delay: 2550, easing: 'cubic-bezier(.18,.78,.22,1)', fill: 'forwards' });
   }
   requestAnimationFrame(function () { requestAnimationFrame(animateToHeader); });
-  timer = setTimeout(done, 3250);
+  timer = setTimeout(done, 3900);
 })();
