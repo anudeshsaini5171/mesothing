@@ -48,7 +48,10 @@ export default async function Layout({children}:{children:React.ReactNode}){
             "@id": SITE_URL + "/#organization",
             "name": "meSothing",
             "alternateName": "meSothing Jaipur",
-            "sameAs": ["https://www.instagram.com/anudeshsaini5171/"],
+            "sameAs": [
+              "https://www.instagram.com/anudeshsaini5171/",
+              "https://www.facebook.com/share/1Db6giZnnM/"
+            ],
             "url": SITE_URL,
             "logo": SITE_URL + "/new-logo.PNG",
             "image": SITE_URL + "/new-logo.PNG",
