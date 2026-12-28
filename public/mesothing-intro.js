@@ -38,14 +38,13 @@
   var css = d.createElement('style');
   css.textContent =
     '#meso-intro{position:fixed;inset:0;z-index:2147483647;overflow:hidden;background:linear-gradient(#0d1b2e 0%,#3b2b4d 45%,#c9785d 78%,#e0a458 100%);animation:meso-out .6s ease 2.9s forwards}' +
-    '#meso-intro .meso-bg{position:absolute;inset:0;background-size:cover;background-position:center;animation:meso-zoom 3.5s ease-out forwards}' +
+    '#meso-intro .meso-bg{position:absolute;inset:0;background-color:#0d1b2e;background-size:contain;background-position:center;background-repeat:no-repeat}' +
     '#meso-intro svg{position:absolute;inset:0;width:100%;height:100%}' +
     '#meso-intro .meso-text{position:absolute;left:0;right:0;top:24%;padding:0 20px;text-align:center;color:#f7efe0;font-family:"Cormorant Garamond",Georgia,serif;text-shadow:0 2px 18px rgba(0,0,0,.55)}' +
     '#meso-intro .meso-name{font-size:clamp(3rem,11vw,7rem);line-height:1.1;animation:meso-reveal 1.4s cubic-bezier(.2,.7,.2,1) .35s both}' +
     '#meso-intro .meso-tag{font-size:clamp(1.05rem,3.6vw,1.7rem);margin-top:.6em;animation:meso-rise .8s ease 1.35s both}' +
     '#meso-intro button{position:absolute;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 20px;margin:0;border:1px solid #f7efe0;border-radius:999px;background:rgba(13,27,46,.75);color:#f7efe0;font:15px/1 system-ui,sans-serif;cursor:pointer}' +
     '#meso-intro button:focus-visible{outline:3px solid #ffd18a;outline-offset:3px}' +
-    '@keyframes meso-zoom{from{transform:scale(1.12)}to{transform:scale(1)}}' +
     '@keyframes meso-reveal{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(14px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}' +
     '@keyframes meso-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}' +
     '@keyframes meso-out{to{opacity:0;visibility:hidden}}';
@@ -61,10 +60,10 @@
     '<button type="button">Skip Intro</button>';
 
   var photo = self && self.getAttribute('data-bg');
-if (photo) {
-  el.querySelector('.meso-bg').style.backgroundImage =
-    'linear-gradient(rgba(13,27,46,.5),rgba(13,27,46,.35)),url("' + photo + '")';
-}
+  if (photo) {
+    el.querySelector('.meso-bg').style.backgroundImage =
+      'linear-gradient(rgba(13,27,46,.5),rgba(13,27,46,.35)),url("' + photo + '")';
+  }
 
   function done() {
     clearTimeout(timer);
