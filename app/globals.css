@@ -6,3 +6,12 @@ h1,h2,h3{font-family:"Playfair Display","Noto Sans Devanagari",serif}
 .input{@apply w-full bg-white text-ink px-3 py-3 border border-neutral-300}
 .rise{animation:rise .8s ease both}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
 @media(prefers-reduced-motion){*{animation:none!important;transition:none!important}}
+
+/* meSothing header logo: rotating gold highlight */
+.meso-logo-ring{position:relative;isolation:isolate;display:inline-flex;flex:0 0 3rem;width:3rem;height:3rem;border-radius:50%;align-items:center;justify-content:center}
+.meso-logo-ring::before{content:"";position:absolute;z-index:-1;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 245deg,#b88736 280deg,#fff0b0 315deg,#d6a84e 338deg,transparent 360deg);animation:meso-ring-spin 2.4s linear infinite;filter:drop-shadow(0 0 3px rgba(255,205,112,.65));}
+.meso-logo-ring img{display:block;width:3rem;height:3rem;border-radius:50%;object-fit:cover}
+.meso-final-g{display:inline-block;animation:meso-g-glow 2.4s ease-in-out infinite}
+@keyframes meso-ring-spin{to{transform:rotate(360deg)}}
+@keyframes meso-g-glow{0%,72%,100%{text-shadow:none;filter:none}82%,91%{text-shadow:0 0 5px #ffe3a0,0 0 13px #dcae53,0 0 22px rgba(255,190,90,.8);filter:brightness(1.35)}}
+@media(prefers-reduced-motion:reduce){.meso-logo-ring::before,.meso-final-g{animation:none}}
