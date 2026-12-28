@@ -7,14 +7,16 @@ h1,h2,h3{font-family:"Playfair Display","Noto Sans Devanagari",serif}
 .rise{animation:rise .8s ease both}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
 @media(prefers-reduced-motion){*{animation:none!important;transition:none!important}}
 
-/* meSothing header logo: rotating gold highlight */
+/* meSothing: one-shot logo-to-wordmark gold trail */
 .meso-logo-ring{position:relative;isolation:isolate;display:inline-flex;flex:0 0 3rem;width:3rem;height:3rem;border-radius:50%;align-items:center;justify-content:center}
-.meso-logo-ring::before{content:"";position:absolute;z-index:-1;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 245deg,#b88736 280deg,#fff0b0 315deg,#d6a84e 338deg,transparent 360deg);animation:meso-ring-spin 2.4s linear infinite;filter:drop-shadow(0 0 3px rgba(255,205,112,.65));}
+.meso-logo-ring::before{content:"";position:absolute;z-index:-1;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 245deg,#b88736 280deg,#fff0b0 315deg,#d6a84e 338deg,transparent 360deg);filter:drop-shadow(0 0 3px rgba(255,205,112,.65));animation:meso-ring-ten-laps 1.8s linear 1 both}
 .meso-logo-ring img{display:block;width:3rem;height:3rem;border-radius:50%;object-fit:cover}
 .meso-wordmark{position:relative;display:inline-block}
-.meso-wordmark::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent 0%,#b88736 12%,#fff0b0 88%,#d6a84e 100%);box-shadow:0 0 7px rgba(255,205,112,.7);transform:scaleX(0);transform-origin:left center;opacity:0;animation:meso-underline-travel 2.4s ease-in-out infinite}
-.meso-final-g{display:inline-block;animation:meso-g-glow 2.4s ease-in-out infinite}
-@keyframes meso-ring-spin{to{transform:rotate(-360deg)}}
-@keyframes meso-underline-travel{0%,30%{transform:scaleX(0);opacity:0}38%{opacity:1}68%{transform:scaleX(1);opacity:1}76%,100%{transform:scaleX(1);opacity:0}}
-@keyframes meso-g-glow{0%,69%,100%{text-shadow:none;filter:none}73%,77%{text-shadow:0 0 5px #ffe3a0,0 0 13px #dcae53,0 0 22px rgba(255,190,90,.8);filter:brightness(1.35)}81%,85%{text-shadow:none;filter:none}89%,93%{text-shadow:0 0 5px #ffe3a0,0 0 13px #dcae53,0 0 22px rgba(255,190,90,.8);filter:brightness(1.35)}}
-@media(prefers-reduced-motion:reduce){.meso-logo-ring::before,.meso-wordmark::after,.meso-final-g{animation:none}}
+.meso-wordmark::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:99px;background:linear-gradient(90deg,#b88736 0%,#fff0b0 55%,#d6a84e 100%);box-shadow:0 0 7px rgba(255,205,112,.7);transform:scaleX(0);transform-origin:left center;opacity:0;animation:meso-trail-draw 1.05s cubic-bezier(.2,.75,.25,1) 1.8s 1 both}
+.meso-final-g{position:relative;display:inline-block;animation:meso-g-two-glows 1.15s ease 2.72s 1 both}
+.meso-final-g::after{content:"";position:absolute;left:52%;bottom:-5px;width:2px;height:10px;border-radius:99px;background:#ffe6a8;box-shadow:0 0 7px #e6b65c;transform:scaleY(0);transform-origin:bottom;opacity:0;animation:meso-line-enters-g .22s ease 2.62s 1 both}
+@keyframes meso-ring-ten-laps{0%{transform:rotate(0deg);opacity:1}94%{opacity:1}100%{transform:rotate(-3600deg);opacity:0}}
+@keyframes meso-trail-draw{0%{transform:scaleX(0);opacity:0}12%{opacity:1}78%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes meso-line-enters-g{0%{transform:scaleY(0);opacity:0}35%{opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes meso-g-two-glows{0%,12%,42%,68%,100%{text-shadow:none;filter:none}20%,34%,76%,90%{text-shadow:0 0 5px #ffe3a0,0 0 13px #dcae53,0 0 22px rgba(255,190,90,.8);filter:brightness(1.35)}}
+@media(prefers-reduced-motion:reduce){.meso-logo-ring::before,.meso-wordmark::after,.meso-final-g,.meso-final-g::after{animation:none}}
