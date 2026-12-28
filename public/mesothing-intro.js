@@ -86,9 +86,10 @@
     target.style.visibility = 'hidden';
     requestAnimationFrame(function () {
       logo.animate([
-        { left: start.left + 'px', top: start.top + 'px', width: size + 'px', height: size + 'px', opacity: 0 },
-        { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', opacity: 1 }
-      ], { duration: 700, easing: 'cubic-bezier(.2,.7,.25,1)', fill: 'forwards' }).onfinish = function () {
+        { left: start.left + 'px', top: start.top + 'px', width: size + 'px', height: size + 'px', opacity: 0, transform: 'scale(.78)', boxShadow: '0 0 0 0 rgba(255,218,160,0),0 0 0 rgba(255,190,112,0)' },
+        { left: (start.left + r.left) / 2 + 'px', top: (start.top + r.top) / 2 + 'px', width: (size + r.width) / 2 + 'px', height: (size + r.height) / 2 + 'px', opacity: 1, transform: 'scale(1.08)', boxShadow: '0 0 0 4px rgba(255,218,160,.9),0 0 48px rgba(255,190,112,.85)' },
+        { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', opacity: 1, transform: 'scale(1)', boxShadow: '0 0 0 2px rgba(255,218,160,.55),0 0 20px rgba(255,190,112,.4)' }
+      ], { duration: 850, easing: 'cubic-bezier(.2,.7,.25,1)', fill: 'forwards' }).onfinish = function () {
         target.style.visibility = '';
         logo.remove();
       };
