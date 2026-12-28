@@ -15,7 +15,7 @@
   css.textContent =
     '#meso-intro{position:fixed;inset:0;z-index:2147483647;overflow:hidden;background:transparent}' +
     '#meso-intro .meso-bg{position:absolute;inset:0;background:linear-gradient(145deg,#0b1728 0%,#26334a 48%,#85556a 78%,#d49a65 100%);background-color:#0d1b2e;background-size:cover;background-position:center;background-repeat:no-repeat;animation:meso-out .65s ease 3.2s forwards}' +
-    '#meso-intro .meso-logo{position:absolute;z-index:2;object-fit:cover;border-radius:50%;box-shadow:0 0 0 3px rgba(255,218,160,.8),0 0 38px rgba(255,190,112,.65);will-change:left,top,width,height,transform}' +
+    '#meso-intro .meso-logo{position:absolute;z-index:2;object-fit:cover;border-radius:50%;box-shadow:0 0 0 3px rgba(255,218,160,.8),0 0 38px rgba(255,190,112,.65);will-change:left,top,width,height,transform;opacity:0}' +
     '#meso-intro .meso-tag{position:absolute;left:20px;right:20px;top:calc(50% + 94px);text-align:center;color:#fff1dc;font:clamp(17px,3vw,25px) Georgia,serif;letter-spacing:.08em;text-shadow:0 2px 18px #000;animation:meso-rise 1s ease .45s both,meso-out .65s ease 3.2s forwards}' +
     '#meso-intro button{animation:meso-out .65s ease 3.2s forwards;position:absolute;z-index:4;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 20px;border:1px solid #f7efe0;border-radius:999px;background:rgba(13,27,46,.72);color:#f7efe0;font:15px system-ui,sans-serif;cursor:pointer}' +
     '#meso-intro button:focus-visible{outline:3px solid #ffd18a;outline-offset:3px}' +
@@ -41,8 +41,9 @@
   logo.setAttribute('aria-hidden', 'true');
   el.appendChild(logo);
 
-  var timer;
+  var timer, targetLogo;
   function done() {
+    if (targetLogo) targetLogo.style.visibility = '';
     clearTimeout(timer);
     d.removeEventListener('keydown', onKey);
     el.remove();
@@ -66,9 +67,11 @@
     var target = d.querySelector('header nav a img[alt="meSothing logo"]');
     if (!target || !logo.animate) return;
     var r = target.getBoundingClientRect();
+    targetLogo = target;
+    targetLogo.style.visibility = 'hidden';
     logo.animate([
-      { left: start.left + 'px', top: start.top + 'px', width: size + 'px', height: size + 'px', transform: 'rotate(-10deg) scale(.92)' },
-      { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'rotate(0deg) scale(1)' }
+      { left: start.left + 'px', top: start.top + 'px', width: size + 'px', height: size + 'px', transform: 'rotate(-10deg) scale(.92)', opacity: 0 },
+      { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'rotate(0deg) scale(1)', opacity: 1 }
     ], { duration: 650, delay: 3850, easing: 'cubic-bezier(.18,.78,.22,1)', fill: 'forwards' });
   }
   requestAnimationFrame(function () { requestAnimationFrame(animateToHeader); });
