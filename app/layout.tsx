@@ -90,6 +90,7 @@ export default async function Layout({children}:{children:React.ReactNode}){
 </Link>{nav.map(([h,l])=><Link key={h} href={h} className="hover:text-gold">{l}</Link>)}<Lang hi={hi}/></nav></header>
     <main className="min-h-screen">{children}</main>
     <footer className="border-t border-gold/30 py-8"><div className="wrap"><p className="text-gold">Your Wealth Creator Anudesh</p><p>meSothing, Jaipur, Rajasthan, India</p><p className="mt-3"><a href="/privacy-policy.html" className="text-gold underline underline-offset-4 hover:opacity-80">Privacy Policy</a></p></div></footer>
+    <a href="https://www.instagram.com/anudeshsaini5171/" target="_blank" rel="noopener noreferrer" aria-label="Follow meSothing on Instagram" className="btn fixed bottom-20 right-4">Instagram</a>
     <a href={wa("Hello meSothing, I have a property inquiry.")} className="btn fixed bottom-4 right-4">WhatsApp</a>
   <Script
   src="https://www.googletagmanager.com/gtag/js?id=G-FFTJ8BM2MP"
