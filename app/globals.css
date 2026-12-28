@@ -11,16 +11,16 @@ h1,h2,h3{font-family:"Playfair Display","Noto Sans Devanagari",serif}
 .meso-wordmark{position:relative;z-index:1;white-space:nowrap}
 .meso-letter,.meso-final-g{display:inline-block}
 .meso-trail-svg{position:absolute;z-index:2;left:0;top:0;width:260px;height:64px;overflow:visible;pointer-events:none}
-.meso-continuous-trail{fill:none;stroke:#ffe2a0;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(255,196,91,.95)) drop-shadow(0 0 8px rgba(255,196,91,.65));stroke-dasharray:24 976;stroke-dashoffset:0;animation:meso-trail-once 6s linear .25s 1 both}
-.meso-letter-1{animation:meso-letter-write .42s ease 6.35s 1 both}
-.meso-letter-2{animation:meso-letter-write .42s ease 6.62s 1 both}
-.meso-letter-3{animation:meso-letter-write .42s ease 6.89s 1 both}
-.meso-letter-4{animation:meso-letter-write .42s ease 7.16s 1 both}
-.meso-letter-5{animation:meso-letter-write .42s ease 7.43s 1 both}
-.meso-letter-6{animation:meso-letter-write .42s ease 7.70s 1 both}
-.meso-letter-7{animation:meso-letter-write .42s ease 7.97s 1 both}
-.meso-letter-8{animation:meso-letter-write .42s ease 8.24s 1 both}
-.meso-final-g{animation:meso-g-glow-twice 1.8s ease 8.51s 1 both}
+.meso-continuous-trail{fill:none;stroke:#ffe2a0;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(255,196,91,.95)) drop-shadow(0 0 8px rgba(255,196,91,.65));stroke-dasharray:24 976;stroke-dashoffset:0;animation:meso-trail-once 4.8s linear .2s 1 both}
+.meso-letter-1{animation:meso-letter-write .28s ease 5.1s 1 both}
+.meso-letter-2{animation:meso-letter-write .28s ease 5.27s 1 both}
+.meso-letter-3{animation:meso-letter-write .28s ease 5.44s 1 both}
+.meso-letter-4{animation:meso-letter-write .28s ease 5.61s 1 both}
+.meso-letter-5{animation:meso-letter-write .28s ease 5.78s 1 both}
+.meso-letter-6{animation:meso-letter-write .28s ease 5.95s 1 both}
+.meso-letter-7{animation:meso-letter-write .28s ease 6.12s 1 both}
+.meso-letter-8{animation:meso-letter-write .28s ease 6.29s 1 both}
+.meso-final-g{animation:meso-g-glow-twice 1.4s ease 6.6s 1 both}
 @keyframes meso-trail-once{0%{stroke-dashoffset:0;opacity:1}98%{stroke-dashoffset:-1000;opacity:1}100%{stroke-dashoffset:-1000;opacity:0}}
 @keyframes meso-letter-write{0%,100%{text-shadow:none;filter:none}35%,65%{text-shadow:0 0 7px #fff0c2,0 0 16px #ffd36e,0 0 25px rgba(255,190,90,.95);filter:brightness(1.5)}}
 @keyframes meso-g-glow-twice{0%,18%,42%,58%,82%,100%{text-shadow:none;filter:none}28%,36%,68%,76%{text-shadow:0 0 8px #fff0c2,0 0 18px #ffd36e,0 0 30px rgba(255,190,90,1);filter:brightness(1.75)}}
