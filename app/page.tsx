@@ -5,7 +5,7 @@ import { Card } from "@/components/List";
 export default async function Home(){
   const {hi,t}=await getT(); const items=await getProperties();
   return <><section
-  className="rise border-b border-gold/30 bg-cover bg-center bg-no-repeat py-24"
+  className="rise border-b border-gold/30 bg-ink bg-contain bg-center bg-no-repeat py-24"
   style={{
     backgroundImage:
       "linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('/background.jpg')",
