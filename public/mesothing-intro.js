@@ -66,41 +66,11 @@
   }
 
   var timer;
-  function flyLogo() {
-    var target = d.querySelector('header nav a img[alt="meSothing logo"]');
-    if (!target) return;
-    var r = target.getBoundingClientRect();
-    var size = Math.min(116, Math.round(Math.min(w.innerWidth, w.innerHeight) * .28));
-    var start = { left: (w.innerWidth - size) / 2, top: (w.innerHeight - size) / 2 };
-    var logo = d.createElement('img');
-    logo.src = '/new-logo.PNG';
-    logo.alt = '';
-    logo.setAttribute('aria-hidden', 'true');
-    Object.assign(logo.style, {
-      position: 'fixed', zIndex: '2147483647', left: start.left + 'px',
-      top: start.top + 'px', width: size + 'px', height: size + 'px',
-      objectFit: 'cover', borderRadius: '50%', opacity: '0',
-      boxShadow: '0 0 0 3px rgba(255,218,160,.8),0 0 38px rgba(255,190,112,.65)'
-    });
-    d.body.appendChild(logo);
-    target.style.visibility = 'hidden';
-    requestAnimationFrame(function () {
-      logo.animate([
-        { left: start.left + 'px', top: start.top + 'px', width: size + 'px', height: size + 'px', opacity: 0, transform: 'scale(.78)', boxShadow: '0 0 0 0 rgba(255,218,160,0),0 0 0 rgba(255,190,112,0)' },
-        { left: (start.left + r.left) / 2 + 'px', top: (start.top + r.top) / 2 + 'px', width: (size + r.width) / 2 + 'px', height: (size + r.height) / 2 + 'px', opacity: 1, transform: 'scale(1.08)', boxShadow: '0 0 0 4px rgba(255,218,160,.9),0 0 48px rgba(255,190,112,.85)' },
-        { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', opacity: 1, transform: 'scale(1)', boxShadow: '0 0 0 2px rgba(255,218,160,.55),0 0 20px rgba(255,190,112,.4)' }
-      ], { duration: 850, easing: 'cubic-bezier(.2,.7,.25,1)', fill: 'forwards' }).onfinish = function () {
-        target.style.visibility = '';
-        logo.remove();
-      };
-    });
-  }
   function done() {
     clearTimeout(timer);
     d.removeEventListener('keydown', onKey);
     el.remove();
     css.remove();
-    flyLogo();
   }
   function onKey(e) { if (e.key === 'Escape') done(); }
 
