@@ -84,9 +84,12 @@ export default async function Layout({children}:{children:React.ReactNode}){
   src="/mesothing-intro.js"
   data-bg="/images/township.PNG"
 ></script>
-    <header className="border-b border-gold/30"><nav className="wrap flex flex-wrap items-center gap-4 py-4 text-sm"><Link href="/" className="mr-auto flex items-center gap-3">
+    <header className="border-b border-gold/30"><nav className="wrap flex flex-wrap items-center gap-4 py-4 text-sm"><Link href="/" className="relative mr-auto flex items-center gap-3">
   <img src="/new-logo.PNG" alt="meSothing logo" className="h-12 w-12 rounded-full object-cover ring-2 ring-gold/50" />
-  <span className="font-serif text-3xl font-bold tracking-wide text-gold">meSothing</span>
+  <span className="meso-wordmark font-serif text-3xl font-bold tracking-wide text-gold">meSothin<span className="meso-final-g">g</span></span>
+  <svg className="meso-trail-svg" viewBox="0 0 220 64" aria-hidden="true">
+    <path className="meso-continuous-trail" pathLength="1000" d="M24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 C31 58 43 56 57 56 C103 56 151 56 179 56 Q196 56 199 43 Q201 35 204 29" />
+  </svg>
 </Link>{nav.map(([h,l])=><Link key={h} href={h} className="hover:text-gold">{l}</Link>)}<Lang hi={hi}/></nav></header>
     <main className="min-h-screen">{children}</main>
     <footer className="border-t border-gold/30 py-8"><div className="wrap"><p className="text-gold">Your Wealth Creator Anudesh</p><p>meSothing, Jaipur, Rajasthan, India</p><p className="mt-3"><a href="/privacy-policy.html" className="text-gold underline underline-offset-4 hover:opacity-80">Privacy Policy</a></p></div></footer>
