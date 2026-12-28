@@ -60,7 +60,7 @@ export default function ContactPage() {
 
           <a href={wa("Hello Anudesh, I want to schedule a site visit.")}
             className="btn block text-center">
-            Book a Site Visit on WhatsApp
+            Schedule Your FREE Site Visit on WhatsApp
           </a>
 
           <div>
