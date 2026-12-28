@@ -69,8 +69,8 @@
     logo.animate([
       { left: start.left + 'px', top: start.top + 'px', width: size + 'px', height: size + 'px', transform: 'rotate(-10deg) scale(.92)' },
       { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'rotate(0deg) scale(1)' }
-    ], { duration: 1650, delay: 500, easing: 'cubic-bezier(.18,.78,.22,1)', fill: 'forwards' });
+    ], { duration: 650, delay: 2550, easing: 'cubic-bezier(.18,.78,.22,1)', fill: 'forwards' });
   }
   requestAnimationFrame(function () { requestAnimationFrame(animateToHeader); });
-  timer = setTimeout(done, 3200);
+  timer = setTimeout(done, 3250);
 })();
