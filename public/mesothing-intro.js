@@ -45,6 +45,7 @@
     '#meso-intro .meso-tag{font-size:clamp(1.05rem,3.6vw,1.7rem);margin-top:.6em;animation:meso-rise .8s ease 1.35s both}' +
     '#meso-intro button{position:absolute;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 20px;margin:0;border:1px solid #f7efe0;border-radius:999px;background:rgba(13,27,46,.75);color:#f7efe0;font:15px/1 system-ui,sans-serif;cursor:pointer}' +
     '#meso-intro button:focus-visible{outline:3px solid #ffd18a;outline-offset:3px}' +
+    '@media(max-width:600px){#meso-intro .meso-text{top:50%;transform:translateY(-50%);padding:0 16px}}' +
     '@keyframes meso-reveal{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(14px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}' +
     '@keyframes meso-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}' +
     '@keyframes meso-out{to{opacity:0;visibility:hidden}}';
