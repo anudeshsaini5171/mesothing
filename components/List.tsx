@@ -12,7 +12,7 @@ export function Card({p,hi}:{p:Property;hi:boolean}){
 />:<div className="h-52 bg-gradient-to-br from-neutral-800 to-gold/40"/>}
     <div className="p-4">{p.is_demo&&<span className="bg-gold px-2 text-xs font-bold text-ink">DEMO</span>}
       <h3 className="text-xl">{(hi&&p.title_hi)||p.title}</h3><p className="text-neutral-400">{p.location}</p>
-      <p className="text-gold">{inr(p.price)} <span className="text-neutral-400">, {p.area} {unit(p.type)}</span></p></div></Link>;
+      <p className="text-gold">{inr(p.price)} <span className="text-neutral-400">, {p.type==="township"?"Starting From ":""}{p.area} {unit(p.type)}</span></p></div></Link>;
 }
 export default function List({items,hi,initial}:{items:Property[];hi:boolean;initial:{q?:string;type?:string}}){
   const [q,setQ]=useState(initial.q??""),[type,setType]=useState(initial.type??""),[min,setMin]=useState(""),[max,setMax]=useState(""),[area,setArea]=useState(""),[sort,setSort]=useState("");
