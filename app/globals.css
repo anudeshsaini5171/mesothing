@@ -9,8 +9,8 @@ h1,h2,h3{font-family:"Playfair Display","Noto Sans Devanagari",serif}
 
 /* meSothing: one-shot logo-to-wordmark gold trail */
 .meso-logo-ring{position:relative;isolation:isolate;display:inline-flex;flex:0 0 3rem;width:3rem;height:3rem;border-radius:50%;align-items:center;justify-content:center}
-.meso-logo-ring::before{content:"";position:absolute;z-index:-1;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 245deg,#b88736 280deg,#fff0b0 315deg,#d6a84e 338deg,transparent 360deg);filter:drop-shadow(0 0 3px rgba(255,205,112,.65));animation:meso-ring-ten-laps 1.8s linear 1 both}
-.meso-logo-ring img{display:block;width:3rem;height:3rem;border-radius:50%;object-fit:cover}
+.meso-logo-ring::before{content:"";position:absolute;z-index:0;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 245deg,#b88736 280deg,#fff0b0 315deg,#d6a84e 338deg,transparent 360deg);filter:drop-shadow(0 0 3px rgba(255,205,112,.65));animation:meso-ring-ten-laps 1.8s linear 1 both}
+.meso-logo-ring img{position:relative;z-index:1;display:block;width:3rem;height:3rem;border-radius:50%;object-fit:cover}
 .meso-wordmark{position:relative;display:inline-block}
 .meso-wordmark::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:99px;background:linear-gradient(90deg,#b88736 0%,#fff0b0 55%,#d6a84e 100%);box-shadow:0 0 7px rgba(255,205,112,.7);transform:scaleX(0);transform-origin:left center;opacity:0;animation:meso-trail-draw 1.05s cubic-bezier(.2,.75,.25,1) 1.8s 1 both}
 .meso-final-g{position:relative;display:inline-block;animation:meso-g-two-glows 1.15s ease 2.72s 1 both}
