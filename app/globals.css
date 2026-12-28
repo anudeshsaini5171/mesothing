@@ -10,9 +10,9 @@ h1,h2,h3{font-family:"Playfair Display","Noto Sans Devanagari",serif}
 /* meSothing one-time logo trail */
 .meso-wordmark{position:relative;z-index:1;white-space:nowrap}
 .meso-final-g{display:inline-block}
-.meso-trail-svg{position:absolute;z-index:2;left:0;top:0;width:220px;height:64px;overflow:visible;pointer-events:none}
-.meso-continuous-trail{fill:none;stroke:#ffe2a0;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(255,196,91,.95)) drop-shadow(0 0 8px rgba(255,196,91,.65));stroke-dasharray:24 976;stroke-dashoffset:0;animation:meso-trail-once 18s linear .4s 1 both}
-.meso-final-g{animation:meso-g-glow-twice 1.4s ease 18.2s 1 both}
+.meso-trail-svg{position:absolute;z-index:2;left:0;top:0;width:260px;height:64px;overflow:visible;pointer-events:none}
+.meso-continuous-trail{fill:none;stroke:#ffe2a0;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(255,196,91,.95)) drop-shadow(0 0 8px rgba(255,196,91,.65));stroke-dasharray:24 976;stroke-dashoffset:0;animation:meso-trail-once 14s linear .4s 1 both}
+.meso-final-g{animation:meso-g-glow-twice 1.4s ease 14.2s 1 both}
 @keyframes meso-trail-once{0%{stroke-dashoffset:0;opacity:1}98%{stroke-dashoffset:-1000;opacity:1}100%{stroke-dashoffset:-1000;opacity:0}}
 @keyframes meso-g-glow-twice{0%,12%,48%,72%,100%{text-shadow:none;filter:none}25%,36%,84%,94%{text-shadow:0 0 5px #ffe3a0,0 0 12px #dcae53,0 0 20px rgba(255,190,90,.9);filter:brightness(1.35)}}
 @media(prefers-reduced-motion:reduce){.meso-continuous-trail,.meso-final-g{animation:none!important}}
