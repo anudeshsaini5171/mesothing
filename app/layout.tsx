@@ -23,16 +23,33 @@ export default async function Layout({children}:{children:React.ReactNode}){
     dangerouslySetInnerHTML={{
       __html: JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "RealEstateAgent",
-        "name": "meSothing",
-        "url": SITE_URL,
-        "description": "Residential plots, commercial properties, townships, flats and villas in Jaipur, Rajasthan.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Jaipur",
-          "addressRegion": "Rajasthan",
-          "addressCountry": "IN"
-        }
+        "@graph": [
+          {
+            "@type": "RealEstateAgent",
+            "@id": SITE_URL + "/#organization",
+            "name": "meSothing",
+            "alternateName": "meSothing Jaipur",
+            "url": SITE_URL,
+            "logo": SITE_URL + "/new-logo.PNG",
+            "image": SITE_URL + "/new-logo.PNG",
+            "description": "meSothing is a real estate brand in Jaipur, Rajasthan, featuring residential plots, commercial properties, townships, flats and villas.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Jaipur",
+              "addressRegion": "Rajasthan",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": SITE_URL + "/#website",
+            "name": "meSothing",
+            "alternateName": "meSothing Jaipur",
+            "url": SITE_URL,
+            "publisher": { "@id": SITE_URL + "/#organization" },
+            "inLanguage": ["en", "hi"]
+          }
+        ]
       })
     }}
   />
