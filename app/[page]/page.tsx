@@ -36,7 +36,19 @@ export default async function Page({params,searchParams}:P){
       <aside className="border border-gold/40 bg-gold/5 p-5"><h3 className="text-lg font-semibold text-gold">{t("Important note","ज़रूरी सूचना")}</h3><p className="mt-2 text-sm leading-6 text-neutral-300">{t("These portals are provided as information resources. Map layers and online records may have limitations and are not a substitute for certified records, site inspection or legal due diligence. Always verify the specific property with the concerned authority and a qualified property lawyer before making payment.","ये पोर्टल केवल जानकारी के लिए दिए गए हैं। नक्शों और ऑनलाइन रिकॉर्ड की सीमाएँ हो सकती हैं; ये प्रमाणित रिकॉर्ड, साइट निरीक्षण या कानूनी जाँच का विकल्प नहीं हैं। भुगतान से पहले संबंधित प्राधिकरण और योग्य प्रॉपर्टी वकील से संपत्ति की पुष्टि अवश्य करें।")}</p></aside>
     </div>;
   }
-  else if(page==="contact") body=<div className="grid gap-8 md:grid-cols-2"><Lead hi={hi}/><iframe title="Map of Jaipur" className="h-96 w-full" loading="lazy" src="https://www.google.com/maps?q=Jaipur,Rajasthan&output=embed"/></div>;
+  else if(page==="contact") body=<div className="space-y-8">
+    <div className="max-w-3xl"><p className="mb-3 text-xs font-semibold uppercase tracking-[.25em] text-gold">MESOTHING · JAIPUR</p><h2 className="text-2xl font-semibold sm:text-3xl">{t("Property Enquiry & Consultation Centre","प्रॉपर्टी पूछताछ और सलाह केंद्र")}</h2><p className="mt-3 leading-7 text-neutral-300">{t("Looking to buy a plot, commercial space, township, flat or villa? Connect with us for property details and site-visit assistance.","प्लॉट, कमर्शियल स्पेस, टाउनशिप, फ्लैट या विला खरीदना चाहते हैं? प्रॉपर्टी की जानकारी और साइट विज़िट के लिए हमसे संपर्क करें।")}</p></div>
+    <div className="grid items-start gap-6 lg:grid-cols-[1.05fr_.95fr]">
+      <Lead hi={hi}/>
+      <div className="space-y-5">
+        <div className="border border-gold/30 bg-white/[.03] p-6 sm:p-7"><p className="text-xs font-semibold uppercase tracking-[.22em] text-gold">{t("YOUR PROPERTY CONSULTANT","आपके प्रॉपर्टी कंसल्टेंट")}</p><h3 className="mt-3 text-2xl font-semibold">Anudesh Saini</h3><p className="mt-1 text-sm text-neutral-400">{t("Your Wealth Creator Anudesh","आपका वेल्थ क्रिएटर अनुदेश")}</p><p className="mt-4 text-sm leading-6 text-neutral-300">{t("Connect with us to discuss your property requirement, get project information or plan a site visit in Jaipur.","अपनी प्रॉपर्टी की ज़रूरत, प्रोजेक्ट की जानकारी या जयपुर में साइट विज़िट के लिए हमसे बात करें।")}</p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2"><a className="btn text-center" href="https://wa.me/919950646443" target="_blank" rel="noopener noreferrer">{t("Chat on WhatsApp","व्हाट्सऐप करें")}</a><a className="flex items-center justify-center border border-gold/50 px-4 py-3 text-center font-semibold text-gold transition hover:bg-gold/10" href="tel:+919950646443">{t("Call us","कॉल करें")}</a></div>
+          <p className="mt-3 text-xs text-neutral-500">WhatsApp / Call: +91 99506 46443</p>
+        </div>
+        <div className="overflow-hidden border border-white/10"><div className="p-4"><h3 className="font-semibold">{t("Find us in Jaipur","जयपुर में हमारा स्थान")}</h3><p className="mt-1 text-sm text-neutral-400">{t("Contact us to arrange a meeting or property site visit.","मीटिंग या प्रॉपर्टी साइट विज़िट तय करने के लिए संपर्क करें।")}</p></div><iframe title="Map of Jaipur" className="h-72 w-full" loading="lazy" src="https://www.google.com/maps?q=Jaipur,Rajasthan&output=embed"/></div>
+      </div>
+    </div>
+  </div>;
   else { const items=await getProperties(); body=<List key={page} hi={hi} items={type?items.filter(p=>p.type===type):items} initial={{q:(await searchParams).q,type}}/>; }
   return <section className="wrap rise py-12"><h1 className="mb-6 text-4xl">{t(en,h)}</h1>{body}</section>;
 }
