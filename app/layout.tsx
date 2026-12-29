@@ -27,7 +27,7 @@ export const metadata={
 };
 export default async function Layout({children}:{children:React.ReactNode}){
   const {hi,t}=await getT();
-  const nav=[["/",t("Home","होम")],["/properties",t("Properties","संपत्तियाँ")],["/residential-plots",t("Plots","प्लॉट")],["/commercial-properties",t("Commercial","व्यावसायिक")],["/townships",t("Townships","टाउनशिप")],["/township-documents",t("Documents","दस्तावेज़")],["/document-library",t("Advanced Library","एडवांस्ड लाइब्रेरी")],["/about",t("About","परिचय")],["/investment-guide",t("Guide","निवेश गाइड")],["/contact",t("Contact","संपर्क")]];
+  const nav=[["/",t("Home","होम")],["/properties",t("Properties","संपत्तियाँ")],["/residential-plots",t("Plots","प्लॉट")],["/commercial-properties",t("Commercial","व्यावसायिक")],["/townships",t("Townships","टाउनशिप")],["/investment-calculator",t("Calculator","कैलकुलेटर")],["/township-documents",t("Documents","दस्तावेज़")],["/document-library",t("Advanced Library","एडवांस्ड लाइब्रेरी")],["/about",t("About","परिचय")],["/investment-guide",t("Guide","निवेश गाइड")],["/contact",t("Contact","संपर्क")]];
   return <html lang={hi?"hi":"en"}><head>
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#111111" />
