@@ -47,6 +47,8 @@ export default async function ContactPage() {
         </p>
       </section>
 
+      <div aria-hidden="true" className="border-t border-dotted border-gold/50" />
+
       <section className="max-w-3xl">
         <h1 className="text-3xl font-semibold leading-tight sm:text-5xl">
           Property Enquiry &amp; Consultation Centre
