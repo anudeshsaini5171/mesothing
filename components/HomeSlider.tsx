@@ -25,7 +25,7 @@ export default function HomeSlider({items,hi,description}:{items:Property[];hi:b
         <p className="text-xs uppercase tracking-[.25em] text-gold">{hi?"उपलब्ध प्रॉपर्टी":"Featured available property"} · {active+1}/{items.length}</p>
         <Link href={`/property/${p.id}`} className="mt-2 inline-block text-2xl font-semibold text-white transition hover:text-gold sm:text-3xl">{(hi&&p.title_hi)||p.title}</Link>
         <p className="mt-1 text-neutral-200">{p.location}</p>
-        <p className="mt-2 text-lg font-semibold text-gold">{inr(p.price)} <span className="text-sm font-normal text-neutral-200"> · {p.area} {unit(p.type)}</span></p>
+        <p className="mt-2 text-lg font-semibold text-gold">{inr(p.price)} <span className="text-sm font-normal text-neutral-200"> · {p.type==="township"?"Starting From ":""}{p.area} {unit(p.type)}</span></p>
         <Link href={`/property/${p.id}`} className="mt-4 inline-flex items-center border border-gold px-5 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">{hi?"प्रॉपर्टी देखें":"Explore property"} <span className="ml-3" aria-hidden="true">→</span></Link>
       </div>
       
