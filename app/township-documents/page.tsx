@@ -1,6 +1,7 @@
 import { getT } from "@/lib/i18n";
 import { getProperties } from "@/lib/data";
 import DocumentCenter from "@/components/DocumentCenter";
+import EnhancedDocumentLibrary from "@/components/EnhancedDocumentLibrary";
 
 export const metadata = {
   title: "Property Documents | meSothing",
@@ -48,6 +49,13 @@ export default async function Page() {
           </p>
         </div>
         <DocumentCenter townships={townships} hi={hi} />
+      </section>
+
+      <section className="mt-14 border-t border-gold/20 pt-10">
+        <EnhancedDocumentLibrary
+          projects={townships.map((x) => ({ id: x.id, title: x.title }))}
+          hi={hi}
+        />
       </section>
 
       <aside className="mt-10 border border-white/10 bg-white/[.025] p-5 sm:p-6">
