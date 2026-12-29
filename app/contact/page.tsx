@@ -32,16 +32,18 @@ export default async function ContactPage() {
     <main className="wrap rise space-y-10 py-12">
       <section className="max-w-3xl">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[.28em] text-gold">
-          meSothing · JAIPUR
+          MESOTHING · JAIPUR
         </p>
         <h1 className="text-3xl font-semibold leading-tight sm:text-5xl">
-          {t("Property Enquiry & Consultation Centre", "प्रॉपर्टी पूछताछ और सलाह केंद्र")}
+          Let's Find Your Perfect Property
         </h1>
+        <p className="mt-3 text-lg font-medium text-gold">
+          Your Wealth Creator Anudesh
+        </p>
         <p className="mt-4 max-w-2xl text-base leading-7 text-neutral-300">
-          {t(
-            "Looking to buy a plot, commercial space, township, flat or villa? Connect with us for property details and site-visit assistance.",
-            "प्लॉट, कमर्शियल स्पेस, टाउनशिप, फ्लैट या विला खरीदना चाहते हैं? प्रॉपर्टी की जानकारी और साइट विज़िट के लिए हमसे संपर्क करें।"
-          )}
+          Whether you are looking for a residential plot, commercial property,
+          township, flat or villa — we are here to help you make a better
+          property decision.
         </p>
       </section>
 
@@ -93,7 +95,7 @@ export default async function ContactPage() {
           </ActionIcon>
           <h2 className="font-semibold">{t("Site Visit", "साइट विज़िट")}</h2>
           <p className="mt-2 text-xs font-semibold leading-5 text-gold">
-            {t("Schedule Your Free Site Visit on WhatsApp", "व्हाट्सऐप पर अपनी मुफ़्त साइट विज़िट शेड्यूल करें")}
+            Schedule Your Free Site Visit on WhatsApp
           </p>
         </a>
 
@@ -123,7 +125,7 @@ export default async function ContactPage() {
             </p>
             <h2 className="mt-3 text-2xl font-semibold">Anudesh Saini</h2>
             <p className="mt-1 text-sm text-neutral-400">
-              {t("Your Wealth Creator Anudesh", "आपका वेल्थ क्रिएटर अनुदेश")}
+              Your Wealth Creator Anudesh
             </p>
             <p className="mt-4 text-sm leading-6 text-neutral-300">
               {t(
