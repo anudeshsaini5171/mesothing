@@ -20,7 +20,6 @@ export default function EnhancedDocumentLibrary({ projects, hi }: Props) {
   const [docs, setDocs] = useState<LibraryDoc[]>([]);
   const [project, setProject] = useState("");
   const [category, setCategory] = useState("all");
-  const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<LibraryDoc | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -56,9 +55,8 @@ export default function EnhancedDocumentLibrary({ projects, hi }: Props) {
     const projectMatch = !!project && d.township_id === project;
     const categoryMatch = category === "all" || d.category === category;
     const projectName = projects.find(p => p.id === d.township_id)?.title ?? "";
-    const text = [d.title, projectName, d.reference_number ?? "", d.issuing_authority ?? ""].join(" ").toLowerCase();
-    return projectMatch && categoryMatch && text.includes(query.trim().toLowerCase());
-  }), [docs, project, category, query, projects]);
+    return projectMatch && categoryMatch;
+  }), [docs, project, category]);
 
   const projectDocs = project ? docs.filter(d => d.township_id === project) : [];
   const projectName = projects.find(p => p.id === project);
@@ -95,7 +93,6 @@ export default function EnhancedDocumentLibrary({ projects, hi }: Props) {
             <option value="all">{t("All document types", "सभी दस्तावेज़ प्रकार")}</option>
             {CATEGORIES.map(c => <option key={c[0]} value={c[0]}>{hi ? c[2] : c[1]}</option>)}
           </select>
-          <input className="input" value={query} onChange={e => setQuery(e.target.value)} placeholder={t("Search title or reference…", "दस्तावेज़ या रेफरेंस खोजें…")} aria-label={t("Search documents", "दस्तावेज़ खोजें")} />
         </>}
       </div>
       {project !== "all" && projectName && <div className="mt-5 border-l-2 border-gold bg-white/[.03] p-4">
