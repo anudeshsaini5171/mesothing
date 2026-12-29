@@ -35,6 +35,23 @@ export default async function ContactPage() {
           MESOTHING · JAIPUR
         </p>
         <h1 className="text-3xl font-semibold leading-tight sm:text-5xl">
+          Let's Find Your Perfect Property
+        </h1>
+        <p className="mt-3 text-lg font-medium text-gold">
+          Your Wealth Creator Anudesh
+        </p>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-neutral-300">
+          Whether you are looking for a residential plot, commercial property,
+          township, flat or villa — we are here to help you make a better
+          property decision.
+        </p>
+      </section>
+
+      <section className="max-w-3xl">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[.28em] text-gold">
+          MESOTHING · JAIPUR
+        </p>
+        <h1 className="text-3xl font-semibold leading-tight sm:text-5xl">
           Property Enquiry &amp; Consultation Centre
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-neutral-300">
