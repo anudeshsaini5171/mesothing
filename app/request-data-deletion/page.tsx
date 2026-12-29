@@ -43,12 +43,19 @@ export default function RequestDataDeletionPage() {
 
     setBusy(true);
     setMessage("");
-    const { error } = await db.from("data_deletion_requests").insert({
-      full_name,
-      contact,
-      details: details || null,
-      status: "pending",
-    });
+    let error: { message: string } | null = null;
+    try {
+      const result = await db.from("data_deletion_requests").insert({
+        full_name,
+        contact,
+        reason: details,
+        status: "pending",
+      });
+      error = result.error;
+    } catch (err) {
+      console.error("Data deletion request submission failed:", err);
+      error = { message: "Network or unexpected submission error" };
+    }
     setBusy(false);
 
     if (error) {
