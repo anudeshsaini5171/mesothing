@@ -35,15 +35,13 @@ export default async function ContactPage() {
           MESOTHING · JAIPUR
         </p>
         <h1 className="text-3xl font-semibold leading-tight sm:text-5xl">
-          Let's Find Your Perfect Property
+          Property Enquiry &amp; Consultation Centre
         </h1>
-        <p className="mt-3 text-lg font-medium text-gold">
-          Your Wealth Creator Anudesh
-        </p>
         <p className="mt-4 max-w-2xl text-base leading-7 text-neutral-300">
-          Whether you are looking for a residential plot, commercial property,
-          township, flat or villa — we are here to help you make a better
-          property decision.
+          {t(
+            "Looking to buy a plot, commercial space, township, flat or villa? Connect with us for property details and site-visit assistance.",
+            "प्लॉट, कमर्शियल स्पेस, टाउनशिप, फ्लैट या विला खरीदना चाहते हैं? प्रॉपर्टी की जानकारी और साइट विज़िट के लिए हमसे संपर्क करें।"
+          )}
         </p>
       </section>
 
