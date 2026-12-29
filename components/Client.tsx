@@ -23,7 +23,7 @@ export function Lead({hi,property=""}:{hi:boolean;property?:string}){
     if(error) return setMsg(t("Could not send. Please try again or contact us on WhatsApp.","भेजा नहीं जा सका। दोबारा कोशिश करें या व्हाट्सऐप पर संपर्क करें।"));
     form.reset(); setMsg(t("Thank you! Your enquiry has been received.","धन्यवाद! आपकी पूछताछ हमें मिल गई है।"));
   }
-  return <div className="border border-gold/30 bg-white/[.03] p-5 sm:p-7">
+  return <div id="property-enquiry" className="border border-gold/30 bg-white/[.03] p-5 sm:p-7">
     <p className="mb-2 text-xs font-semibold uppercase tracking-[.24em] text-gold">{t("PROPERTY ENQUIRY","प्रॉपर्टी पूछताछ")}</p>
     <h2 className="mb-2 text-2xl font-semibold">{t("Tell us what you're looking for","बताइए, आप कैसी प्रॉपर्टी खोज रहे हैं")}</h2>
     <p className="mb-6 text-sm leading-6 text-neutral-400">{t("Share a few details and our team will get in touch with you.","कुछ जानकारी दें, हमारी टीम आपसे संपर्क करेगी।")}</p>
