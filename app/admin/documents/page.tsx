@@ -3,8 +3,8 @@ import Link from "next/link";
 import { useEffect, useState, FormEvent } from "react";
 import { db } from "@/lib/data";
 import { BUCKET, CATEGORIES, Doc, Township } from "@/lib/documents";
-export default function ManageDocuments(){
-  const [ok,setOk]=useState<boolean|null>(null),[towns,setTowns]=useState<Township[]>([]),[town,setTown]=useState(""),[docs,setDocs]=useState<Doc[]>([]),[edit,setEdit]=useState<Doc|null>(null),[msg,setMsg]=useState(""),[busy,setBusy]=useState(false);
+type ManagedDoc = Doc & { issued_on?: string | null; issuing_authority?: string | null; reference_number?: string | null; verification_url?: string | null };\nexport default function ManageDocuments(){
+  const [ok,setOk]=useState<boolean|null>(null),[towns,setTowns]=useState<Township[]>([]),[town,setTown]=useState(""),[docs,setDocs]=useState<ManagedDoc[]>([]),[edit,setEdit]=useState<ManagedDoc|null>(null),[msg,setMsg]=useState(""),[busy,setBusy]=useState(false);
   useEffect(()=>{(async()=>{
     if(!db) return setOk(false);
     const {data}=await db.rpc("is_admin"); setOk(!!data);
@@ -31,7 +31,7 @@ export default function ManageDocuments(){
         if(error){ added=""; throw error; }
       }
       setMsg("Saving details…");
-      const row={township_id:town,category:String(f.get("category")),title:String(f.get("title")).trim(),file_path:path,published:f.has("published")};
+      const verificationUrl=String(f.get("verification_url")??"").trim();\n      if(verificationUrl && !/^https?:\\/\\//i.test(verificationUrl)) throw new Error("Verification link must start with http:// or https://");\n      const row={township_id:town,category:String(f.get("category")),title:String(f.get("title")).trim(),file_path:path,published:f.has("published"),issued_on:String(f.get("issued_on")??"")||null,issuing_authority:String(f.get("issuing_authority")??"").trim()||null,reference_number:String(f.get("reference_number")??"").trim()||null,verification_url:verificationUrl||null};
       const {error}=edit?await db.from("township_documents").update(row).eq("id",edit.id).select().single():await db.from("township_documents").insert(row);
       if(error) throw error;
       let note="Saved successfully.";
@@ -71,7 +71,7 @@ export default function ManageDocuments(){
       <select name="category" className="input" aria-label="Category" defaultValue={edit?.category}>{CATEGORIES.map(c=><option key={c[0]} value={c[0]}>{c[1]}</option>)}</select>
       <input name="title" className="input" required maxLength={150} placeholder="Document title" defaultValue={edit?.title}/>
       <label>{edit?"Replace PDF (optional)":"PDF file (max 20 MB)"}<input name="file" type="file" accept="application/pdf" className="mt-1 block w-full"/></label>
-      <label><input type="checkbox" name="published" defaultChecked={edit?.published}/> Published</label>
+      <input name="issued_on" type="date" className="input" aria-label="Issue date" defaultValue={edit?.issued_on??""} placeholder="Issue date"/>\n      <input name="issuing_authority" className="input" maxLength={180} placeholder="Issuing authority (optional)" defaultValue={edit?.issuing_authority??""}/>\n      <input name="reference_number" className="input" maxLength={120} placeholder="Reference number (optional)" defaultValue={edit?.reference_number??""}/>\n      <input name="verification_url" type="url" className="input" maxLength={500} placeholder="Official verification URL (optional)" defaultValue={edit?.verification_url??""}/>\n      <label><input type="checkbox" name="published" defaultChecked={edit?.published}/> Published</label>
       <button className="btn" disabled={busy}>{busy?"Please wait…":edit?"Update document":"Upload document"}</button>
       {edit&&<button type="button" disabled={busy} onClick={()=>setEdit(null)}>Cancel edit</button>}
     </form>}
