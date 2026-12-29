@@ -1,8 +1,8 @@
 import {NextResponse} from "next/server";
 import {createClient} from "@supabase/supabase-js";
 export const runtime="nodejs";
-const clean=(s:string)=>s.replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g,"$1").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\\s+/g," ").trim();
-const get=(s:string,t:string)=>{const m=s.match(new RegExp("<"+t+"[^>]*>([\\s\\S]*?)</"+t+">","i"));return m?clean(m[1]):""};
+const clean=(s:string)=>s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g," ").trim();
+const get=(s:string,t:string)=>{const m=s.match(new RegExp("<"+t+"[^>]*>([\s\S]*?)</"+t+">","i"));return m?clean(m[1]):""};
 export async function GET(req:Request){
  const secret=process.env.CRON_SECRET;
  if(!secret||req.headers.get("authorization")!=="Bearer "+secret)return NextResponse.json({error:"Unauthorized"},{status:401});
@@ -12,9 +12,9 @@ export async function GET(req:Request){
  const supa=createClient(url,key,{auth:{persistSession:false}});let added=0,duplicates=0;const errors:string[]=[];
  for(const feed of feeds){try{
   const res=await fetch(feed,{signal:AbortSignal.timeout(12000),headers:{"user-agent":"meSothingKnowledge/1.0"}});if(!res.ok)throw Error("HTTP "+res.status);
-  const xml=await res.text(),items=[...xml.matchAll(/<(item|entry)\\b[^>]*>([\\s\\S]*?)<\\/\\1>/gi)].slice(0,15);
+  const xml=await res.text(),items=[...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].slice(0,15);
   for(const m of items){const block=m[2],title=get(block,"title"),link=get(block,"link")||block.match(/<link[^>]*href=["']([^"']+)["']/i)?.[1]||get(block,"guid"),summary=get(block,"description")||get(block,"summary")||get(block,"content");
-   if(!title||!/^https?:\\/\\//i.test(link))continue;
+   if(!title||!/^https?:\/\//i.test(link))continue;
    const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,90)+"-"+Buffer.from(link).toString("base64url").slice(0,8);
    const {data,error}=await supa.rpc("ingest_knowledge_article",{p_secret:secret,p_title:title,p_slug:slug,p_category:"news",p_summary:summary.slice(0,700)||"Imported news item. Add an editorial summary before publishing.",p_source_name:new URL(feed).hostname,p_source_url:link});
    if(error)throw error;if(data)added++;else duplicates++;
