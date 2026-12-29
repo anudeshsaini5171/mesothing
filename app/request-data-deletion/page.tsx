@@ -48,7 +48,7 @@ export default function RequestDataDeletionPage() {
       const result = await db.from("data_deletion_requests").insert({
         full_name,
         contact,
-        reason: details,
+        details,
         status: "pending",
       });
       error = result.error;
