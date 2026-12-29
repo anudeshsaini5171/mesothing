@@ -40,7 +40,7 @@ export default function EnhancedDocumentLibrary({ projects, hi }: Props) {
         const { data: signed } = await storage.createSignedUrl(doc.file_path, 3600);
         return signed?.signedUrl ? { ...doc, ...((doc as LibraryDoc)), view: signed.signedUrl } as LibraryDoc : null;
       }));
-      if (active) { setDocs(result.filter((d): d is LibraryDoc => !!d)); setLoading(false); }
+      if (active) {\n        const loaded = result.filter((d): d is LibraryDoc => !!d);\n        setDocs(loaded);\n        const requestedId = new URLSearchParams(window.location.search).get("doc");\n        if (requestedId) setSelected(loaded.find(d => d.id === requestedId) ?? null);\n        setLoading(false);\n      }
     }
     load();
     return () => { active = false; };
