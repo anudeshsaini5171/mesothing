@@ -26,7 +26,7 @@ export default function InvestmentCalculator({ hi = false }: { hi?: boolean }) {
   const [tab, setTab] = useState("property");
   const [compare, setCompare] = useState([{ name: "Property B", cost: 4000000, appreciation: 7 }, { name: "Property C", cost: 5000000, appreciation: 9 }]);
   const [showReport, setShowReport] = useState(false);
-  const t = (en: string, hn: string) => hi ? hn : en;
+  const t = (en: string, hn: string = en) => hi ? hn : en;
   const set = (key: keyof Calc, value: string) => setV(old => ({ ...old, [key]: ["project","location","unitNo","propertyType","unit"].includes(key) ? value : Math.max(0, Number(value) || 0) }));
   const data = useMemo(() => {
     const base = v.area * v.rate;
