@@ -47,7 +47,12 @@ export default async function ContactPage() {
         </p>
       </section>
 
-      <div aria-hidden="true" className="border-t border-dotted border-gold/50" />
+      <div aria-hidden="true" className="flex items-center gap-3 py-1">
+        <span className="h-[3px] w-12 rounded-full bg-gold/90" />
+        <span className="h-[3px] w-3 rounded-full bg-gold/70" />
+        <span className="h-[3px] w-3 rounded-full bg-gold/50" />
+        <span className="h-[3px] w-3 rounded-full bg-gold/35" />
+      </div>
 
       <section className="max-w-3xl">
         <h1 className="text-3xl font-semibold leading-tight sm:text-5xl">
