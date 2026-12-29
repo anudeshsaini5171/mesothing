@@ -48,9 +48,6 @@ export default async function ContactPage() {
       </section>
 
       <section className="max-w-3xl">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[.28em] text-gold">
-          MESOTHING · JAIPUR
-        </p>
         <h1 className="text-3xl font-semibold leading-tight sm:text-5xl">
           Property Enquiry &amp; Consultation Centre
         </h1>
