@@ -15,4 +15,6 @@ export const inr = (n:number) => new Intl.NumberFormat("en-IN",{style:"currency"
 export const unit = (t:string) => t==="plot"||t==="township" ? "sq yd" : "sq ft";
 export const wa = (msg:string) => process.env.NEXT_PUBLIC_WHATSAPP ? `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP}?text=${encodeURIComponent(msg)}` : "/contact";
 
-export function getBrowserAuthClient() {\n  return db;\n}
+export function getBrowserAuthClient() {
+  return db;
+}
