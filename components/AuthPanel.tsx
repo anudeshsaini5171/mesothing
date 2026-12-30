@@ -21,7 +21,6 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
   const [otp, setOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -30,9 +29,6 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
     e.preventDefault();
     setMessage("");
     setError("");
-    if (typeof window !== "undefined") {
-      try { window.sessionStorage.setItem("mesothing-auth-session-only", rememberMe ? "no" : "yes"); } catch {}
-    }
     const auth = getBrowserAuthClient();
     if (!auth) {
       setError("Login service is not configured yet. Please try again later.");
@@ -86,9 +82,6 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
   async function googleSignIn() {
     setError("");
     setMessage("");
-    if (typeof window !== "undefined") {
-      try { window.sessionStorage.setItem("mesothing-auth-session-only", rememberMe ? "no" : "yes"); } catch {}
-    }
     const auth = getBrowserAuthClient();
     if (!auth) {
       setError("Login service is not configured yet. Please try again later.");
@@ -141,7 +134,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
                   </span>
                 </label>
               )}
-              {mode === "login" && <div className="flex items-center justify-between text-xs"><label className="flex items-center gap-2 text-slate-300"><input type="checkbox" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} className="accent-indigo-400" /> Remember Me</label><Link href="/forgot-password" className="auth-link">Forgot Password?</Link></div>}
+              {mode === "login" && <div className="flex justify-end text-xs"><Link href="/forgot-password" className="auth-link">Forgot Password?</Link></div>}
               <button className="auth-primary" type="submit" disabled={busy}>{busy ? "PLEASE WAIT…" : mode === "signup" && otpSent ? "VERIFY EMAIL" : content.button}<span aria-hidden="true"> →</span></button>
             </form>
             {mode === "login" && (
