@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/site";
 import { getT } from "@/lib/i18n";
 import { wa } from "@/lib/data";
 import { Lang } from "@/components/Client";
+import AuthNav from "@/components/AuthNav";
 import WelcomeIntro from "@/components/WelcomeIntro";
 export const metadata={
   metadataBase:new URL(SITE_URL),
@@ -88,7 +89,7 @@ export default async function Layout({children}:{children:React.ReactNode}){
   <svg className="meso-trail-svg" viewBox="0 0 260 64" aria-hidden="true">
     <path className="meso-continuous-trail" pathLength="1000" d="M24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47" />
   </svg>
-</Link>{nav.map(([h,l])=><Link key={h} href={h} className="hover:text-gold">{l}</Link>)}<Lang hi={hi}/><Link href="/login" className="rounded-full border border-gold/50 px-4 py-2 text-gold hover:bg-gold hover:text-ink">Sign In</Link></nav></header>
+</Link>{nav.map(([h,l])=><Link key={h} href={h} className="hover:text-gold">{l}</Link>)}<Lang hi={hi}/><AuthNav /></nav></header>
     <main className="min-h-screen">{children}</main>
     <footer className="border-t border-gold/30 py-8"><div className="wrap"><p className="text-gold">Your Wealth Creator Anudesh</p><p>meSothing, Jaipur, Rajasthan, India</p><div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="/privacy-policy.html" className="text-gold underline underline-offset-4 hover:opacity-80">Privacy Policy</a><a href="/terms-of-service" className="text-gold underline underline-offset-4 hover:opacity-80">Terms of Service</a><a href="/request-data-deletion" className="text-gold underline underline-offset-4 hover:opacity-80">Request Data Deletion</a></div></div></footer>
     <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2">
