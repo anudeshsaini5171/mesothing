@@ -14,3 +14,13 @@ export async function getProperties():Promise<Property[]> {
 export const inr = (n:number) => new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);
 export const unit = (t:string) => t==="plot"||t==="township" ? "sq yd" : "sq ft";
 export const wa = (msg:string) => process.env.NEXT_PUBLIC_WHATSAPP ? `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP}?text=${encodeURIComponent(msg)}` : "/contact";
+
+export function getBrowserAuthClient() {
+  if (!url || !key) return null;
+  if (typeof window !== "undefined" && window.sessionStorage.getItem("mesothing-auth-session-only") === "yes") {
+    return createClient(url, key, {
+      auth: { storage: window.sessionStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+    });
+  }
+  return db;
+}
