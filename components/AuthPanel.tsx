@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { db } from "@/lib/data";
+import { getBrowserAuthClient } from "@/lib/data";
 
 type Mode = "login" | "signup" | "forgot" | "reset";
 
@@ -19,6 +19,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -27,19 +28,23 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
     e.preventDefault();
     setMessage("");
     setError("");
-    if (!db) {
+    if (typeof window !== "undefined") {
+      try { window.sessionStorage.setItem("mesothing-auth-session-only", rememberMe ? "no" : "yes"); } catch {}
+    }
+    const auth = getBrowserAuthClient();
+    if (!auth) {
       setError("Login service is not configured yet. Please try again later.");
       return;
     }
     setBusy(true);
     try {
       if (mode === "login") {
-        const { error: authError } = await db.auth.signInWithPassword({ email: email.trim(), password });
+        const { error: authError } = await auth.auth.signInWithPassword({ email: email.trim(), password });
         if (authError) throw authError;
         router.replace("/dashboard");
         router.refresh();
       } else if (mode === "signup") {
-        const { data, error: authError } = await db.auth.signUp({
+        const { data, error: authError } = await auth.auth.signUp({
           email: email.trim(),
           password,
           options: { emailRedirectTo: window.location.origin + "/dashboard" },
@@ -52,13 +57,13 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
           setMessage("Account created. Please check your email and confirm your address before signing in.");
         }
       } else if (mode === "forgot") {
-        const { error: authError } = await db.auth.resetPasswordForEmail(email.trim(), {
+        const { error: authError } = await auth.auth.resetPasswordForEmail(email.trim(), {
           redirectTo: window.location.origin + "/reset-password",
         });
         if (authError) throw authError;
         setMessage("If an account exists for this email, a password reset link has been sent.");
       } else {
-        const { error: authError } = await db.auth.updateUser({ password });
+        const { error: authError } = await auth.auth.updateUser({ password });
         if (authError) throw authError;
         setMessage("Your password has been updated. You can now sign in.");
         setPassword("");
@@ -73,12 +78,16 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
   async function googleSignIn() {
     setError("");
     setMessage("");
-    if (!db) {
+    if (typeof window !== "undefined") {
+      try { window.sessionStorage.setItem("mesothing-auth-session-only", rememberMe ? "no" : "yes"); } catch {}
+    }
+    const auth = getBrowserAuthClient();
+    if (!auth) {
       setError("Login service is not configured yet. Please try again later.");
       return;
     }
     setBusy(true);
-    const { error: authError } = await db.auth.signInWithOAuth({
+    const { error: authError } = await auth.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: window.location.origin + "/dashboard" },
     });
@@ -120,7 +129,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
                   </span>
                 </label>
               )}
-              {mode === "login" && <div className="flex items-center justify-between text-xs"><label className="flex items-center gap-2 text-slate-300"><input type="checkbox" defaultChecked className="accent-indigo-400" /> Remember Me</label><Link href="/forgot-password" className="auth-link">Forgot Password?</Link></div>}
+              {mode === "login" && <div className="flex items-center justify-between text-xs"><label className="flex items-center gap-2 text-slate-300"><input type="checkbox" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} className="accent-indigo-400" /> Remember Me</label><Link href="/forgot-password" className="auth-link">Forgot Password?</Link></div>}
               <button className="auth-primary" type="submit" disabled={busy}>{busy ? "PLEASE WAIT…" : content.button}<span aria-hidden="true"> →</span></button>
             </form>
             {mode === "login" && (
