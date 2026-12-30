@@ -107,10 +107,10 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
               <p className="mt-2 text-sm leading-6 text-slate-300">{content.subtitle}</p>
             </div>
             <form onSubmit={submit} className="grid gap-4">
-              <label className="auth-label">
+              {mode !== "reset" && <label className="auth-label">
                 Email Address
                 <input className="auth-input" type="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter your email" />
-              </label>
+              </label>}
               {(mode === "login" || mode === "signup" || mode === "reset") && (
                 <label className="auth-label">
                   {mode === "reset" ? "New Password" : "Password"}
@@ -120,7 +120,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
                   </span>
                 </label>
               )}
-              {mode === "login" && <div className="flex justify-end"><Link href="/forgot-password" className="auth-link">Forgot Password?</Link></div>}
+              {mode === "login" && <div className="flex items-center justify-between text-xs"><label className="flex items-center gap-2 text-slate-300"><input type="checkbox" defaultChecked className="accent-indigo-400" /> Remember Me</label><Link href="/forgot-password" className="auth-link">Forgot Password?</Link></div>}
               <button className="auth-primary" type="submit" disabled={busy}>{busy ? "PLEASE WAIT…" : content.button}<span aria-hidden="true"> →</span></button>
             </form>
             {mode === "login" && (
@@ -140,7 +140,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
             </p>
           </div>
         </div>
-        <p className="mt-6 text-center text-xs tracking-wide text-slate-500">SECURE ACCESS · PRIVACY PROTECTED · YOUR EXPERIENCE</p>
+        <p className="mt-6 text-center text-xs tracking-wide text-slate-500">Secure • Simple • Personal</p>
         <Link href="/" className="auth-back">← Explore meSothing without signing in</Link>
       </section>
     </main>
