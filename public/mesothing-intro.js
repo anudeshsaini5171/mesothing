@@ -3,8 +3,6 @@
  * Optional real photo: add data-bg="/images/township.jpg" to that tag.
  */
 (function () {
-  // Temporarily disabled while testing Android app relaunch stability.
-  return;
   var d = document, w = window, self = d.currentScript;
   if (w.__mesoIntro || !d.body) return;
   w.__mesoIntro = true;
