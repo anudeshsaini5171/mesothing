@@ -26,7 +26,7 @@ const slides = [
   },
 ];
 
-const STORAGE_KEY = "mesothing-welcome-complete-v1";
+const STORAGE_KEY = "mesothing-welcome-seen-this-session-v1";
 
 export default function WelcomeIntro() {
   const [ready, setReady] = useState(false);
@@ -35,7 +35,7 @@ export default function WelcomeIntro() {
 
   useEffect(() => {
     try {
-      setVisible(window.localStorage.getItem(STORAGE_KEY) !== "yes");
+      setVisible(window.sessionStorage.getItem(STORAGE_KEY) !== "yes");
     } catch {
       setVisible(false);
     }
@@ -43,7 +43,7 @@ export default function WelcomeIntro() {
   }, []);
 
   function finish() {
-    try { window.localStorage.setItem(STORAGE_KEY, "yes"); } catch {}
+    try { window.sessionStorage.setItem(STORAGE_KEY, "yes"); } catch {}
     window.location.assign("/login");
   }
 
