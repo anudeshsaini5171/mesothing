@@ -18,6 +18,8 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [otp, setOtp] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -38,7 +40,12 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
     }
     setBusy(true);
     try {
-      if (mode === "login") {
+      if (mode === "signup" && otpSent) {
+        const { error: verifyError } = await auth.auth.verifyOtp({ email: email.trim(), token: otp.trim(), type: "signup" });
+        if (verifyError) throw verifyError;
+        router.replace("/dashboard");
+        router.refresh();
+      } else if (mode === "login") {
         const { error: authError } = await auth.auth.signInWithPassword({ email: email.trim(), password });
         if (authError) throw authError;
         router.replace("/dashboard");
@@ -54,7 +61,8 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
           router.replace("/dashboard");
           router.refresh();
         } else {
-          setMessage("Account created. Please check your email and confirm your address before signing in.");
+          setOtpSent(true);
+          setMessage("We sent a 6-digit confirmation code to your email. Enter it below to verify your account.");
         }
       } else if (mode === "forgot") {
         const { error: authError } = await auth.auth.resetPasswordForEmail(email.trim(), {
@@ -116,11 +124,15 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
               <p className="mt-2 text-sm leading-6 text-slate-300">{content.subtitle}</p>
             </div>
             <form onSubmit={submit} className="grid gap-4">
-              {mode !== "reset" && <label className="auth-label">
+              {mode === "signup" && otpSent && <label className="auth-label">
+                Email Verification Code
+                <input className="auth-input" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={otp} onChange={(e) => setOtp(e.target.value.replace(/\\D/g, "").slice(0, 6))} placeholder="Enter 6-digit code" />
+              </label>}
+              {mode !== "reset" && !otpSent && <label className="auth-label">
                 Email Address
                 <input className="auth-input" type="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter your email" />
               </label>}
-              {(mode === "login" || mode === "signup" || mode === "reset") && (
+              {(mode === "login" || (mode === "signup" && !otpSent) || mode === "reset") && (
                 <label className="auth-label">
                   {mode === "reset" ? "New Password" : "Password"}
                   <span className="auth-password-wrap">
@@ -130,7 +142,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
                 </label>
               )}
               {mode === "login" && <div className="flex items-center justify-between text-xs"><label className="flex items-center gap-2 text-slate-300"><input type="checkbox" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} className="accent-indigo-400" /> Remember Me</label><Link href="/forgot-password" className="auth-link">Forgot Password?</Link></div>}
-              <button className="auth-primary" type="submit" disabled={busy}>{busy ? "PLEASE WAIT…" : content.button}<span aria-hidden="true"> →</span></button>
+              <button className="auth-primary" type="submit" disabled={busy}>{busy ? "PLEASE WAIT…" : mode === "signup" && otpSent ? "VERIFY EMAIL" : content.button}<span aria-hidden="true"> →</span></button>
             </form>
             {mode === "login" && (
               <>
@@ -143,6 +155,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
             )}
             {message && <p role="status" className="auth-message">{message}</p>}
             {error && <p role="alert" className="auth-error">{error}</p>}
+            {mode === "signup" && otpSent && <button type="button" className="auth-link mt-4 block w-full text-center text-xs" onClick={() => { setOtpSent(false); setOtp(""); setMessage(""); }}>Change email address</button>}
             <p className="mt-7 text-center text-sm text-slate-300">
               {content.foot}{" "}
               <Link className="auth-link font-semibold" href={mode === "login" ? "/signup" : "/login"}>{content.link}</Link>
