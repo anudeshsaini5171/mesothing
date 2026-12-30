@@ -41,7 +41,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
     setBusy(true);
     try {
       if (mode === "signup" && otpSent) {
-        const { error: verifyError } = await auth.auth.verifyOtp({ email: email.trim(), token: otp.trim(), type: "signup" });
+        const { error: verifyError } = await auth.auth.verifyOtp({ email: email.trim(), token: otp.trim(), type: "email" });
         if (verifyError) throw verifyError;
         router.replace("/dashboard");
         router.refresh();
