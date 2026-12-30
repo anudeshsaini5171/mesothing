@@ -44,7 +44,7 @@ export default function WelcomeIntro() {
 
   function finish() {
     try { window.localStorage.setItem(STORAGE_KEY, "yes"); } catch {}
-    setVisible(false);
+    window.location.assign("/login");
   }
 
   if (!ready || !visible) return null;
