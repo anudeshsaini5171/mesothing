@@ -360,7 +360,7 @@ body[data-theme="light"] .dashboard-shell .dashboard-signout-all:hover {
 }
 
 
-/* Light-mode readability and continuous brand motion corrections */
+/* Final Light Mode fixes: keep the Dark Mode one-time animation timing. */
 body[data-theme="light"] .home-property-slider .home-slider-description,
 body[data-theme="light"] .home-property-slider .home-slider-location,
 body[data-theme="light"] .home-property-slider .home-slider-price,
@@ -375,31 +375,29 @@ body[data-theme="light"] .home-property-slider .home-slider-eyebrow {
 body[data-theme="light"] .home-property-slider .home-slider-cta {
   color:#fff!important;
   border-color:#f0cf8a!important;
-  background:rgba(8,18,34,.48)!important;
+  background:rgba(8,18,34,.58)!important;
   text-shadow:0 1px 4px #000!important;
 }
 body[data-theme="light"] .meso-trail-svg .meso-continuous-trail {
   stroke:#173b68!important;
-  stroke-width:3.2;
-  stroke-dasharray:110 890;
-  stroke-dashoffset:0;
-  opacity:1;
-  animation:meso-trail-loop 3.2s linear infinite!important;
   filter:drop-shadow(0 0 4px rgba(23,59,104,.8)) drop-shadow(0 0 8px rgba(23,59,104,.45))!important;
+  /* Keep the original one-time 4.8s Dark Mode animation and dash settings. */
 }
-@keyframes meso-trail-loop {
-  from {stroke-dashoffset:0}
-  to {stroke-dashoffset:-1000}
+body[data-theme="light"] .meso-letter,
+body[data-theme="light"] .meso-final-g {
+  animation-name:meso-letter-write-blue!important;
 }
-body[data-theme="light"] .meso-letter-1{animation:meso-letter-write-blue 2.8s ease-in-out .0s infinite!important}
-body[data-theme="light"] .meso-letter-2{animation:meso-letter-write-blue 2.8s ease-in-out .12s infinite!important}
-body[data-theme="light"] .meso-letter-3{animation:meso-letter-write-blue 2.8s ease-in-out .24s infinite!important}
-body[data-theme="light"] .meso-letter-4{animation:meso-letter-write-blue 2.8s ease-in-out .36s infinite!important}
-body[data-theme="light"] .meso-letter-5{animation:meso-letter-write-blue 2.8s ease-in-out .48s infinite!important}
-body[data-theme="light"] .meso-letter-6{animation:meso-letter-write-blue 2.8s ease-in-out .60s infinite!important}
-body[data-theme="light"] .meso-letter-7{animation:meso-letter-write-blue 2.8s ease-in-out .72s infinite!important}
-body[data-theme="light"] .meso-letter-8{animation:meso-letter-write-blue 2.8s ease-in-out .84s infinite!important}
-body[data-theme="light"] .meso-final-g{animation:meso-g-glow-blue 2.8s ease-in-out .96s infinite!important}
+body[data-theme="light"] .meso-final-g {
+  animation-name:meso-g-glow-blue!important;
+}
+@keyframes meso-letter-write-blue {
+  0%,100%{text-shadow:none;filter:none}
+  35%,65%{text-shadow:0 0 7px rgba(255,255,255,.9),0 0 16px rgba(54,104,158,.8),0 0 25px rgba(23,59,104,.6);filter:brightness(1.18)}
+}
+@keyframes meso-g-glow-blue {
+  0%,18%,42%,58%,82%,100%{text-shadow:none;filter:none}
+  28%,36%,68%,76%{text-shadow:0 0 8px rgba(255,255,255,.9),0 0 18px rgba(54,104,158,.8),0 0 30px rgba(23,59,104,.65);filter:brightness(1.22)}
+}
 body[data-theme="light"] .dashboard-menu{display:grid;gap:10px;min-width:230px;padding:16px}
 body[data-theme="light"] .dashboard-menu a,
 body[data-theme="light"] .dashboard-menu button{display:block;width:100%;min-height:40px;padding:10px 12px;border-radius:8px;text-align:left;line-height:1.4}
