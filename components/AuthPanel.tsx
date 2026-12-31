@@ -49,7 +49,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
       } else if (mode === "login") {
         const { error: authError } = await auth.auth.signInWithPassword({ email: email.trim(), password });
         if (authError) throw authError;
-        router.replace("/dashboard");
+        router.replace("/?postLoginIntro=1");
         router.refresh();
       } else if (mode === "signup") {
         const { data, error: authError } = await auth.auth.signUp({
@@ -59,7 +59,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
         });
         if (authError) throw authError;
         if (data.session) {
-          router.replace("/dashboard");
+          router.replace("/?postLoginIntro=1");
           router.refresh();
         } else {
           setOtpSent(true);
@@ -96,7 +96,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
     setBusy(true);
     const { error: authError } = await auth.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: window.location.origin + "/dashboard" },
+      options: { redirectTo: window.location.origin + "/?postLoginIntro=1" },
     });
     if (authError) {
       setError(authError.message);
