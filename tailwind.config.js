@@ -1,1 +1,1 @@
-module.exports={content:["./app/**/*.tsx","./components/**/*.tsx"],theme:{extend:{colors:{gold:"#C9A24B",ink:"#0A0A0A"}}},plugins:[]}
+module.exports={content:["./app/**/*.tsx","./components/**/*.tsx"],theme:{extend:{colors:{gold:"#D4B16A",ink:"#0B1728"}}},plugins:[]}
