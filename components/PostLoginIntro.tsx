@@ -4,19 +4,23 @@ import { useEffect, useRef } from "react";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
 
+function getNextPath() {
+  if (typeof window === "undefined") return "/dashboard";
+  const value = new URLSearchParams(window.location.search).get("next");
+  return value && value.startsWith("/") && !value.startsWith("//") && !value.includes("\\") ? value : "/dashboard";
+}
+
 export default function PostLoginIntro() {
   const router = useRouter();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    return () => {
-      if (timer.current) clearTimeout(timer.current);
-    };
+  useEffect(() => () => {
+    if (timer.current) clearTimeout(timer.current);
   }, []);
 
-  function continueToDashboard() {
+  function continueToDestination() {
     if (timer.current) clearTimeout(timer.current);
-    router.replace("/dashboard");
+    router.replace(getNextPath());
     router.refresh();
   }
 
@@ -26,13 +30,14 @@ export default function PostLoginIntro() {
         src="/mesothing-intro.js"
         strategy="afterInteractive"
         onReady={() => {
-          if (!timer.current) timer.current = setTimeout(continueToDashboard, 3650);
+          if (!timer.current) timer.current = setTimeout(continueToDestination, 3650);
         }}
       />
       <div>
         <p className="font-serif text-4xl">meSothing</p>
         <p className="mt-3 text-sm tracking-[.18em] text-[#e0cba8]">Your Wealth Creator Anudesh</p>
         <p className="mt-8 text-xs text-white/60">Preparing your personal space…</p>
+        <button type="button" onClick={continueToDestination} className="mt-6 text-xs text-[#e0cba8] underline">Continue now</button>
       </div>
     </main>
   );
