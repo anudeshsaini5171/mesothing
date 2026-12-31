@@ -85,7 +85,7 @@ export default async function Layout({children}:{children:React.ReactNode}){
   </Script>
   <WelcomeIntro />
     <header className="border-b border-gold/30"><nav className="wrap flex flex-wrap items-center gap-4 py-4 text-sm"><Link href="/" className="relative mr-auto flex items-center gap-3">
-  <img src="/new-logo.PNG" alt="meSothing logo" className="h-12 w-12 rounded-full object-cover ring-2 ring-gold/50" />
+  <span className="meso-brand-icon"><img src="/new-logo.PNG" alt="meSothing logo" className="h-12 w-12 rounded-full object-cover ring-2 ring-gold/50" /></span>
   <span className="meso-wordmark font-serif text-3xl font-bold tracking-wide text-gold"><span className="meso-letter meso-letter-1">m</span><span className="meso-letter meso-letter-2">e</span><span className="meso-letter meso-letter-3">S</span><span className="meso-letter meso-letter-4">o</span><span className="meso-letter meso-letter-5">t</span><span className="meso-letter meso-letter-6">h</span><span className="meso-letter meso-letter-7">i</span><span className="meso-letter meso-letter-8">n</span><span className="meso-final-g">g</span></span>
   <svg className="meso-trail-svg" viewBox="0 0 260 64" aria-hidden="true">
     <path className="meso-continuous-trail" pathLength="1000" d="M24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47" />
