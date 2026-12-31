@@ -241,3 +241,46 @@ body[data-theme="light"] footer:not(.dashboard-footer) :is(.text-white,.text-neu
 body[data-theme="dark"] main:not(:has(.auth-shell)) {
   color:#eef3ff;
 }
+
+
+/* Theme QA pass: preserve photo-hero contrast and make hard-coded promo panels adapt. */
+body[data-theme="light"] .home-hero-section {
+  color:#fff!important;
+  background-color:#17243a!important;
+}
+body[data-theme="light"] .home-hero-section h1,
+body[data-theme="light"] .home-hero-section p {
+  color:#fff!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.65);
+}
+body[data-theme="light"] .home-hero-section .input {
+  background:#fff!important;color:#193653!important;border-color:#d3dfeb!important;
+}
+body[data-theme="light"] .home-investment-promo {
+  background:radial-gradient(ellipse at 85% 15%,rgba(62,119,177,.12),transparent 42%),linear-gradient(120deg,#fff,#edf3fa)!important;
+  border-color:#cbd9e8!important;
+  box-shadow:0 18px 42px rgba(24,52,82,.09)!important;
+}
+body[data-theme="light"] .home-investment-promo h2,
+body[data-theme="light"] .home-investment-promo p {
+  color:#193653!important;
+}
+body[data-theme="light"] .home-investment-promo .text-gold {color:#805b19!important}
+body[data-theme="light"] .home-investment-promo .bg-black\/30 {
+  background:#fff!important;border-color:#d3dfeb!important;
+}
+body[data-theme="light"] .home-investment-promo .text-white {color:#193653!important}
+body[data-theme="light"] .investment-calculator-page .bg-\[\#101010\],
+body[data-theme="light"] .investment-calculator-page .bg-\[\#111111\],
+body[data-theme="light"] .investment-calculator-page .bg-\[\#0f0f0f\] {
+  background:#fff!important;color:#193653!important;border-color:#cbd9e8!important;
+}
+body[data-theme="light"] .investment-calculator-page .text-neutral-100,
+body[data-theme="light"] .investment-calculator-page .text-neutral-200 {
+  color:#526981!important;
+}
+body[data-theme="light"] .investment-calculator-page button[aria-selected="true"],
+body[data-theme="light"] .investment-calculator-page button.bg-gold {
+  color:#fff!important;background:#173b68!important;border-color:#173b68!important;
+}
+body[data-theme="dark"] .home-hero-section {color:#fff}
