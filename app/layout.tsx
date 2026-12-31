@@ -82,7 +82,7 @@ export default async function Layout({children}:{children:React.ReactNode}){
   <Script id="pwa-register" strategy="afterInteractive">
   {`if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function (error) { console.error("Service worker registration failed:", error); }); }); }`}
   </Script>
-  <Script src="/mesothing-intro.js" strategy="beforeInteractive" />
+  <Script src="/mesothing-intro.js" strategy="afterInteractive" />
   <WelcomeIntro />
     <header className="border-b border-gold/30"><nav className="wrap flex flex-wrap items-center gap-4 py-4 text-sm"><Link href="/" className="relative mr-auto flex items-center gap-3">
   <img src="/new-logo.PNG" alt="meSothing logo" className="h-12 w-12 rounded-full object-cover ring-2 ring-gold/50" />
