@@ -2,7 +2,6 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { getBrowserAuthClient } from "@/lib/data";
 
 type Mode = "login" | "signup" | "forgot" | "reset";
@@ -21,7 +20,6 @@ const copy = {
 };
 
 export default function AuthPanel({ mode }: { mode: Mode }) {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [otp, setOtp] = useState("");
@@ -45,8 +43,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
       if (mode === "signup" && otpSent) {
         const { error: verifyError } = await auth.auth.verifyOtp({ email: email.trim(), token: otp.trim(), type: "email" });
         if (verifyError) throw verifyError;
-        router.replace("/intro?next=" + encodeURIComponent(getNextPath()));
-        router.refresh();
+        window.location.assign("/intro?next=" + encodeURIComponent(getNextPath()));
       } else if (mode === "login") {
         const { error: authError } = await auth.auth.signInWithPassword({ email: email.trim(), password });
         if (authError) throw authError;
@@ -60,8 +57,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
         });
         if (authError) throw authError;
         if (data.session) {
-          router.replace("/intro?next=" + encodeURIComponent(getNextPath()));
-          router.refresh();
+          window.location.assign("/intro?next=" + encodeURIComponent(getNextPath()));
         } else {
           setOtpSent(true);
           setMessage("We sent a 6-digit confirmation code to your email. Enter it below to verify your account.");
