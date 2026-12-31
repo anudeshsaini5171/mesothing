@@ -19,7 +19,7 @@ function isAdminPath(pathname: string) {
 }
 
 function safeNext(value: string | null) {
-  return value && value.startsWith("/") && !value.startsWith("//") && !value.includes("\\") ? value : "/intro";
+  return value && value.startsWith("/") && !value.startsWith("//") && !value.includes("\\") ? value : "/dashboard";
 }
 
 export async function middleware(request: NextRequest) {
