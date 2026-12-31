@@ -18,6 +18,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [otp, setOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -29,6 +30,10 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
     e.preventDefault();
     setMessage("");
     setError("");
+    if (mode === "reset" && password !== confirmPassword) {
+      setError("Passwords do not match. Please enter the same password in both fields.");
+      return;
+    }
     const auth = getBrowserAuthClient();
     if (!auth) {
       setError("Login service is not configured yet. Please try again later.");
@@ -71,6 +76,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
         if (authError) throw authError;
         setMessage("Your password has been updated. You can now sign in.");
         setPassword("");
+        setConfirmPassword("");
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
@@ -131,6 +137,14 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
                   <span className="auth-password-wrap">
                     <input className="auth-input pr-20" type={showPassword ? "text" : "password"} autoComplete={mode === "login" ? "current-password" : "new-password"} required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={mode === "reset" ? "Create a new password" : "Enter your password"} />
                     <button type="button" className="auth-show" onClick={() => setShowPassword((v) => !v)}>{showPassword ? "HIDE" : "SHOW"}</button>
+                  </span>
+                </label>
+              )}
+              {mode === "reset" && (
+                <label className="auth-label">
+                  Confirm New Password
+                  <span className="auth-password-wrap">
+                    <input className="auth-input pr-20" type={showPassword ? "text" : "password"} autoComplete="new-password" required minLength={8} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Re-enter your new password" />
                   </span>
                 </label>
               )}
