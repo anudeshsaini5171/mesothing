@@ -34,7 +34,7 @@ export default function WelcomeIntro() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    // Never show onboarding during authentication or password recovery.
+    // Wait for the original cinematic intro to finish before showing onboarding.
     const path = window.location.pathname.replace(/\/$/, "") || "/";
     const isAuthRoute = ["/auth/confirm", "/reset-password", "/login", "/signup", "/forgot-password"].includes(path);
     if (isAuthRoute) {
@@ -42,12 +42,25 @@ export default function WelcomeIntro() {
       setReady(true);
       return;
     }
-    try {
-      setVisible(!isAuthRoute && window.sessionStorage.getItem(STORAGE_KEY) !== "yes");
-    } catch {
-      setVisible(false);
-    }
-    setReady(true);
+    let finished = false;
+    const showWelcome = () => {
+      if (finished) return;
+      finished = true;
+      window.removeEventListener("meso:intro:done", showWelcome);
+      try {
+        setVisible(window.sessionStorage.getItem(STORAGE_KEY) !== "yes");
+      } catch {
+        setVisible(false);
+      }
+      setReady(true);
+    };
+    window.addEventListener("meso:intro:done", showWelcome);
+    // Fallback in case the cinematic script is unavailable or blocked.
+    const fallback = window.setTimeout(showWelcome, 4200);
+    return () => {
+      window.removeEventListener("meso:intro:done", showWelcome);
+      window.clearTimeout(fallback);
+    };
   }, []);
 
   function finish() {
