@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getBrowserAuthClient } from "@/lib/data";
+import ThemeSelector from "@/components/ThemeSelector";
 
 export default function Dashboard() {
   const router = useRouter();
@@ -46,6 +47,7 @@ export default function Dashboard() {
           <Link href="/" className="dashboard-brand">meSothing<span>.</span></Link>
           <div className="dashboard-nav-actions">
             <span className="dashboard-secure"><i /> SECURE PERSONAL SPACE</span>
+            <ThemeSelector compact />
             <div className="dashboard-profile-wrap">
               <button className="dashboard-avatar" onClick={() => setMenuOpen(v => !v)} aria-label="Open account menu" aria-haspopup="menu" aria-expanded={menuOpen}>{displayName.slice(0,1).toUpperCase()}</button>
               {menuOpen && <div className="dashboard-menu" role="menu"><span>{email}</span><Link role="menuitem" href="/account">Profile & Settings</Link><button role="menuitem" onClick={signOut}>Sign out</button></div>}
