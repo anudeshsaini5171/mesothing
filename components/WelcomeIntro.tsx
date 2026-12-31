@@ -27,7 +27,7 @@ const slides = [
   },
 ];
 
-const STORAGE_KEY = "mesothing-welcome-seen-this-session-v1";
+const STORAGE_KEY = "mesothing-welcome-seen-v2";
 
 export default function WelcomeIntro() {
   const pathname = usePathname();
@@ -43,7 +43,7 @@ export default function WelcomeIntro() {
       return;
     }
     try {
-      setVisible(currentPath === "/welcome" || window.sessionStorage.getItem(STORAGE_KEY) !== "yes");
+      setVisible(currentPath === "/welcome" || window.localStorage.getItem(STORAGE_KEY) !== "yes");
     } catch {
       setVisible(false);
     }
@@ -51,7 +51,7 @@ export default function WelcomeIntro() {
   }, [pathname]);
 
   function finish() {
-    try { window.sessionStorage.setItem(STORAGE_KEY, "yes"); } catch {}
+    try { window.localStorage.setItem(STORAGE_KEY, "yes"); } catch {}
     const next = new URLSearchParams(window.location.search).get("next");
     const safeNext = next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/dashboard";
     window.location.assign("/login?next=" + encodeURIComponent(safeNext));
