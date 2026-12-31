@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 const publicPaths = new Set([
+  "/welcome",
   "/login",
   "/signup",
   "/forgot-password",
@@ -16,12 +17,20 @@ function isAdminPath(pathname: string) {
 }
 
 export async function middleware(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  // Keep the site reachable during initial configuration; the login screen
-  // explains when the Supabase environment variables have not been added.
-  if (!supabaseUrl || !supabaseKey) return NextResponse.next();
+  if (isAdminPath(pathname)) return NextResponse.next();
+
+  if (!supabaseUrl || !supabaseKey) {
+    if (publicPaths.has(pathname)) return NextResponse.next();
+    const destination = request.nextUrl.clone();
+    destination.pathname = "/login";
+    destination.search = "";
+    destination.searchParams.set("setup", "required");
+    return NextResponse.redirect(destination);
+  }
 
   let response = NextResponse.next({ request });
   const supabase = createServerClient(supabaseUrl, supabaseKey, {
@@ -38,13 +47,9 @@ export async function middleware(request: NextRequest) {
   });
 
   const { data: { user } } = await supabase.auth.getUser();
-  const pathname = request.nextUrl.pathname;
-
-  // Admin routes retain their existing separate sign-in and is_admin checks.
-  if (isAdminPath(pathname)) return response;
 
   if (publicPaths.has(pathname)) {
-    if (user && (pathname === "/login" || pathname === "/signup")) {
+    if (user && (pathname === "/welcome" || pathname === "/login" || pathname === "/signup")) {
       const destination = request.nextUrl.clone();
       destination.pathname = "/intro";
       destination.search = "";
@@ -55,9 +60,8 @@ export async function middleware(request: NextRequest) {
 
   if (!user) {
     const destination = request.nextUrl.clone();
-    destination.pathname = "/login";
+    destination.pathname = "/welcome";
     destination.search = "";
-    destination.searchParams.set("next", pathname + request.nextUrl.search);
     return NextResponse.redirect(destination);
   }
 
