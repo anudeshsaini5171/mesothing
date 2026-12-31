@@ -52,7 +52,9 @@ export default function WelcomeIntro() {
 
   function finish() {
     try { window.sessionStorage.setItem(STORAGE_KEY, "yes"); } catch {}
-    window.location.assign("/login");
+    const next = new URLSearchParams(window.location.search).get("next");
+    const safeNext = next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/intro";
+    window.location.assign("/login?next=" + encodeURIComponent(safeNext));
   }
 
   if (!ready || !visible) return null;
