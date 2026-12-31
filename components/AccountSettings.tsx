@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getBrowserAuthClient } from "@/lib/data";
+import ThemeSelector from "@/components/ThemeSelector";
 
 type AccountUser = {
   id: string;
@@ -143,6 +144,8 @@ export default function AccountSettings() {
         </section>
 
         {(message || error) && <div role={error ? "alert" : "status"} className={error ? "my-5 border border-red-400/40 bg-red-400/10 p-4 text-sm text-red-200" : "my-5 border border-emerald-400/30 bg-emerald-400/10 p-4 text-sm text-emerald-100"}>{error || message}</div>}
+
+        <div className="mb-5 rounded-2xl border border-gold/25 bg-white/[.035] p-5 sm:p-7"><p className="dashboard-eyebrow">05 / APPEARANCE</p><h2 className="mb-2 mt-2 text-2xl">Theme preference</h2><p className="mb-4 text-sm text-neutral-400">Choose how meSothing looks on this device. Your choice stays personal to you.</p><ThemeSelector /></div>
 
         <div className="grid gap-5 lg:grid-cols-2">
           <section className="rounded-2xl border border-gold/25 bg-white/[.035] p-5 sm:p-7">
