@@ -7,6 +7,12 @@ import { getBrowserAuthClient } from "@/lib/data";
 
 type Mode = "login" | "signup" | "forgot" | "reset";
 
+function getNextPath() {
+  if (typeof window === "undefined") return "/intro";
+  const value = new URLSearchParams(window.location.search).get("next");
+  return value && value.startsWith("/") && !value.startsWith("//") && !value.includes("\\\\") ? value : "/intro";
+}
+
 const copy = {
   login: { title: "Welcome Back!", subtitle: "Your world is waiting. Sign in to continue.", button: "SIGN IN", foot: "New to meSothing?", link: "Create Account" },
   signup: { title: "Create Your Account", subtitle: "Join meSothing and make your experience personal.", button: "CREATE ACCOUNT", foot: "Already have an account?", link: "Sign In" },
@@ -50,7 +56,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
         const { data, error: authError } = await auth.auth.signUp({
           email: email.trim(),
           password,
-          options: { emailRedirectTo: window.location.origin + "/intro" },
+          options: { emailRedirectTo: window.location.origin + "/intro?next=" + encodeURIComponent(getNextPath()) },
         });
         if (authError) throw authError;
         if (data.session) {
@@ -90,7 +96,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
     setBusy(true);
     const { error: authError } = await auth.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: window.location.origin + "/intro" },
+      options: { redirectTo: window.location.origin + "/intro?next=" + encodeURIComponent(getNextPath()) },
     });
     if (authError) {
       setError(authError.message);
@@ -106,7 +112,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
       <div className="auth-orb auth-orb-two" />
       <div className="auth-noise" />
       <section className="auth-content">
-        <Link href="/" className="auth-brand">meSothing<span>.</span></Link>
+        <Link href="/welcome" className="auth-brand">meSothing<span>.</span></Link>
         <p className="auth-eyebrow">A BETTER DIGITAL EXPERIENCE</p>
         <div className="auth-card">
           <div className="auth-card-glow" />
@@ -156,7 +162,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
           </div>
         </div>
         <p className="mt-6 text-center text-xs tracking-wide text-slate-500">Secure • Simple • Personal</p>
-        <Link href="/" className="auth-back">← Explore meSothing without signing in</Link>
+        <Link href="/welcome" className="auth-back">← Back to Welcome</Link>
       </section>
     </main>
   );
