@@ -15,7 +15,7 @@ const photos = [
 ];
 
 export default function KnowledgeHubPromo({ hi = false }: { hi?: boolean }) {
-  return <section aria-labelledby="knowledge-hub-title" className="wrap py-10 sm:py-14">
+  return <section aria-labelledby="knowledge-hub-title" className="knowledge-hub-section wrap py-10 sm:py-14">
     <div className="overflow-hidden rounded-2xl border border-gold/40 bg-[radial-gradient(ellipse_at_85%_5%,rgba(201,163,91,.18),transparent_38%),linear-gradient(125deg,#1b1915,#101010)] p-5 shadow-2xl sm:p-9">
       <div className="mx-auto max-w-3xl text-center">
         <p className="text-sm font-semibold tracking-[.25em] text-gold">meSothing</p>
