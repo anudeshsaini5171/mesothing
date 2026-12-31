@@ -43,7 +43,12 @@ export default function WelcomeIntro() {
       return;
     }
     try {
-      setVisible(currentPath === "/welcome" || window.localStorage.getItem(STORAGE_KEY) !== "yes");
+      const hasSeenIntro = window.localStorage.getItem(STORAGE_KEY) === "yes";
+      if (currentPath === "/welcome" && hasSeenIntro) {
+        window.location.replace("/login" + window.location.search);
+        return;
+      }
+      setVisible(!hasSeenIntro);
     } catch {
       setVisible(false);
     }
