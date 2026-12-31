@@ -2,6 +2,7 @@
 import { useEffect, useState, FormEvent } from "react";
 import { db, Property, TYPES } from "@/lib/data";
 import { isMapsUrl } from "@/lib/maps";
+import ThemeSelector from "@/components/ThemeSelector";
 export default function Admin(){
   const [ok,setOk]=useState(false),[rows,setRows]=useState<Property[]>([]),[leads,setLeads]=useState<any[]>([]),[edit,setEdit]=useState<Partial<Property>>({}),[msg,setMsg]=useState(""),[busy,setBusy]=useState(false);
   async function load(){
@@ -43,7 +44,7 @@ export default function Admin(){
     const {error}=await db!.from("properties").delete().eq("id",id); setMsg(error?.message??"Deleted."); load();
   }
   if(!ok) return <form onSubmit={login} className="wrap grid max-w-sm gap-3 py-12"><h1 className="text-3xl">Admin sign in</h1><input className="input" name="email" type="email" required placeholder="Email"/><input className="input" name="password" type="password" required placeholder="Password"/><button className="btn">Sign in</button><p>{msg}</p></form>;
-  return <div className="wrap py-10"><div className="mb-8 flex justify-end"><button className="text-gold" onClick={async()=>{await db!.auth.signOut();setOk(false)}}>Sign out</button></div>
+  return <div className="wrap admin-workspace py-10"><div className="mb-8 flex flex-wrap items-center justify-between gap-5"><ThemeSelector /><button className="text-gold" onClick={async()=>{await db!.auth.signOut();setOk(false)}}>Sign out</button></div>
     <h1 className="text-3xl">{edit.id?"Edit property":"Add property"}</h1><p role="status" className="text-gold">{msg}</p>
     <form key={edit.id??"new"} onSubmit={save} className="my-4 grid gap-3 sm:grid-cols-2">
       {(["title","title_hi","location","price","area","video_url","rera","address","map_url"] as const).map(k=><input key={k} name={k} className="input" placeholder={k==="rera"?"RERA no. (verified only, else blank)":k==="address"?"Complete property address":k==="map_url"?"Google Maps URL (https://...)":k} defaultValue={edit[k]??""} required={["title","location","price","area"].includes(k)} type={k==="price"||k==="area"?"number":"text"} min={0}/>)}
