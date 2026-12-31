@@ -1,17 +1,12 @@
-/* meSothing intro. Load it as the first thing inside <body>:
- *   <script src="/mesothing-intro.js"></script>
- * Optional real photo: add data-bg="/images/township.jpg" to that tag.
- */
+/* meSothing intro. Keep this original intro before the 3-step welcome flow. */
 (function () {
   var d = document, w = window, self = d.currentScript;
   function signalDone() { try { w.dispatchEvent(new Event('meso:intro:done')); } catch (e) {} }
   if (w.__mesoIntro || !d.body) { signalDone(); return; }
   w.__mesoIntro = true;
-
   if (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) { signalDone(); return; }
 
-  // Skip internal page loads and back/forward; always play on refresh.
-  var path = location.pathname.replace(/\/$/, '') || '/';
+  var path = location.pathname.replace(/\\/$/, '') || '/';
   if (['/auth/confirm', '/reset-password', '/login', '/signup', '/forgot-password'].indexOf(path) !== -1) { signalDone(); return; }
   var nav = w.performance && performance.getEntriesByType('navigation')[0];
   var type = nav ? nav.type : 'navigate';
@@ -19,13 +14,11 @@
   try { internal = !!d.referrer && new URL(d.referrer).origin === location.origin; } catch (e) {}
   if (type === 'back_forward' || (type !== 'reload' && internal)) { signalDone(); return; }
 
-  // Illustrated dusk township: rows of homes with lit windows.
   function row(base, fill, width, height, lit) {
     var s = '', x = -20, i = 0;
     while (x < 1220) {
       var h = height + (i * 37 % 45), y = base - h;
-      s += '<path fill="' + fill + '" d="M' + x + ' 600V' + y + 'h' + width * 0.2 + 'v-18h' + width * 0.5 +
-           'v18h' + width * 0.3 + 'V600z"/>';
+      s += '<path fill="' + fill + '" d="M' + x + ' 600V' + y + 'h' + width * 0.2 + 'v-18h' + width * 0.5 + 'v18h' + width * 0.3 + 'V600z"/>';
       if (lit) for (var k = 0; k < 3; k++) {
         if ((i + k) % 4) s += '<rect fill="#ffd18a" x="' + (x + 12 + k * width * 0.28) + '" y="' + (y + 16) + '" width="9" height="14"/>';
       }
@@ -35,8 +28,7 @@
   }
   var art = '<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
     '<circle cx="860" cy="390" r="70" fill="#ffd9a0" opacity=".8"/>' +
-    row(470, '#5b3a52', 70, 60, false) + row(520, '#2d223d', 96, 55, true) + row(580, '#111a2c', 130, 50, true) +
-    '</svg>';
+    row(470, '#5b3a52', 70, 60, false) + row(520, '#2d223d', 96, 55, true) + row(580, '#111a2c', 130, 50, true) + '</svg>';
 
   var css = d.createElement('style');
   css.textContent =
@@ -48,7 +40,6 @@
     '#meso-intro .meso-tag{font-size:clamp(1.05rem,3.6vw,1.7rem);margin-top:.6em;animation:meso-rise .8s ease 1.35s both}' +
     '#meso-intro button{position:absolute;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 20px;margin:0;border:1px solid #f7efe0;border-radius:999px;background:rgba(13,27,46,.75);color:#f7efe0;font:15px/1 system-ui,sans-serif;cursor:pointer}' +
     '#meso-intro button:focus-visible{outline:3px solid #ffd18a;outline-offset:3px}' +
-    '@media(max-width:600px){#meso-intro .meso-text{top:50%;transform:translateY(-50%);padding:0 16px}}' +
     '@keyframes meso-reveal{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(14px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}' +
     '@keyframes meso-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}' +
     '@keyframes meso-out{to{opacity:0;visibility:hidden}}';
@@ -63,19 +54,42 @@
     '<div class="meso-text"><div class="meso-name">meSothing</div><div class="meso-tag">Your Wealth Creator Anudesh</div></div>' +
     '<button type="button">Skip Intro</button>';
 
-  var photo = self && self.getAttribute('data-bg');
-  if (photo) {
-    el.querySelector('.meso-bg').style.backgroundImage =
-      'linear-gradient(rgba(13,27,46,.5),rgba(13,27,46,.35)),url("' + photo + '")';
-  }
-
   var timer;
+  function flyLogo() {
+    var target = d.querySelector('header nav a img[alt="meSothing logo"]');
+    if (!target) { signalDone(); return; }
+    var r = target.getBoundingClientRect();
+    var size = Math.min(116, Math.round(Math.min(w.innerWidth, w.innerHeight) * .28));
+    var start = { left: (w.innerWidth - size) / 2, top: (w.innerHeight - size) / 2 };
+    var logo = d.createElement('img');
+    logo.src = '/new-logo.PNG';
+    logo.alt = '';
+    logo.setAttribute('aria-hidden', 'true');
+    Object.assign(logo.style, {
+      position: 'fixed', zIndex: '2147483647', left: start.left + 'px',
+      top: start.top + 'px', width: size + 'px', height: size + 'px',
+      objectFit: 'cover', borderRadius: '50%', opacity: '0',
+      boxShadow: '0 0 0 3px rgba(255,218,160,.8),0 0 38px rgba(255,190,112,.65)'
+    });
+    d.body.appendChild(logo);
+    target.style.visibility = 'hidden';
+    requestAnimationFrame(function () {
+      logo.animate([
+        { left: start.left + 'px', top: start.top + 'px', width: size + 'px', height: size + 'px', opacity: 0 },
+        { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', opacity: 1 }
+      ], { duration: 700, easing: 'cubic-bezier(.2,.7,.25,1)', fill: 'forwards' }).onfinish = function () {
+        target.style.visibility = '';
+        logo.remove();
+        signalDone();
+      };
+    });
+  }
   function done() {
     clearTimeout(timer);
     d.removeEventListener('keydown', onKey);
     el.remove();
     css.remove();
-    signalDone();
+    flyLogo();
   }
   function onKey(e) { if (e.key === 'Escape') done(); }
 
