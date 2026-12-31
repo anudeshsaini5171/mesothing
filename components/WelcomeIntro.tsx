@@ -41,7 +41,7 @@ export default function WelcomeIntro() {
       return;
     }
     try {
-      setVisible(window.sessionStorage.getItem(STORAGE_KEY) !== "yes");
+      setVisible(window.location.pathname !== "/reset-password" && window.sessionStorage.getItem(STORAGE_KEY) !== "yes");
     } catch {
       setVisible(false);
     }
