@@ -188,3 +188,56 @@ body[data-theme="light"] .investment-calculator-page button[role="tab"][aria-sel
 body[data-theme="light"] .investment-calculator-page .bg-gold{background:#173b68!important;color:#fff!important}
 body[data-theme="light"] .investment-calculator-page .text-ink{color:#fff!important}
 body[data-theme="light"] .investment-calculator-page pre{color:#344e69!important}
+
+
+/* Global light-theme coverage for every public page and content section.
+   Keep the dedicated auth and welcome experiences visually independent. */
+body[data-theme="light"] main:not(:has(.auth-shell)) {
+  background-color:#f3f6fb;
+  color:#193653;
+}
+body[data-theme="light"] main:not(:has(.auth-shell)) :is(h1,h2,h3,h4,h5,h6) {
+  color:#173b60;
+}
+body[data-theme="light"] main:not(:has(.auth-shell)) :is(p,li,label,small,dt,dd,th,td,figcaption,blockquote) {
+  color:#405873;
+}
+body[data-theme="light"] main:not(:has(.auth-shell)) :is(a:not(.btn),button:not(.btn)) {
+  color:#214f7c;
+}
+body[data-theme="light"] main:not(:has(.auth-shell)) :is(.text-white,.text-neutral-100,.text-neutral-200,.text-neutral-300,.text-neutral-400,.text-neutral-500,.text-gray-100,.text-gray-200,.text-gray-300,.text-gray-400,.text-slate-100,.text-slate-200,.text-slate-300,.text-slate-400) {
+  color:#405873!important;
+}
+body[data-theme="light"] main:not(:has(.auth-shell)) :is(.text-gold,.text-yellow-300,.text-yellow-400) {
+  color:#805b19!important;
+}
+body[data-theme="light"] main:not(:has(.auth-shell)) :is(.bg-ink,.bg-black,.bg-neutral-950,.bg-neutral-900,.bg-neutral-800,.bg-gray-950,.bg-gray-900,.bg-slate-950,.bg-slate-900) {
+  background-color:#eaf1f8!important;
+}
+body[data-theme="light"] main:not(:has(.auth-shell)) :is(.bg-white\/5,.bg-white\/\[\.04\],.bg-white\/\[\.05\],.bg-white\/10,.bg-black\/20,.bg-black\/30,.bg-black\/40) {
+  background-color:#f8fbff!important;
+}
+body[data-theme="light"] main:not(:has(.auth-shell)) :is(.border-white\/5,.border-white\/10,.border-white\/15,.border-white\/20,.border-neutral-700,.border-neutral-800,.border-gray-700,.border-slate-700) {
+  border-color:#cfdae6!important;
+}
+body[data-theme="light"] main:not(:has(.auth-shell)) :is(input,select,textarea) {
+  background-color:#fff!important;
+  color:#193653!important;
+  border-color:#c7d6e6!important;
+}
+body[data-theme="light"] main:not(:has(.auth-shell)) :is(input,select,textarea)::placeholder {
+  color:#71849a!important;
+}
+body[data-theme="light"] main:not(:has(.auth-shell)) :is(.btn,.bg-gold,.bg-blue-600,.bg-blue-700) {
+  background-color:#173b68!important;
+  color:#fff!important;
+}
+body[data-theme="light"] header:not(.dashboard-nav) :is(.text-white,.text-neutral-100,.text-neutral-200,.text-neutral-300,.text-neutral-400,.text-gray-100,.text-gray-200,.text-gray-300) {
+  color:#193b65!important;
+}
+body[data-theme="light"] footer:not(.dashboard-footer) :is(.text-white,.text-neutral-100,.text-neutral-200,.text-neutral-300,.text-neutral-400,.text-gray-100,.text-gray-200,.text-gray-300) {
+  color:#405873!important;
+}
+body[data-theme="dark"] main:not(:has(.auth-shell)) {
+  color:#eef3ff;
+}
