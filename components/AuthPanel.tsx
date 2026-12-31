@@ -8,7 +8,7 @@ import { getBrowserAuthClient } from "@/lib/data";
 type Mode = "login" | "signup" | "forgot" | "reset";
 
 function getNextPath() {
-  if (typeof window === "undefined") return "/intro";
+  if (typeof window === "undefined") return "/dashboard";
   const value = new URLSearchParams(window.location.search).get("next");
   return value && value.startsWith("/") && !value.startsWith("//") && !value.includes("\\\\") ? value : "/intro";
 }
