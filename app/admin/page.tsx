@@ -7,17 +7,17 @@ export default function Admin(){
   const [ok,setOk]=useState(false),[rows,setRows]=useState<Property[]>([]),[leads,setLeads]=useState<any[]>([]),[edit,setEdit]=useState<Partial<Property>>({}),[msg,setMsg]=useState(""),[busy,setBusy]=useState(false);
   const [choice,setChoice]=useState<ThemeChoice>("system"),[systemDark,setSystemDark]=useState(false);
   useEffect(()=>{
-    const saved=window.localStorage.getItem("mesothing-admin-theme") as ThemeChoice|null;
+    const saved=window.localStorage.getItem("mesothing-theme")||window.localStorage.getItem("mesothing-admin-theme") as ThemeChoice|null;
     if(saved==="system"||saved==="light"||saved==="dark") setChoice(saved);
     const media=window.matchMedia("(prefers-color-scheme: dark)");
-    const update=()=>setSystemDark(media.matches);
+    const update=()=>{setSystemDark(media.matches);if((window.localStorage.getItem("mesothing-theme")||window.localStorage.getItem("mesothing-admin-theme")||"system")==="system") document.documentElement.dataset.theme=media.matches?"dark":"light";};
     update(); media.addEventListener?.("change",update);
     return ()=>media.removeEventListener?.("change",update);
   },[]);
   const dark=choice==="dark"||(choice==="system"&&systemDark);
   const colors=dark?{bg:"#0D1420",panel:"rgba(25,36,53,.92)",text:"#F4F6FA",muted:"#A9B5C5",accent:"#D2AD68",soft:"rgba(210,173,104,.12)",border:"rgba(210,173,104,.22)"}:{bg:"#F4F7FB",panel:"#FFFFFF",text:"#17263B",muted:"#718096",accent:"#142B4A",soft:"#E5EDF7",border:"#DCE5F0"};
   const cardStyle={background:colors.panel,border:"1px solid "+colors.border,borderRadius:18,boxShadow:dark?"0 16px 42px rgba(0,0,0,.22)":"0 16px 42px rgba(20,43,74,.07)"};
-  function setTheme(value:ThemeChoice){setChoice(value);window.localStorage.setItem("mesothing-admin-theme",value)}
+  function setTheme(value:ThemeChoice){setChoice(value);window.localStorage.setItem("mesothing-theme",value);document.documentElement.dataset.theme=(value==="dark"||(value==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches))?"dark":"light";}
   async function load(){
     if(!db) return;
     const {data:{user}}=await db.auth.getUser(); if(!user) return setOk(false);
