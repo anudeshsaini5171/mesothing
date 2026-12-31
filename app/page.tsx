@@ -1,10 +1,15 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { getT } from "@/lib/i18n";
 import { getProperties } from "@/lib/data";
 import { Card } from "@/components/List";
 import HomeSlider from "@/components/HomeSlider";
 import KnowledgeHubPromo from "@/components/KnowledgeHubPromo";
-export default async function Home(){
+export default async function Home({ searchParams }: { searchParams: Promise<{ token_hash?: string; type?: string }> }){
+  const params = await searchParams;
+  if (params.token_hash && params.type === "recovery") {
+    redirect(`/auth/confirm?token_hash=${encodeURIComponent(params.token_hash)}&type=recovery`);
+  }
   const {hi,t}=await getT(); const items=await getProperties(); const available=items.filter(p=>!p.is_demo);
   return <><HomeSlider items={available} hi={hi} description={t("Plots, commercial spaces, townships, flats and villas in Jaipur.","जयपुर में प्लॉट, व्यावसायिक स्थान, टाउनशिप, फ़्लैट और विला।")}/>
     <section
