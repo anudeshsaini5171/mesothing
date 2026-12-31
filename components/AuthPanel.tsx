@@ -44,7 +44,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
       if (mode === "signup" && otpSent) {
         const { error: verifyError } = await auth.auth.verifyOtp({ email: email.trim(), token: otp.trim(), type: "email" });
         if (verifyError) throw verifyError;
-        router.replace("/dashboard");
+        router.replace("/?postLoginIntro=1");
         router.refresh();
       } else if (mode === "login") {
         const { error: authError } = await auth.auth.signInWithPassword({ email: email.trim(), password });
@@ -55,7 +55,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
         const { data, error: authError } = await auth.auth.signUp({
           email: email.trim(),
           password,
-          options: { emailRedirectTo: window.location.origin + "/dashboard" },
+          options: { emailRedirectTo: window.location.origin + "/?postLoginIntro=1" },
         });
         if (authError) throw authError;
         if (data.session) {
