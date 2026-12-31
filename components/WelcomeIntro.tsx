@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const slides = [
   {
@@ -29,25 +30,26 @@ const slides = [
 const STORAGE_KEY = "mesothing-welcome-seen-this-session-v1";
 
 export default function WelcomeIntro() {
+  const pathname = usePathname();
   const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(false);
   const [step, setStep] = useState(0);
 
   useEffect(() => {
     // Admin pages must open directly without the public onboarding intro.
-    const pathname = window.location.pathname.replace(/\/$/, "") || "/";
-    if (pathname === "/admin" || pathname.startsWith("/admin/") || pathname === "/reset-password") {
+    const currentPath = (pathname || "/").replace(/\/$/, "") || "/";
+    if (currentPath === "/admin" || currentPath.startsWith("/admin/") || currentPath === "/reset-password") {
       setVisible(false);
       setReady(true);
       return;
     }
     try {
-      setVisible(window.location.pathname !== "/reset-password" && window.sessionStorage.getItem(STORAGE_KEY) !== "yes");
+      setVisible(currentPath !== "/reset-password" && window.sessionStorage.getItem(STORAGE_KEY) !== "yes");
     } catch {
       setVisible(false);
     }
     setReady(true);
-  }, []);
+  }, [pathname]);
 
   function finish() {
     try { window.sessionStorage.setItem(STORAGE_KEY, "yes"); } catch {}
