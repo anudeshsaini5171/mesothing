@@ -5,7 +5,6 @@ import { SITE_URL } from "@/lib/site";
 import { getT } from "@/lib/i18n";
 import { wa } from "@/lib/data";
 import { Lang } from "@/components/Client";
-import ThemeMode from "@/components/ThemeMode";
 export const metadata={
   metadataBase:new URL(SITE_URL),
   applicationName:"meSothing",
@@ -30,6 +29,7 @@ export default async function Layout({children}:{children:React.ReactNode}){
   const {hi,t}=await getT();
   const nav=[["/",t("Home","होम")],["/properties",t("Properties","संपत्तियाँ")],["/residential-plots",t("Plots","प्लॉट")],["/commercial-properties",t("Commercial","व्यावसायिक")],["/townships",t("Townships","टाउनशिप")],["/investment-calculator",t("Calculator","कैलकुलेटर")],["/township-documents",t("Documents","दस्तावेज़")],["/document-library",t("Advanced Library","एडवांस्ड लाइब्रेरी")],["/about",t("About","परिचय")],["/investment-guide",t("Guide","निवेश गाइड")],["/contact",t("Contact","संपर्क")]];
   return <html lang={hi?"hi":"en"}><head>
+  <script dangerouslySetInnerHTML={{__html:`(function(){try{var t=localStorage.getItem("mesothing-theme")||localStorage.getItem("mesothing-admin-theme")||"system";var d=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light";}catch(e){}})();`}} />
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#111111" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -91,7 +91,7 @@ export default async function Layout({children}:{children:React.ReactNode}){
   <svg className="meso-trail-svg" viewBox="0 0 260 64" aria-hidden="true">
     <path className="meso-continuous-trail" pathLength="1000" d="M24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47 A23 23 0 1 0 24 1 A23 23 0 1 0 24 47" />
   </svg>
-</Link>{nav.map(([h,l])=><Link key={h} href={h} className="hover:text-gold">{l}</Link>)}<Lang hi={hi}/><ThemeMode/></nav></header>
+</Link>{nav.map(([h,l])=><Link key={h} href={h} className="hover:text-gold">{l}</Link>)}<Lang hi={hi}/></nav></header>
     <main className="min-h-screen">{children}</main>
     <footer className="border-t border-gold/30 py-8"><div className="wrap"><p className="text-gold">Your Wealth Creator Anudesh</p><p>meSothing, Jaipur, Rajasthan, India</p><div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="/privacy-policy.html" className="text-gold underline underline-offset-4 hover:opacity-80">Privacy Policy</a><a href="/terms-of-service" className="text-gold underline underline-offset-4 hover:opacity-80">Terms of Service</a><a href="/request-data-deletion" className="text-gold underline underline-offset-4 hover:opacity-80">Request Data Deletion</a></div></div></footer>
     <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2">
