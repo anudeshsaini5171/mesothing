@@ -59,7 +59,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
           window.location.assign("/intro?next=" + encodeURIComponent(getNextPath()));
         } else {
           setOtpSent(true);
-          setMessage("We sent a 6-digit confirmation code to your email. Enter it below to verify your account.");
+          setMessage("We sent an 8-digit confirmation code to your email. Enter it below to verify your account.");
         }
       } else if (mode === "forgot") {
         const { error: authError } = await auth.auth.resetPasswordForEmail(email.trim(), {
@@ -120,7 +120,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
             <form onSubmit={submit} className="grid gap-4">
               {mode === "signup" && otpSent && <label className="auth-label">
                 Email Verification Code
-                <input className="auth-input" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={otp} onChange={(e) => setOtp(e.target.value.replace(/\\D/g, "").slice(0, 6))} placeholder="Enter 6-digit code" />
+                <input className="auth-input" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{8}" maxLength={8} required value={otp} onChange={(e) => setOtp(e.target.value.replace(/\\D/g, "").slice(0, 8))} placeholder="Enter 8-digit code" />
               </label>}
               {mode !== "reset" && !otpSent && <label className="auth-label">
                 Email Address
