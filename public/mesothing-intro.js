@@ -1,7 +1,7 @@
 /* meSothing intro. Keep this original intro before the 3-step welcome flow. */
 (function () {
   var d = document, w = window, self = d.currentScript;
-  function signalDone() { try { w.dispatchEvent(new Event('meso:intro:done')); } catch (e) {} }
+  function signalDone() { var boot = d.getElementById('meso-intro-boot'); if (boot) boot.remove(); try { w.dispatchEvent(new Event('meso:intro:done')); } catch (e) {} }
   if (w.__mesoIntro) return;
   if (!d.body) {
     d.addEventListener('DOMContentLoaded', function () {
@@ -104,6 +104,8 @@
   d.head.appendChild(css);
   d.body.appendChild(el);
   el.style.visibility = 'visible';
+  var boot = d.getElementById('meso-intro-boot');
+  if (boot) boot.remove();
   var button = el.querySelector('button');
   button.addEventListener('click', done);
   button.focus({ preventScroll: true });
