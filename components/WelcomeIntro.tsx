@@ -53,7 +53,7 @@ export default function WelcomeIntro() {
   function finish() {
     try { window.sessionStorage.setItem(STORAGE_KEY, "yes"); } catch {}
     const next = new URLSearchParams(window.location.search).get("next");
-    const safeNext = next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/intro";
+    const safeNext = next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/dashboard";
     window.location.assign("/login?next=" + encodeURIComponent(safeNext));
   }
 
