@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 const publicExact = new Set([
-  "/", "/welcome", "/login", "/signup", "/forgot-password", "/reset-password",
+  "/", "/welcome", "/login", "/signup", "/intro", "/forgot-password", "/reset-password",
   "/terms-of-service", "/request-data-deletion", "/privacy-policy.html",
   "/about", "/contact", "/knowledge-hub", "/properties", "/residential-plots",
   "/commercial-properties", "/townships", "/investment-guide",
