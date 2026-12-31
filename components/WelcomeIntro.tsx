@@ -21,7 +21,7 @@ const slides = [
   {
     eyebrow: "03 · GET STARTED",
     title: "Your journey starts here",
-    text: "Browse freely. Create an account whenever you want a more personal experience.",
+    text: "Sign in securely to unlock your personal meSothing experience and dashboard.",
     image: "https://ekkvzbijfglctowpbtun.supabase.co/storage/v1/object/public/properties/92273a6f-5efd-48f6-ac39-24c4fdfb27ab.jpg",
     project: "JANAKPURI",
   },
@@ -36,7 +36,6 @@ export default function WelcomeIntro() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    // Admin pages must open directly without the public onboarding intro.
     const currentPath = (pathname || "/").replace(/\/$/, "") || "/";
     if (currentPath === "/admin" || currentPath.startsWith("/admin/") || currentPath === "/reset-password") {
       setVisible(false);
@@ -67,47 +66,27 @@ export default function WelcomeIntro() {
           <span className="welcome-wordmark">meSothing<span>.</span></span>
           <button type="button" className="welcome-skip" onClick={finish}>SKIP INTRO ↗</button>
         </header>
-
         <div className="welcome-main">
           <div className="welcome-photo-wrap">
             {slides.map((item, index) => (
-              <img
-                key={item.project}
-                src={item.image}
-                alt={item.project + " township"}
-                className={`welcome-photo ${index === step ? "is-active" : ""}`}
-                loading={index === 0 ? "eager" : "lazy"}
-              />
+              <img key={item.project} src={item.image} alt={item.project + " township"} className={`welcome-photo ${index === step ? "is-active" : ""}`} loading={index === 0 ? "eager" : "lazy"} />
             ))}
             <div className="welcome-photo-shade" />
-            <div className="welcome-photo-caption">
-              <span>FEATURED TOWNSHIP</span>
-              <strong>{slide.project}</strong>
-            </div>
+            <div className="welcome-photo-caption"><span>FEATURED TOWNSHIP</span><strong>{slide.project}</strong></div>
             <div className="welcome-photo-count">{String(step + 1).padStart(2, "0")} <i>/ 03</i></div>
           </div>
-
           <div className="welcome-copy">
             <p className="welcome-eyebrow">{slide.eyebrow}</p>
             <h1 key={slide.title}>{slide.title}</h1>
             <p className="welcome-description">{slide.text}</p>
             <div className="welcome-progress" aria-label={`Step ${step + 1} of 3`}>
               {slides.map((item, index) => (
-                <button
-                  key={item.project}
-                  type="button"
-                  aria-label={`Go to step ${index + 1}`}
-                  aria-current={index === step ? "step" : undefined}
-                  className={index === step ? "active" : ""}
-                  onClick={() => setStep(index)}
-                />
+                <button key={item.project} type="button" aria-label={`Go to step ${index + 1}`} aria-current={index === step ? "step" : undefined} className={index === step ? "active" : ""} onClick={() => setStep(index)} />
               ))}
             </div>
             <div className="welcome-actions">
               {step > 0 && <button type="button" className="welcome-back-button" onClick={() => setStep(step - 1)}>← BACK</button>}
-              <button type="button" className="welcome-next" onClick={() => step === 2 ? finish() : setStep(step + 1)}>
-                {step === 2 ? "GET STARTED" : "NEXT STEP"} <span>→</span>
-              </button>
+              <button type="button" className="welcome-next" onClick={() => step === 2 ? finish() : setStep(step + 1)}>{step === 2 ? "GET STARTED" : "NEXT STEP"} <span>→</span></button>
             </div>
             <p className="welcome-footnote">YOUR SPACE · YOUR EXPERIENCE · YOUR WORLD</p>
           </div>
