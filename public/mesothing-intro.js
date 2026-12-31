@@ -59,7 +59,7 @@
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-label', 'meSothing introduction');
   el.setAttribute('data-nosnippet', '');
-  el.innerHTML = '<div class="meso-bg"></div>' +
+  el.innerHTML = '<div class="meso-bg">' + art + '</div>' +
     '<div class="meso-text"><div class="meso-name">meSothing</div><div class="meso-tag">Your Wealth Creator Anudesh</div></div>' +
     '<button type="button">Skip Intro</button>';
 
