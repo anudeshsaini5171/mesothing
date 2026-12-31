@@ -44,11 +44,11 @@ export default function WelcomeIntro() {
     }
     try {
       const hasSeenIntro = window.localStorage.getItem(STORAGE_KEY) === "yes";
-      if (currentPath === "/welcome" && hasSeenIntro) {
-        window.location.replace("/login" + window.location.search);
-        return;
+      if (currentPath === "/welcome") {
+        setVisible(true);
+      } else {
+        setVisible(!hasSeenIntro);
       }
-      setVisible(!hasSeenIntro);
     } catch {
       setVisible(false);
     }
