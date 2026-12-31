@@ -198,7 +198,7 @@ export default function AccountSettings() {
             <p className="dashboard-eyebrow">04 / ACCOUNT SECURITY</p>
             <h2 className="mb-2 mt-2 text-2xl">Security options</h2>
             <p className="mb-5 text-sm leading-6 text-neutral-400">Sign out from this device or end active sessions on your other devices too.</p>
-            <button type="button" onClick={signOutEverywhere} disabled={busy !== ""} className="rounded-full border border-red-300/40 px-5 py-3 text-sm text-red-200 hover:bg-red-400/10 disabled:opacity-50">{busy === "signout" ? "Signing out…" : "Sign out from all devices"}</button>
+            <button type="button" onClick={signOutEverywhere} disabled={busy !== ""} className="dashboard-signout-all rounded-full border border-red-300/40 px-5 py-3 text-sm text-red-200 hover:bg-red-400/10 disabled:opacity-50">{busy === "signout" ? "Signing out…" : "Sign out from all devices"}</button>
             <div className="mt-6 border-t border-white/10 pt-5">
               <p className="text-sm font-semibold">Account deletion</p>
               <p className="mt-2 text-sm leading-6 text-neutral-400">You can submit a request to delete your account and associated personal data.</p>
