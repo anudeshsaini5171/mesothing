@@ -62,7 +62,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
         }
       } else if (mode === "forgot") {
         const { error: authError } = await auth.auth.resetPasswordForEmail(email.trim(), {
-          redirectTo: window.location.origin + "/reset-password",
+          redirectTo: window.location.origin + "/auth/confirm",
         });
         if (authError) throw authError;
         setMessage("If an account exists for this email, a password reset link has been sent.");
@@ -119,7 +119,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
             <form onSubmit={submit} className="grid gap-4">
               {mode === "signup" && otpSent && <label className="auth-label">
                 Email Verification Code
-                <input className="auth-input" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={otp} onChange={(e) => setOtp(e.target.value.replace(/\\D/g, "").slice(0, 6))} placeholder="Enter 6-digit code" />
+                <input className="auth-input" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="Enter 6-digit code" />
               </label>}
               {mode !== "reset" && !otpSent && <label className="auth-label">
                 Email Address
