@@ -1,12 +1,22 @@
 @tailwind base;@tailwind components;@tailwind utilities;
-body{@apply bg-ink text-neutral-100;font-family:Inter,"Noto Sans Devanagari",sans-serif}
+:root{color-scheme:dark;--meso-navy:#0b1728;--meso-navy-soft:#13243a;--meso-navy-card:#172b44;--meso-gold:#d4b16a;--meso-line:rgba(212,177,106,.22)}
+html{scroll-behavior:smooth}
+body{@apply bg-ink text-neutral-100;font-family:Inter,"Noto Sans Devanagari",sans-serif;background:var(--meso-navy);color:#edf2f8}
 h1,h2,h3{font-family:"Playfair Display","Noto Sans Devanagari",serif}
 .wrap{@apply mx-auto max-w-6xl px-5}
-.btn{@apply inline-block bg-gold text-ink px-5 py-3 font-semibold transition hover:bg-white disabled:opacity-50}
-.input{@apply w-full bg-white text-ink px-3 py-3 border border-neutral-300}
-.rise{animation:rise .8s ease both}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
-@media(prefers-reduced-motion){*{animation:none!important;transition:none!important}}
-
+.btn{@apply inline-block px-5 py-3 font-semibold transition disabled:opacity-50;background:#24466d;color:#fff;border:1px solid rgba(212,177,106,.34);border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.btn:hover{background:#31577f;transform:translateY(-1px);box-shadow:0 12px 26px rgba(0,0,0,.24)}
+.input{@apply w-full px-3 py-3;border:1px solid rgba(212,177,106,.25);border-radius:10px;background:#f7f9fc;color:#17263b}
+header{background:rgba(15,31,51,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+header nav a{transition:color .2s ease}
+header nav a:hover{color:var(--meso-gold)}
+footer{background:#091321;color:#d9e2ed}
+footer a{color:var(--meso-gold)}
+main{color:inherit}
+section{scroll-margin-top:90px}
+.rise{animation:rise .8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* meSothing one-time logo trail */
 .meso-wordmark{position:relative;z-index:1;white-space:nowrap}
 .meso-letter,.meso-final-g{display:inline-block}
