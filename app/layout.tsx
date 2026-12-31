@@ -7,6 +7,7 @@ import { wa } from "@/lib/data";
 import { Lang } from "@/components/Client";
 import AuthNav from "@/components/AuthNav";
 import WelcomeIntro from "@/components/WelcomeIntro";
+import { ThemeProvider } from "@/components/ThemeProvider";
 export const metadata={
   metadataBase:new URL(SITE_URL),
   applicationName:"meSothing",
@@ -78,7 +79,7 @@ export default async function Layout({children}:{children:React.ReactNode}){
       })
     }}
   />
-</head><body>
+</head><body><ThemeProvider>
   <Script id="pwa-register" strategy="afterInteractive">
   {`if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function (error) { console.error("Service worker registration failed:", error); }); }); }`}
   </Script>
@@ -118,5 +119,5 @@ export default async function Layout({children}:{children:React.ReactNode}){
     gtag('config', 'G-FFTJ8BM2MP');
   `}
 </Script>
-</body></html>;
+</ThemeProvider></body></html>;
 }
