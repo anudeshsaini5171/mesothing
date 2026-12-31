@@ -2,7 +2,17 @@
 (function () {
   var d = document, w = window, self = d.currentScript;
   function signalDone() { try { w.dispatchEvent(new Event('meso:intro:done')); } catch (e) {} }
-  if (w.__mesoIntro || !d.body) { signalDone(); return; }
+  if (w.__mesoIntro) return;
+  if (!d.body) {
+    d.addEventListener('DOMContentLoaded', function () {
+      if (!w.__mesoIntro) startIntro();
+    }, { once: true });
+    return;
+  }
+  startIntro();
+
+  function startIntro() {
+  if (w.__mesoIntro) return;
   w.__mesoIntro = true;
   var reduceMotion = !!(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -99,4 +109,5 @@
   button.focus({ preventScroll: true });
   d.addEventListener('keydown', onKey);
   timer = setTimeout(done, 3500);
+  }
 })();
