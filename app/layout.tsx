@@ -79,6 +79,8 @@ export default async function Layout({children}:{children:React.ReactNode}){
     }}
   />
 </head><body>
+  <style>{`#meso-intro-boot{position:fixed;inset:0;z-index:2147483646;background:linear-gradient(#0d1b2e 0%,#3b2b4d 45%,#c9785d 78%,#e0a458 100%)}`}</style>
+  <div id="meso-intro-boot" aria-hidden="true" />
   <Script id="pwa-register" strategy="afterInteractive">
   {`if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function (error) { console.error("Service worker registration failed:", error); }); }); }`}
   </Script>
