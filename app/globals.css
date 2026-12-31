@@ -94,3 +94,56 @@ body[data-theme="light"] .auth-label{color:#405a76}body[data-theme="light"] .aut
 body[data-theme="light"] .auth-input::placeholder{color:#8292a6}body[data-theme="light"] .auth-google{background:#fff;color:#23486e;border-color:#d5e0ec}
 body[data-theme="light"] .auth-eyebrow,body[data-theme="light"] .auth-kicker{color:#567ba3}
 body[data-theme="light"] .auth-link,body[data-theme="light"] .auth-back{color:#315d89}
+
+
+/* Light-mode readability and home-page theme coverage */
+body[data-theme="light"] .dashboard-hero h1 em{color:#285b91}
+body[data-theme="light"] .dashboard-card p,
+body[data-theme="light"] .dashboard-intro,
+body[data-theme="light"] .dashboard-email,
+body[data-theme="light"] .dashboard-secure,
+body[data-theme="light"] .dashboard-section-note{color:#526981}
+body[data-theme="light"] .admin-workspace p,
+body[data-theme="light"] .admin-workspace span,
+body[data-theme="light"] .admin-workspace small{color:#405873}
+body[data-theme="light"] .knowledge-hub-panel,
+body[data-theme="light"] .investment-promo-panel{
+  border-color:#cbd9e8!important;
+  background:radial-gradient(ellipse at 85% 5%,rgba(62,119,177,.10),transparent 38%),linear-gradient(125deg,#ffffff,#edf3fa)!important;
+  box-shadow:0 18px 42px rgba(28,58,91,.09)!important;
+}
+body[data-theme="light"] .knowledge-hub-panel .knowledge-hub-description,
+body[data-theme="light"] .investment-promo-panel .investment-promo-description{color:#4b6078!important}
+body[data-theme="light"] .knowledge-hub-panel .knowledge-hub-category{
+  background:rgba(255,255,255,.92)!important;border-color:#d1deeb!important;
+}
+body[data-theme="light"] .knowledge-hub-panel .knowledge-hub-category h3{color:#193b5c!important}
+body[data-theme="light"] .knowledge-hub-panel .knowledge-hub-category p{color:#536981!important}
+body[data-theme="light"] .knowledge-hub-panel .knowledge-hub-category:hover{background:#f4f8fc!important;border-color:#8eaccb!important}
+body[data-theme="light"] .knowledge-hub-panel .knowledge-hub-image{border-color:#d3dfeb!important}
+body[data-theme="light"] .investment-calculator{color:#1b3550}
+body[data-theme="light"] .investment-calculator h1,
+body[data-theme="light"] .investment-calculator h2{color:#193b5c}
+body[data-theme="light"] .investment-calculator .investment-calculator-panel,
+body[data-theme="light"] .investment-calculator .investment-summary-panel{
+  background:linear-gradient(145deg,#fff,#f0f5fa)!important;border-color:#d0ddea!important;
+  box-shadow:0 14px 34px rgba(28,58,91,.08);
+}
+body[data-theme="light"] .investment-calculator .investment-calculator-panel p,
+body[data-theme="light"] .investment-calculator .investment-summary-panel p{color:#526981}
+body[data-theme="light"] .investment-calculator .investment-metric{background:#fff!important;border-color:#d5e0eb!important}
+body[data-theme="light"] .investment-calculator .investment-metric p:first-child{color:#5b7087!important}
+body[data-theme="light"] .investment-calculator .investment-metric p:last-child{color:#193b5c!important}
+body[data-theme="light"] .investment-calculator .investment-field{background:#fff!important;color:#193b5c!important;border-color:#cbd9e8!important}
+body[data-theme="light"] .investment-calculator .investment-label{color:#405873!important}
+body[data-theme="light"] .investment-calculator .investment-calculator-panel .text-neutral-300,
+body[data-theme="light"] .investment-calculator .investment-calculator-panel .text-neutral-400,
+body[data-theme="light"] .investment-calculator .investment-calculator-panel .text-neutral-500{color:#526981!important}
+body[data-theme="light"] .investment-calculator .investment-calculator-panel .bg-black\/40{background:#eaf1f8!important}
+body[data-theme="light"] .investment-calculator .investment-calculator-panel .border-white\/10,
+body[data-theme="light"] .investment-calculator .investment-calculator-panel .border-white\/20{border-color:#cfdae6!important}
+body[data-theme="light"] .investment-calculator .investment-calculator-panel .text-white{color:#193b5c!important}
+body[data-theme="light"] .investment-calculator .investment-calculator-panel .text-gold{color:#285b91!important}
+body[data-theme="light"] .investment-calculator .investment-calculator-panel button[aria-selected="false"]{color:#405873!important;border-color:#cbd9e8!important}
+body[data-theme="light"] .investment-calculator .investment-calculator-panel button[aria-selected="true"]{background:#173b68!important;color:#fff!important;border-color:#173b68!important}
+body[data-theme="light"] .investment-calculator .investment-summary-panel pre{color:#263f59!important}
