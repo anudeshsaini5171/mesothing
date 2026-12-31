@@ -39,22 +39,22 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
       if (mode === "signup" && otpSent) {
         const { error: verifyError } = await auth.auth.verifyOtp({ email: email.trim(), token: otp.trim(), type: "email" });
         if (verifyError) throw verifyError;
-        router.replace("/dashboard");
+        router.replace("/intro");
         router.refresh();
       } else if (mode === "login") {
         const { error: authError } = await auth.auth.signInWithPassword({ email: email.trim(), password });
         if (authError) throw authError;
-        router.replace("/dashboard");
+        router.replace("/intro");
         router.refresh();
       } else if (mode === "signup") {
         const { data, error: authError } = await auth.auth.signUp({
           email: email.trim(),
           password,
-          options: { emailRedirectTo: window.location.origin + "/dashboard" },
+          options: { emailRedirectTo: window.location.origin + "/intro" },
         });
         if (authError) throw authError;
         if (data.session) {
-          router.replace("/dashboard");
+          router.replace("/intro");
           router.refresh();
         } else {
           setOtpSent(true);
@@ -90,7 +90,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
     setBusy(true);
     const { error: authError } = await auth.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: window.location.origin + "/dashboard" },
+      options: { redirectTo: window.location.origin + "/intro" },
     });
     if (authError) {
       setError(authError.message);
