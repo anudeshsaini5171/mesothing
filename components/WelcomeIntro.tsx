@@ -34,14 +34,16 @@ export default function WelcomeIntro() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    // Password recovery links must open the reset form directly, not the onboarding intro.
-    if (window.location.pathname.replace(/\/$/, "") === "/reset-password") {
+    // Never show onboarding during authentication or password recovery.
+    const path = window.location.pathname.replace(/\/$/, "") || "/";
+    const isAuthRoute = ["/auth/confirm", "/reset-password", "/login", "/signup", "/forgot-password"].includes(path);
+    if (isAuthRoute) {
       setVisible(false);
       setReady(true);
       return;
     }
     try {
-      setVisible(window.location.pathname !== "/reset-password" && window.sessionStorage.getItem(STORAGE_KEY) !== "yes");
+      setVisible(!isAuthRoute && window.sessionStorage.getItem(STORAGE_KEY) !== "yes");
     } catch {
       setVisible(false);
     }
