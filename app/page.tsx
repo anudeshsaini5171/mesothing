@@ -6,7 +6,7 @@ import HomeSlider from "@/components/HomeSlider";
 import KnowledgeHubPromo from "@/components/KnowledgeHubPromo";
 export default async function Home(){
   const {hi,t}=await getT(); const items=await getProperties(); const available=items.filter(p=>!p.is_demo);
-  return <><HomeSlider items={available} hi={hi} description={t("Plots, commercial spaces, townships, flats and villas in Jaipur.","जयपुर में प्लॉट, व्यावसायिक स्थान, टाउनशिप, फ़्लैट और विला।")}/>
+  return <><HomeSlider items={available} hi={hi} description="Plots, commercial spaces, townships, flats and villas in Jaipur."/>
     <section
       className="home-hero-section rise border-b border-gold/30 bg-ink bg-contain bg-center bg-no-repeat py-24"
       style={{
