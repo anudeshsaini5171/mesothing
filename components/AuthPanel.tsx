@@ -45,7 +45,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
       if (mode === "signup" && otpSent) {
         const { error: verifyError } = await auth.auth.verifyOtp({ email: email.trim(), token: otp.trim(), type: "email" });
         if (verifyError) throw verifyError;
-        router.replace("/intro");
+        router.replace("/intro?next=" + encodeURIComponent(getNextPath()));
         router.refresh();
       } else if (mode === "login") {
         const { error: authError } = await auth.auth.signInWithPassword({ email: email.trim(), password });
@@ -60,7 +60,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
         });
         if (authError) throw authError;
         if (data.session) {
-          router.replace("/intro");
+          router.replace("/intro?next=" + encodeURIComponent(getNextPath()));
           router.refresh();
         } else {
           setOtpSent(true);
@@ -157,7 +157,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
             {mode === "signup" && otpSent && <button type="button" className="auth-link mt-4 block w-full text-center text-xs" onClick={() => { setOtpSent(false); setOtp(""); setMessage(""); }}>Change email address</button>}
             <p className="mt-7 text-center text-sm text-slate-300">
               {content.foot}{" "}
-              <Link className="auth-link font-semibold" href={mode === "login" ? "/signup" : "/login"}>{content.link}</Link>
+              <Link className="auth-link font-semibold" href={(mode === "login" ? "/signup" : "/login") + (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("next") ? "?next=" + encodeURIComponent(getNextPath()) : "")}>{content.link}</Link>
             </p>
           </div>
         </div>
