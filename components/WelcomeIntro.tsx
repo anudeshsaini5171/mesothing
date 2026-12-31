@@ -34,6 +34,12 @@ export default function WelcomeIntro() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
+    // Password recovery links must open the reset form directly, not the onboarding intro.
+    if (window.location.pathname.replace(/\/$/, "") === "/reset-password") {
+      setVisible(false);
+      setReady(true);
+      return;
+    }
     try {
       setVisible(window.sessionStorage.getItem(STORAGE_KEY) !== "yes");
     } catch {
