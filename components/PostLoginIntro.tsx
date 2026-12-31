@@ -28,6 +28,7 @@ export default function PostLoginIntro() {
     <main className="min-h-screen grid place-items-center bg-[#0d1b2e] px-6 text-center text-[#f7efe0]">
       <Script
         src="/mesothing-intro.js"
+        data-bg="/images/township.PNG"
         strategy="afterInteractive"
         onReady={() => {
           if (!timer.current) timer.current = setTimeout(continueToDestination, 3650);
