@@ -43,7 +43,7 @@ export default function WelcomeIntro() {
       return;
     }
     try {
-      setVisible(currentPath !== "/reset-password" && window.sessionStorage.getItem(STORAGE_KEY) !== "yes");
+      setVisible(currentPath === "/welcome" || window.sessionStorage.getItem(STORAGE_KEY) !== "yes");
     } catch {
       setVisible(false);
     }
