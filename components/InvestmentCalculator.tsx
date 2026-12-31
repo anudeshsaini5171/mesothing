@@ -64,7 +64,7 @@ export default function InvestmentCalculator({ hi = false }: { hi?: boolean }) {
   const metric = (name: string, value: string, highlight = false) => <div className="rounded-xl border border-white/10 bg-white/[.04] p-4"><p className="text-xs text-neutral-400">{name}</p><p className={`mt-1 text-xl font-semibold ${highlight ? "text-[#e0bf79]" : "text-white"}`}>{value}</p></div>;
   const reportText = `meSothing Property Investment Estimate\nProperty: ${v.propertyType} | ${v.project || "Not specified"}\nLocation: ${v.location}\nArea: ${v.area} ${v.unit} | Rate: ${money(v.rate)}\nTotal estimated cost: ${money(data.total)}\nEstimated loan: ${money(data.principal)}\nMonthly EMI: ${money(data.emi)}\nEstimated value after ${v.years} years: ${money(data.future)}\nEstimated net sale proceeds: ${money(data.netSale)}\nEstimated profit/loss: ${money(data.netProfit)}\nAssumptions are user-entered estimates, not a guarantee or quote.`;
   const share = () => window.open("https://wa.me/?text=" + encodeURIComponent(reportText), "_blank", "noopener,noreferrer");
-  return <div className="wrap py-10 sm:py-14">
+  return <div className="investment-calculator-page wrap py-10 sm:py-14">
     <div className="mx-auto max-w-4xl text-center">
       <p className="text-xs font-semibold uppercase tracking-[.28em] text-gold">meSothing · Smart Investment Suite</p>
       <h1 className="mt-3 text-3xl font-semibold sm:text-5xl">{t("Property Investment Calculator", "प्रॉपर्टी निवेश कैलकुलेटर")}</h1>
