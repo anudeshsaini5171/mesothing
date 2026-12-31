@@ -47,8 +47,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
       } else if (mode === "login") {
         const { error: authError } = await auth.auth.signInWithPassword({ email: email.trim(), password });
         if (authError) throw authError;
-        router.replace("/intro?next=" + encodeURIComponent(getNextPath()));
-        router.refresh();
+        window.location.assign("/intro?next=" + encodeURIComponent(getNextPath()));
       } else if (mode === "signup") {
         const { data, error: authError } = await auth.auth.signUp({
           email: email.trim(),
