@@ -294,3 +294,67 @@ body[data-theme="light"] .home-property-slider .text-gold { color:#e4c27d!import
 body[data-theme="light"] .home-property-slider a:not(.btn) { color:#fff!important; }
 body[data-theme="light"] .home-property-slider button { color:#fff!important; }
 body[data-theme="light"] .home-property-slider .border-gold { border-color:#d7b56d!important; }
+
+
+/* Requested Light Mode brand and contrast refinements */
+body[data-theme="light"] header .meso-wordmark {
+  color:#173b68!important;
+}
+body[data-theme="light"] .meso-letter,
+body[data-theme="light"] .meso-final-g {
+  animation-name:meso-letter-write-blue!important;
+}
+body[data-theme="light"] .meso-final-g {
+  animation-name:meso-g-glow-blue!important;
+}
+body[data-theme="light"] .meso-continuous-trail {
+  stroke:#173b68!important;
+  filter:drop-shadow(0 0 4px rgba(23,59,104,.75)) drop-shadow(0 0 8px rgba(23,59,104,.35))!important;
+}
+@keyframes meso-letter-write-blue {
+  0%,100%{text-shadow:none;filter:none}
+  35%,65%{text-shadow:0 0 7px rgba(255,255,255,.9),0 0 16px rgba(54,104,158,.8),0 0 25px rgba(23,59,104,.6);filter:brightness(1.18)}
+}
+@keyframes meso-g-glow-blue {
+  0%,18%,42%,58%,82%,100%{text-shadow:none;filter:none}
+  28%,36%,68%,76%{text-shadow:0 0 8px rgba(255,255,255,.9),0 0 18px rgba(54,104,158,.8),0 0 30px rgba(23,59,104,.65);filter:brightness(1.22)}
+}
+.meso-brand-icon{position:relative;display:inline-grid;width:3rem;height:3rem;place-items:center;flex:none}
+.meso-brand-icon:after{position:absolute;inset:-3px;border-radius:50%;content:"";background:conic-gradient(from 0deg,transparent 0deg 245deg,#173b68 285deg 325deg,transparent 350deg 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));animation:meso-icon-orbit 3.8s linear infinite;pointer-events:none}
+@keyframes meso-icon-orbit{to{transform:rotate(360deg)}}
+body[data-theme="light"] .meso-brand-icon img{--tw-ring-color:#173b68}
+@media(prefers-reduced-motion:reduce){.meso-brand-icon:after{animation:none!important}}
+
+/* Slider copy sits over a dark photo overlay, so keep every text layer high-contrast in Light Mode. */
+body[data-theme="light"] .home-property-slider :is(h1,h2,h3,p,a,button,span) {
+  text-shadow:0 1px 4px rgba(0,0,0,.65);
+}
+body[data-theme="light"] .home-property-slider :is(h1,a.text-white,.text-white, p.text-neutral-200, .text-neutral-200) {
+  color:#f8fbff!important;
+}
+body[data-theme="light"] .home-property-slider .text-gold {
+  color:#f0cf8a!important;
+}
+body[data-theme="light"] .home-property-slider button {
+  color:#fff!important;
+}
+body[data-theme="light"] .home-property-slider .border-gold {
+  border-color:#e4c27d!important;
+}
+
+/* Theme choice uses a navy selected surface with white label and icon. */
+body[data-theme="light"] .theme-option.is-active,
+body[data-theme="light"] .theme-option.is-active span {
+  background:#173b68!important;
+  border-color:#173b68!important;
+  color:#fff!important;
+}
+
+/* Destructive account-wide sign-out action remains clearly red in Light Mode. */
+body[data-theme="light"] .dashboard-shell .dashboard-signout-all {
+  color:#b4232d!important;
+  border-color:rgba(180,35,45,.38)!important;
+}
+body[data-theme="light"] .dashboard-shell .dashboard-signout-all:hover {
+  background:rgba(180,35,45,.07)!important;
+}
