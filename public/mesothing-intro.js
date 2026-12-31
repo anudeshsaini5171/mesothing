@@ -11,6 +11,8 @@
   if (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) { signalDone(); return; }
 
   // Skip internal page loads and back/forward; always play on refresh.
+  var path = location.pathname.replace(/\/$/, '') || '/';
+  if (['/auth/confirm', '/reset-password', '/login', '/signup', '/forgot-password'].indexOf(path) !== -1) { signalDone(); return; }
   var nav = w.performance && performance.getEntriesByType('navigation')[0];
   var type = nav ? nav.type : 'navigate';
   var internal = false;
