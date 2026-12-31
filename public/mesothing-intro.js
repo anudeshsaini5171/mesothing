@@ -4,17 +4,18 @@
  */
 (function () {
   var d = document, w = window, self = d.currentScript;
-  if (w.__mesoIntro || !d.body) return;
+  function signalDone() { try { w.dispatchEvent(new Event('meso:intro:done')); } catch (e) {} }
+  if (w.__mesoIntro || !d.body) { signalDone(); return; }
   w.__mesoIntro = true;
 
-  if (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) { signalDone(); return; }
 
   // Skip internal page loads and back/forward; always play on refresh.
   var nav = w.performance && performance.getEntriesByType('navigation')[0];
   var type = nav ? nav.type : 'navigate';
   var internal = false;
   try { internal = !!d.referrer && new URL(d.referrer).origin === location.origin; } catch (e) {}
-  if (type === 'back_forward' || (type !== 'reload' && internal)) return;
+  if (type === 'back_forward' || (type !== 'reload' && internal)) { signalDone(); return; }
 
   // Illustrated dusk township: rows of homes with lit windows.
   function row(base, fill, width, height, lit) {
@@ -72,6 +73,7 @@
     d.removeEventListener('keydown', onKey);
     el.remove();
     css.remove();
+    signalDone();
   }
   function onKey(e) { if (e.key === 'Escape') done(); }
 
