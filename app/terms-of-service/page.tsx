@@ -15,7 +15,7 @@ export default function TermsOfServicePage() {
       </p>
       <h1 className="mt-3 text-3xl font-semibold sm:text-5xl">Terms of Service</h1>
       <p className="mt-3 text-sm text-neutral-400">
-        Last updated: 29 December 2026
+        Last updated: 31 December 2026
       </p>
 
       <div className="mt-8 space-y-7 text-sm leading-7 text-neutral-300 sm:text-base">
@@ -95,7 +95,45 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-white">6. Acceptable use</h2>
+          <h2 className="text-xl font-semibold text-white">6. User accounts and login</h2>
+          <p className="mt-2">
+            Some features require you to create or sign in to a meSothing
+            account. You must provide accurate information, use an email
+            address you are authorised to access, and complete any email
+            verification required for your account. You are responsible for
+            keeping your sign-in credentials and devices secure and for
+            activity carried out through your account. Notify us promptly if
+            you believe your account has been accessed without permission.
+          </p>
+          <p className="mt-2">
+            You must not share, sell or transfer your account, impersonate
+            another person, attempt to access another user's account, bypass
+            authentication or misuse password-reset or verification features.
+            You may stop using your account at any time and may request
+            account or personal-data deletion through the process described
+            in our Privacy Policy, subject to applicable legal requirements
+            and information we are permitted or required to retain.
+          </p>
+          <p className="mt-2">
+            We may restrict, suspend or terminate account access where
+            reasonably necessary to protect users or the Services, investigate
+            suspected fraud or unauthorised activity, address a breach of
+            these terms, or comply with law. Where appropriate and legally
+            permitted, we will provide notice.
+          </p>
+          <p className="mt-2">
+            Email and Google sign-in are provided through third-party
+            authentication services. Your use of Google sign-in is also
+            subject to Google's applicable terms and privacy policy. Our
+            handling of account information is described in the{" "}
+            <a className="text-gold underline underline-offset-4" href="/privacy-policy.html">
+              Privacy Policy
+            </a>.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold text-white">7. Acceptable use</h2>
           <p className="mt-2">
             You must not misuse the Services, submit false or misleading
             enquiries, impersonate another person, interfere with the website,
@@ -106,7 +144,7 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-white">7. Third-party services and links</h2>
+          <h2 className="text-xl font-semibold text-white">8. Third-party services and links</h2>
           <p className="mt-2">
             The website may link to third-party websites, maps, messaging
             services or other tools. Those services are controlled by their
@@ -117,7 +155,7 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-white">8. Website content and intellectual property</h2>
+          <h2 className="text-xl font-semibold text-white">9. Website content and intellectual property</h2>
           <p className="mt-2">
             Unless otherwise stated, the website's branding, text, design and
             original materials belong to meSothing or are used with permission.
@@ -128,7 +166,7 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-white">9. Availability and limitation</h2>
+          <h2 className="text-xl font-semibold text-white">10. Availability and limitation</h2>
           <p className="mt-2">
             We may update, suspend or discontinue any part of the Services.
             To the extent permitted by applicable law, meSothing is not liable
@@ -140,7 +178,7 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-white">10. Changes to these terms</h2>
+          <h2 className="text-xl font-semibold text-white">11. Changes to these terms</h2>
           <p className="mt-2">
             We may revise these terms when the Services or applicable
             requirements change. The updated version will be published on
@@ -150,7 +188,7 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-white">11. Governing law and contact</h2>
+          <h2 className="text-xl font-semibold text-white">12. Governing law and contact</h2>
           <p className="mt-2">
             These terms are governed by the laws of India. Subject to
             applicable law, courts in Jaipur, Rajasthan, India will have
