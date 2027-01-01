@@ -24,6 +24,8 @@ function safeNext(value: string | null) {
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+  // Android TWA Digital Asset Links must be publicly accessible without auth redirects.
+  if (pathname.startsWith("/.well-known/")) return NextResponse.next();
   if (isAdminPath(pathname)) return NextResponse.next();
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
