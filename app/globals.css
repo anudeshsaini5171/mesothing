@@ -756,20 +756,7 @@ body[data-theme="light"] .home-hero-section form .btn{
 }
 
 
-/* Three-step intro: improve contrast of the wordmark and Skip Intro on the white top bar only. */
-.welcome-topbar .welcome-wordmark {
-  color:#173b68!important;
-}
-.welcome-topbar .welcome-wordmark span {
-  color:#526fa8!important;
-}
-.welcome-topbar .welcome-skip {
-  color:#173b68!important;
-  opacity:1!important;
-}
-
-
-/* Three-step intro header contrast is a Light Mode-only adjustment. */
+/* Light Mode only: make the two intro header labels readable. */
 body[data-theme="light"] .welcome-topbar .welcome-wordmark {
   color:#173b68!important;
 }
@@ -779,13 +766,4 @@ body[data-theme="light"] .welcome-topbar .welcome-wordmark span {
 body[data-theme="light"] .welcome-topbar .welcome-skip {
   color:#173b68!important;
   opacity:1!important;
-}
-body[data-theme="dark"] .welcome-topbar .welcome-wordmark {
-  color:#fff!important;
-}
-body[data-theme="dark"] .welcome-topbar .welcome-wordmark span {
-  color:#8b9dff!important;
-}
-body[data-theme="dark"] .welcome-topbar .welcome-skip {
-  color:#a9b8d9!important;
 }
