@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const publicExact = new Set([
   "/", "/welcome", "/login", "/signup", "/intro", "/forgot-password", "/reset-password",
-  "/terms-of-service", "/request-data-deletion", "/privacy-policy.html",
+  "/terms-of-service", "/request-data-deletion", "/privacy-policy.html", "/auth/callback",
   "/about", "/contact", "/knowledge-hub", "/properties", "/residential-plots",
   "/commercial-properties", "/townships", "/investment-guide", "/investment-calculator",
   "/township-documents", "/document-library",
