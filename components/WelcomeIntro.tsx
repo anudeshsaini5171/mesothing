@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 const slides = [
@@ -31,7 +31,7 @@ const slides = [
 export default function WelcomeIntro() {
   const pathname = usePathname();
   const router = useRouter();
-  const shownThisLaunch = useRef(false);
+  const initialPath = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(false);
   const [step, setStep] = useState(0);
@@ -39,18 +39,17 @@ export default function WelcomeIntro() {
   useEffect(() => {
     const currentPath = (pathname || "/").replace(/\/$/, "") || "/";
     if (currentPath === "/admin" || currentPath.startsWith("/admin/") || currentPath === "/reset-password") {
-      shownThisLaunch.current = true;
       setVisible(false);
       setReady(true);
       return;
     }
 
-    // Show the 3-step intro once on every fresh app/page launch, not just the first-ever visit.
-    // Keep it from replaying during in-app navigation after the user finishes it.
-    if (!shownThisLaunch.current) {
-      shownThisLaunch.current = true;
+    // Show once on the initial document launch. A pathname change is in-app navigation.
+    // Comparing paths also keeps React Strict Mode's repeated effect from hiding the intro.
+    if (initialPath.current === null) {
+      initialPath.current = currentPath;
       setVisible(true);
-    } else {
+    } else if (initialPath.current !== currentPath) {
       setVisible(false);
     }
     setReady(true);
