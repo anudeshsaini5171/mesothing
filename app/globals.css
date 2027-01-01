@@ -895,3 +895,12 @@ body[data-theme="light"] .home-property-slider .home-slider-price {
   color:#fff;
   outline:none;
 }
+
+
+/* Match Dark Mode profile dropdown spacing to the approved Light Mode layout. */
+body:not([data-theme="light"]) .dashboard-menu {
+  display:grid;
+  gap:10px;
+  min-width:230px;
+  padding:16px;
+}
