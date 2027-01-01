@@ -728,3 +728,29 @@ body[data-theme="light"] .home-hero-section form .btn{
   outline:initial!important;
   filter:initial!important;
 }
+
+
+/* Scoped preview refinement: Future Plot artwork and intro copy only. */
+.home-hero-section {
+  background-size: contain!important;
+  background-position: center center!important;
+  background-repeat: no-repeat!important;
+}
+.home-hero-section .wrap {
+  position:relative;
+  z-index:1;
+}
+.home-hero-section h1,
+.home-hero-section p {
+  color:#fff!important;
+  opacity:1!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.98),0 1px 3px rgba(0,0,0,.95)!important;
+}
+.home-hero-section h1 {
+  max-width:760px!important;
+  line-height:1.16!important;
+}
+.home-hero-section p {
+  max-width:620px!important;
+  line-height:1.65!important;
+}
