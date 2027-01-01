@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 const slides = [
   {
@@ -27,10 +27,11 @@ const slides = [
   },
 ];
 
-const STORAGE_KEY = "mesothing-welcome-seen-v2";
 
 export default function WelcomeIntro() {
   const pathname = usePathname();
+  const router = useRouter();
+  const shownThisLaunch = useRef(false);
   const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(false);
   const [step, setStep] = useState(0);
@@ -38,28 +39,27 @@ export default function WelcomeIntro() {
   useEffect(() => {
     const currentPath = (pathname || "/").replace(/\/$/, "") || "/";
     if (currentPath === "/admin" || currentPath.startsWith("/admin/") || currentPath === "/reset-password") {
+      shownThisLaunch.current = true;
       setVisible(false);
       setReady(true);
       return;
     }
-    try {
-      const hasSeenIntro = window.localStorage.getItem(STORAGE_KEY) === "yes";
-      if (currentPath === "/welcome") {
-        setVisible(true);
-      } else {
-        setVisible(!hasSeenIntro);
-      }
-    } catch {
+
+    // Show the 3-step intro once on every fresh app/page launch, not just the first-ever visit.
+    // Keep it from replaying during in-app navigation after the user finishes it.
+    if (!shownThisLaunch.current) {
+      shownThisLaunch.current = true;
+      setVisible(true);
+    } else {
       setVisible(false);
     }
     setReady(true);
   }, [pathname]);
 
   function finish() {
-    try { window.localStorage.setItem(STORAGE_KEY, "yes"); } catch {}
     const next = new URLSearchParams(window.location.search).get("next");
     const safeNext = next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/dashboard";
-    window.location.assign("/login?next=" + encodeURIComponent(safeNext));
+    router.push("/login?next=" + encodeURIComponent(safeNext));
   }
 
   if (!ready || !visible) return null;
