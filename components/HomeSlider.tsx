@@ -16,6 +16,7 @@ export default function HomeSlider({items,hi,description}:{items:Property[];hi:b
   return <section className="home-property-slider relative isolate min-h-[520px] overflow-hidden border-b border-gold/30 bg-ink sm:min-h-[600px]" onTouchStart={(e)=>{(e.currentTarget as HTMLElement).dataset.touchX=String(e.touches[0].clientX)}} onTouchEnd={(e)=>{const start=Number((e.currentTarget as HTMLElement).dataset.touchX??0),delta=e.changedTouches[0].clientX-start;if(Math.abs(delta)>55)setActive(v=>(v+(delta<0?1:items.length-1))%items.length)}}>
     <style>{`
       body[data-theme="light"] .home-property-slider .home-slider-eyebrow { color:#ffe0a3!important; opacity:1!important; text-shadow:0 2px 7px #000!important; }
+      body[data-theme="light"] .home-property-slider p.home-slider-description { color:#fff!important; opacity:1!important; text-shadow:0 2px 8px rgba(0,0,0,.98),0 1px 2px #000!important; }
       body[data-theme="light"] .home-property-slider .home-slider-heading,
       body[data-theme="light"] .home-property-slider .home-slider-description,
       body[data-theme="light"] .home-property-slider .home-slider-property-name,
