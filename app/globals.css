@@ -695,3 +695,36 @@ body[data-theme="light"] .home-hero-section form .btn{
     width:100%;
   }
 }
+
+
+/* Restore the original Dark Mode palette; show the complete Future Plot India artwork. */
+.home-hero-section {
+  display:block!important;
+  align-items:initial!important;
+  min-height:0!important;
+  padding-top:6rem!important;
+  padding-bottom:6rem!important;
+  background-color:#0c1728!important;
+  background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('/background.jpg')!important;
+  background-size:contain!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+}
+@media(max-width:640px) {
+  .home-hero-section {
+    min-height:0!important;
+    padding-top:4rem!important;
+    padding-bottom:4rem!important;
+  }
+}
+/* Remove only the navy orbit accent around the logo; leave all theme colors untouched. */
+.meso-brand-icon:after {
+  display:none!important;
+  content:none!important;
+  animation:none!important;
+}
+.meso-brand-icon img {
+  box-shadow:initial!important;
+  outline:initial!important;
+  filter:initial!important;
+}
