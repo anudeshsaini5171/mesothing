@@ -771,7 +771,7 @@ body[data-theme="light"] .welcome-topbar .welcome-skip {
 
 /* Light Mode contrast pass — scoped to public homepage content only. */
 body[data-theme="light"] .home-hero-section {
-  background-image:linear-gradient(112deg,rgba(4,12,25,.88),rgba(7,20,38,.78)),url('/background.jpg')!important;
+  background-image:linear-gradient(112deg,rgba(18,18,18,.42),rgba(24,22,18,.32)),url('/background.jpg')!important;
 }
 body[data-theme="light"] .home-hero-section h1,
 body[data-theme="light"] .home-hero-section p {
