@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const slides = [
   {
@@ -27,11 +27,10 @@ const slides = [
   },
 ];
 
+const STORAGE_KEY = "mesothing-welcome-seen-v2";
 
 export default function WelcomeIntro() {
   const pathname = usePathname();
-  const router = useRouter();
-  const initialPath = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(false);
   const [step, setStep] = useState(0);
@@ -43,22 +42,24 @@ export default function WelcomeIntro() {
       setReady(true);
       return;
     }
-
-    // Show once on the initial document launch. A pathname change is in-app navigation.
-    // Comparing paths also keeps React Strict Mode's repeated effect from hiding the intro.
-    if (initialPath.current === null) {
-      initialPath.current = currentPath;
-      setVisible(true);
-    } else if (initialPath.current !== currentPath) {
+    try {
+      const hasSeenIntro = window.localStorage.getItem(STORAGE_KEY) === "yes";
+      if (currentPath === "/welcome") {
+        setVisible(true);
+      } else {
+        setVisible(!hasSeenIntro);
+      }
+    } catch {
       setVisible(false);
     }
     setReady(true);
   }, [pathname]);
 
   function finish() {
+    try { window.localStorage.setItem(STORAGE_KEY, "yes"); } catch {}
     const next = new URLSearchParams(window.location.search).get("next");
     const safeNext = next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/dashboard";
-    router.push("/login?next=" + encodeURIComponent(safeNext));
+    window.location.assign("/login?next=" + encodeURIComponent(safeNext));
   }
 
   if (!ready || !visible) return null;
