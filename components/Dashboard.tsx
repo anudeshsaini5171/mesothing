@@ -35,7 +35,7 @@ export default function Dashboard() {
     router.refresh();
   }
 
-  const displayName = email ? email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()).trim() : "Member";
+  const displayName = email ? email.split("@")[0].replace(/[._-]+/g, " ").replace(/\\b\\w/g, c => c.toUpperCase()).trim() : "Member";
   if (loading) return <main className="dashboard-loading">Opening your personal space…</main>;
 
   return (
@@ -50,7 +50,7 @@ export default function Dashboard() {
             <ThemeSelector compact />
             <div className="dashboard-profile-wrap">
               <button className="dashboard-avatar" onClick={() => setMenuOpen(v => !v)} aria-label="Open account menu" aria-haspopup="menu" aria-expanded={menuOpen}>{displayName.slice(0,1).toUpperCase()}</button>
-              {menuOpen && <div className="dashboard-menu" role="menu"><span>{email}</span><Link role="menuitem" href="/account">Profile &amp; Settings</Link><button type="button" role="menuitem" onClick={signOut}>Sign out</button></div>}
+              {menuOpen && <div className="dashboard-menu" role="menu"><span>{email}</span><Link role="menuitem" href="/account">Profile &amp; Settings</Link></div>}
             </div>
           </div>
         </header>
