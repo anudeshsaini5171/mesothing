@@ -91,7 +91,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
     setBusy(true);
     const { error: authError } = await auth.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: window.location.origin + "/intro?next=" + encodeURIComponent(getNextPath()) },
+      options: { redirectTo: window.location.origin + "/auth/callback?next=" + encodeURIComponent("/intro?next=" + encodeURIComponent(getNextPath())) },
     });
     if (authError) {
       setError(authError.message);
