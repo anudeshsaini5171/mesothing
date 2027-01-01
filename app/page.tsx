@@ -6,9 +6,9 @@ import HomeSlider from "@/components/HomeSlider";
 import KnowledgeHubPromo from "@/components/KnowledgeHubPromo";
 export default async function Home(){
   const {hi,t}=await getT(); const items=await getProperties(); const available=items.filter(p=>!p.is_demo);
-  return <><HomeSlider items={available} hi={hi} description={t("Plots, commercial spaces, townships, flats and villas in Jaipur.","जयपुर में प्लॉट, व्यावसायिक स्थान, टाउनशिप, फ़्लैट और विला।")}/>
+  return <><HomeSlider items={available} hi={hi} description="Plots, commercial spaces, townships, flats and villas in Jaipur."/>
     <section
-      className="rise border-b border-gold/30 bg-ink bg-contain bg-center bg-no-repeat py-24"
+      className="home-hero-section rise border-b border-gold/30 bg-ink bg-contain bg-center bg-no-repeat py-24"
       style={{
         backgroundImage:
           "linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('/background.jpg')",
@@ -19,7 +19,7 @@ export default async function Home(){
       <form action="/properties" className="mt-8 flex max-w-xl flex-col gap-2 sm:flex-row"><input name="q" className="input" aria-label="Search" placeholder={t("Search a location","स्थान खोजें")}/><button className="btn">{t("Search","खोजें")}</button></form>
     </div></section>
     <section aria-labelledby="investment-calculator-promo" className="wrap py-12 sm:py-16">
-      <div className="relative overflow-hidden rounded-2xl border border-gold/40 bg-[radial-gradient(ellipse_at_85%_15%,rgba(201,163,91,.20),transparent_42%),linear-gradient(120deg,#1b1915,#101010)] p-6 shadow-2xl sm:p-10">
+      <div className="home-investment-promo relative overflow-hidden rounded-2xl border border-gold/40 bg-[radial-gradient(ellipse_at_85%_15%,rgba(201,163,91,.20),transparent_42%),linear-gradient(120deg,#1b1915,#101010)] p-6 shadow-2xl sm:p-10">
         <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.4fr_.9fr]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[.28em] text-gold">{t("meSothing · Smart Investment Suite","meSothing · स्मार्ट निवेश सुविधा")}</p>

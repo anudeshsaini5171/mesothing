@@ -14,7 +14,7 @@
   var type = nav ? nav.type : 'navigate';
   var internal = false;
   try { internal = !!d.referrer && new URL(d.referrer).origin === location.origin; } catch (e) {}
-  if (type === 'back_forward' || (type !== 'reload' && internal)) return;
+  if (type === 'back_forward' || (type !== 'reload' && internal && location.pathname !== '/intro')) return;
 
   // Illustrated dusk township: rows of homes with lit windows.
   function row(base, fill, width, height, lit) {
