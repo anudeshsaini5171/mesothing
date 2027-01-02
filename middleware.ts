@@ -14,8 +14,8 @@ function isPublicPath(pathname: string) {
   return publicExact.has(pathname) || publicPrefixes.some((prefix) => pathname.startsWith(prefix));
 }
 
-function isAdminPath(pathname: string) {
-  return pathname === "/admin" || pathname.startsWith("/admin/");
+function isAdminSubpath(pathname: string) {
+  return pathname.startsWith("/admin/") && pathname !== "/admin/";
 }
 
 function safeNext(value: string | null) {
@@ -24,7 +24,8 @@ function safeNext(value: string | null) {
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
-  if (isAdminPath(pathname)) return NextResponse.next();
+  // /admin is the sign-in screen; all nested admin tools require a verified admin.
+  if (pathname === "/admin" || pathname === "/admin/") return NextResponse.next();
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -65,10 +66,20 @@ export async function middleware(request: NextRequest) {
   if (!user) {
     const destination = request.nextUrl.clone();
     const requested = pathname + request.nextUrl.search;
-    destination.pathname = "/welcome";
+    destination.pathname = isAdminSubpath(pathname) ? "/admin" : "/welcome";
     destination.search = "";
-    destination.searchParams.set("next", requested);
+    if (!isAdminSubpath(pathname)) destination.searchParams.set("next", requested);
     return NextResponse.redirect(destination);
+  }
+
+  if (isAdminSubpath(pathname)) {
+    const { data: isAdmin, error } = await supabase.rpc("is_admin");
+    if (error || isAdmin !== true) {
+      const destination = request.nextUrl.clone();
+      destination.pathname = "/";
+      destination.search = "?access=denied";
+      return NextResponse.redirect(destination);
+    }
   }
 
   return response;
