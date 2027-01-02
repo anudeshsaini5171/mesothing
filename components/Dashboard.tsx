@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getBrowserAuthClient } from "@/lib/data";
 import ThemeSelector from "@/components/ThemeSelector";
+import BuyerWorkspace from "@/components/BuyerWorkspace";
 
 export default function Dashboard() {
   const router = useRouter();
@@ -64,6 +65,8 @@ export default function Dashboard() {
           </div>
           <button className="dashboard-signout" onClick={signOut}>Sign Out <span>↗</span></button>
         </section>
+
+        <BuyerWorkspace />
 
         <section className="dashboard-section-head">
           <div><p className="dashboard-eyebrow">YOUR QUICK ACCESS</p><h2>Make your next move.</h2></div>
