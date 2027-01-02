@@ -1,22 +1,40 @@
--- Phase 4: Owner, Agent and Builder workspace
--- Additive migration. Existing approved listings remain public; new partner listings require admin verification.
-
+-- Phase 4 production-safe schema: partner roles, listing moderation, documents, leads and views.
 create table if not exists public.member_profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
   role text not null check (role in ('owner','agent','builder')),
+  role_status text not null default 'pending' check (role_status in ('pending','approved','rejected')),
   full_name text not null default '',
   phone text not null default '',
   company_name text not null default '',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+alter table public.member_profiles add column if not exists role_status text not null default 'pending';
 alter table public.member_profiles enable row level security;
 drop policy if exists member_profiles_read_own on public.member_profiles;
 create policy member_profiles_read_own on public.member_profiles for select to authenticated using (user_id = (select auth.uid()) or public.is_admin());
 drop policy if exists member_profiles_insert_own on public.member_profiles;
-create policy member_profiles_insert_own on public.member_profiles for insert to authenticated with check (user_id = (select auth.uid()) and role in ('owner','agent','builder'));
+create policy member_profiles_insert_own on public.member_profiles for insert to authenticated with check (user_id = (select auth.uid()) and role in ('owner','agent','builder') and role_status = 'pending');
 drop policy if exists member_profiles_update_own on public.member_profiles;
-create policy member_profiles_update_own on public.member_profiles for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()) and role in ('owner','agent','builder'));
+create policy member_profiles_update_own on public.member_profiles for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()) and role_status = 'pending');
+drop policy if exists member_profiles_admin_all on public.member_profiles;
+create policy member_profiles_admin_all on public.member_profiles for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+create or replace function public.protect_partner_role_fields()
+returns trigger language plpgsql set search_path = public
+as $$
+begin
+  if not public.is_admin() then
+    new.role := old.role;
+    new.role_status := old.role_status;
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$$;
+drop trigger if exists protect_partner_role_fields_trigger on public.member_profiles;
+create trigger protect_partner_role_fields_trigger before update on public.member_profiles
+for each row execute function public.protect_partner_role_fields();
 
 alter table public.properties add column if not exists owner_id uuid references auth.users(id) on delete set null;
 alter table public.properties add column if not exists listing_status text not null default 'approved';
@@ -24,12 +42,17 @@ alter table public.properties drop constraint if exists properties_listing_statu
 alter table public.properties add constraint properties_listing_status_check check (listing_status in ('draft','pending','approved','rejected'));
 create index if not exists properties_owner_id_idx on public.properties(owner_id);
 create index if not exists properties_listing_status_idx on public.properties(listing_status);
+drop policy if exists "Public can view properties" on public.properties;
 drop policy if exists read_all on public.properties;
+drop policy if exists properties_public_or_owner_read on public.properties;
 create policy properties_public_or_owner_read on public.properties for select to anon, authenticated
 using (listing_status = 'approved' or owner_id = (select auth.uid()) or public.is_admin());
 drop policy if exists partner_property_insert on public.properties;
 create policy partner_property_insert on public.properties for insert to authenticated
-with check (owner_id = (select auth.uid()) and listing_status in ('draft','pending'));
+with check (
+  owner_id = (select auth.uid()) and listing_status in ('draft','pending')
+  and exists (select 1 from public.member_profiles m where m.user_id = (select auth.uid()) and m.role_status = 'approved')
+);
 drop policy if exists partner_property_update on public.properties;
 create policy partner_property_update on public.properties for update to authenticated
 using (owner_id = (select auth.uid()))
@@ -60,13 +83,11 @@ create policy partner_read_assigned_leads on public.leads for select to authenti
 using (assigned_to = (select auth.uid()) or public.is_admin());
 drop policy if exists partner_update_assigned_leads on public.leads;
 create policy partner_update_assigned_leads on public.leads for update to authenticated
-using (assigned_to = (select auth.uid()))
-with check (assigned_to = (select auth.uid()));
+using (assigned_to = (select auth.uid())) with check (assigned_to = (select auth.uid()));
 
 create table if not exists public.property_views (
   id bigint generated always as identity primary key,
   property_id text not null references public.properties(id) on delete cascade,
-  viewer_id uuid references auth.users(id) on delete set null,
   viewed_at timestamptz not null default now()
 );
 create index if not exists property_views_property_date_idx on public.property_views(property_id, viewed_at desc);
@@ -96,10 +117,16 @@ create policy property_documents_owner_read on public.property_documents for sel
 using (owner_id = (select auth.uid()) or public.is_admin());
 drop policy if exists property_documents_owner_insert on public.property_documents;
 create policy property_documents_owner_insert on public.property_documents for insert to authenticated
-with check (owner_id = (select auth.uid()) and exists (select 1 from public.properties p where p.id = property_id and p.owner_id = (select auth.uid())));
+with check (
+  owner_id = (select auth.uid())
+  and exists (select 1 from public.properties p where p.id = property_id and p.owner_id = (select auth.uid()))
+  and exists (select 1 from public.member_profiles m where m.user_id = (select auth.uid()) and m.role_status = 'approved')
+);
 drop policy if exists property_documents_owner_delete on public.property_documents;
 create policy property_documents_owner_delete on public.property_documents for delete to authenticated
 using (owner_id = (select auth.uid()) and verification_status = 'pending');
+drop policy if exists property_documents_admin_all on public.property_documents;
+create policy property_documents_admin_all on public.property_documents for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('listing-documents','listing-documents',false,10485760,array['application/pdf','image/jpeg','image/png','image/webp'])
@@ -112,4 +139,4 @@ create policy listing_documents_read_own on storage.objects for select to authen
 using (bucket_id = 'listing-documents' and ((storage.foldername(name))[1] = (select auth.uid())::text or public.is_admin()));
 drop policy if exists listing_documents_delete_own on storage.objects;
 create policy listing_documents_delete_own on storage.objects for delete to authenticated
-using (bucket_id = 'listing-documents' and (storage.foldername(name))[1] = (select auth.uid())::text);
+using (bucket_id = 'listing-documents' and ((storage.foldername(name))[1] = (select auth.uid())::text or public.is_admin()));
