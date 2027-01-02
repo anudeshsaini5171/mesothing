@@ -7,6 +7,7 @@ import PropertyActions from "@/components/PropertyActions";
 import PropertyGallery from "@/components/PropertyGallery";
 import { Card } from "@/components/List";
 import { Lead } from "@/components/Client";
+import PropertyViewTracker from "@/components/PropertyViewTracker";
 type P={params:Promise<{id:string}>};
 const find=async(p:P["params"])=>{const {id}=await p;return (await getProperties()).find(x=>x.id===id);};
 export async function generateMetadata({ params }: P) {
@@ -36,7 +37,7 @@ export default async function Detail({params}:P){
     [t("Listing price","लिस्टिंग कीमत"),inr(p.price)],
     ...(p.rera?[[t("RERA registration","RERA पंजीकरण"),p.rera]]:[]),
   ];
-  return <article className="wrap rise space-y-8 py-8 sm:py-10">
+  return <article className="wrap rise space-y-8 py-8 sm:py-10">\n    <PropertyViewTracker propertyId={p.id}/>
     <div className="flex flex-wrap items-center justify-between gap-3 text-sm"><Link href="/properties" className="text-gold hover:underline">← {t("Back to properties","प्रॉपर्टीज़ पर वापस जाएँ")}</Link><p className="text-neutral-400">{t("meSothing · Property details","meSothing · प्रॉपर्टी विवरण")}</p></div>
     {p.is_demo&&<p className="rounded-lg border border-gold/40 bg-gold/10 p-3 text-sm font-semibold text-gold">{t("DEMO LISTING — This is sample information, not a real property offer.","डेमो लिस्टिंग — यह नमूना जानकारी है, वास्तविक प्रॉपर्टी ऑफ़र नहीं।")}</p>}
     <header className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -56,7 +57,7 @@ export default async function Detail({params}:P){
       </div>
       <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
         <div className="rounded-2xl border border-gold/35 bg-white/[.03] p-5"><p className="text-xs font-semibold uppercase tracking-[.2em] text-gold">{t("INTERESTED IN THIS PROPERTY?","इस प्रॉपर्टी में रुचि है?")}</p><p className="mt-2 text-2xl font-semibold">{inr(p.price)}</p><p className="mb-5 mt-1 text-sm text-neutral-400">{p.area} {unit(p.type)} · {p.location}</p><div className="space-y-3"><PropertyActions id={p.id}/><a className="btn block w-full text-center" href={wa(`I am interested in ${p.title} (${p.location}). Please share more details.`)}>{t("Enquire on WhatsApp","व्हाट्सऐप पर पूछें")} ↗</a><a href="#property-enquiry" className="block w-full rounded-xl border border-white/20 px-4 py-3 text-center text-sm font-semibold text-white hover:border-gold">{t("Request a callback","कॉल बैक का अनुरोध करें")}</a></div><p className="mt-4 text-xs leading-5 text-neutral-500">{t("Price and availability should be reconfirmed with our team before making any payment.","भुगतान से पहले कीमत और उपलब्धता हमारी टीम से दोबारा पक्का करें।")}</p></div>
-        <Lead hi={hi} property={p.title}/>
+        <Lead hi={hi} property={p.title} propertyId={p.id}/>
       </aside>
     </div>
     {related.length>0&&<section className="space-y-5 border-t border-white/10 pt-8"><div><p className="text-xs font-semibold uppercase tracking-[.22em] text-gold">{t("YOU MAY ALSO LIKE","आपके लिए अन्य विकल्प")}</p><h2 className="mt-2 text-2xl font-semibold">{t("Similar properties","इसी तरह की प्रॉपर्टीज़")}</h2></div><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{related.map(item=><Card key={item.id} p={item} hi={hi}/>)}</div></section>}
