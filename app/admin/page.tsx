@@ -4,14 +4,14 @@ import { db, Property, TYPES } from "@/lib/data";
 import { isMapsUrl } from "@/lib/maps";
 import ThemeSelector from "@/components/ThemeSelector";
 export default function Admin(){
-  const [ok,setOk]=useState(false),[rows,setRows]=useState<Property[]>([]),[leads,setLeads]=useState<any[]>([]),[edit,setEdit]=useState<Partial<Property>>({}),[msg,setMsg]=useState(""),[busy,setBusy]=useState(false);
+  const [ok,setOk]=useState(false),[rows,setRows]=useState<Property[]>([]),[leads,setLeads]=useState<any[]>([]),[profiles,setProfiles]=useState<any[]>([]),[documents,setDocuments]=useState<any[]>([]),[edit,setEdit]=useState<Partial<Property>>({}),[msg,setMsg]=useState(""),[busy,setBusy]=useState(false);
   async function load(){
     if(!db) return;
     const {data:{user}}=await db.auth.getUser(); if(!user) return setOk(false);
     const {data:admin}=await db.rpc("is_admin"); if(!admin) return setMsg("This account is not an admin.");
     setOk(true);
     setRows((await db.from("properties").select("*").order("created_at",{ascending:false})).data??[]);
-    setLeads((await db.from("leads").select("*").order("created_at",{ascending:false})).data??[]);
+    setLeads((await db.from("leads").select("*").order("created_at",{ascending:false})).data??[]);\n    setProfiles((await db.from("member_profiles").select("*").order("created_at",{ascending:false})).data??[]);\n    setDocuments((await db.from("property_documents").select("*").order("created_at",{ascending:false})).data??[]);
   }
   useEffect(()=>{load()},[]);
   if(!db) return <p className="wrap py-12">Add the Supabase variables to use the dashboard (see README).</p>;
@@ -39,7 +39,7 @@ export default function Admin(){
     }catch(x){setMsg(`Not saved: ${(x as Error).message}`)}
     setBusy(false);
   }
-  async function remove(id:string){
+  async function moderateProfile(user_id:string,role_status:"approved"|"rejected"){const {error}=await db!.from("member_profiles").update({role_status}).eq("user_id",user_id);setMsg(error?.message??"Partner application updated.");await load();}\n  async function moderateListing(id:string,listing_status:"approved"|"rejected"){const {error}=await db!.from("properties").update({listing_status}).eq("id",id);setMsg(error?.message??"Listing review updated.");await load();}\n  async function moderateDocument(id:string,verification_status:"approved"|"rejected",admin_note=""){const {error}=await db!.from("property_documents").update({verification_status,admin_note}).eq("id",id);setMsg(error?.message??"Document review updated.");await load();}\n  async function remove(id:string){
     if(!confirm("Delete this property?")) return;
     const {error}=await db!.from("properties").delete().eq("id",id); setMsg(error?.message??"Deleted."); load();
   }
@@ -55,7 +55,7 @@ export default function Admin(){
       <label><input name="is_demo" type="checkbox" defaultChecked={edit.is_demo}/> Demo listing</label>
       <button className="btn" disabled={busy}>Save property</button><button type="button" onClick={()=>setEdit({})}>Clear</button>
     </form>
-    {rows.map(p=><div key={p.id} className="flex gap-4 border-b border-gold/30 py-2"><span className="mr-auto">{p.title}{p.is_demo&&" (demo)"}</span><button onClick={()=>{setEdit(p);scrollTo(0,0)}}>Edit</button><button className="text-red-400" onClick={()=>remove(p.id)}>Delete</button></div>)}
+    <section className="my-10"><h2 className="mb-4 text-2xl">Partner applications</h2>{profiles.map(p=><div key={p.user_id} className="flex flex-wrap items-center gap-3 border-b border-gold/30 py-3"><span className="mr-auto">{p.full_name} · {p.role} · {p.phone} · {p.role_status}</span>{p.role_status!=="approved"&&<button onClick={()=>moderateProfile(p.user_id,"approved")}>Approve</button>}<button onClick={()=>moderateProfile(p.user_id,"rejected")}>Reject</button></div>)}{!profiles.length&&<p>No partner applications.</p>}</section>\n    <section className="my-10"><h2 className="mb-4 text-2xl">Listing verification</h2>{rows.filter(p=>(p as any).listing_status==="pending"||(p as any).listing_status==="rejected").map(p=><div key={p.id} className="flex flex-wrap items-center gap-3 border-b border-gold/30 py-3"><span className="mr-auto">{p.title} · {p.location} · {(p as any).listing_status}</span><button onClick={()=>moderateListing(p.id,"approved")}>Approve</button><button onClick={()=>moderateListing(p.id,"rejected")}>Reject</button></div>)}{!rows.some(p=>(p as any).listing_status==="pending")&&<p>No pending listings.</p>}</section>\n    <section className="my-10"><h2 className="mb-4 text-2xl">Document verification</h2>{documents.map(d=><div key={d.id} className="flex flex-wrap items-center gap-3 border-b border-gold/30 py-3"><span className="mr-auto">{d.file_name} · {d.document_type} · {d.verification_status}</span><button onClick={async()=>{const {data}=await db!.storage.from("listing-documents").createSignedUrl(d.file_path,60);if(data?.signedUrl)window.open(data.signedUrl,"_blank","noopener,noreferrer")}}>View file</button><button onClick={()=>moderateDocument(d.id,"approved")}>Approve</button><button onClick={()=>moderateDocument(d.id,"rejected")}>Reject</button></div>)}{!documents.length&&<p>No documents submitted.</p>}</section>\n    {rows.map(p=><div key={p.id} className="flex gap-4 border-b border-gold/30 py-2"><span className="mr-auto">{p.title}{p.is_demo&&" (demo)"}</span><button onClick={()=>{setEdit(p);scrollTo(0,0)}}>Edit</button><button className="text-red-400" onClick={()=>remove(p.id)}>Delete</button></div>)}
     <h2 className="mt-10 text-2xl">Leads</h2>{leads.map(l=><p key={l.id} className="border-b border-gold/30 py-2">{l.name}, <a href={`tel:${l.phone}`}>{l.phone}</a> {l.property} {l.message}</p>)}
   </div>;
 }
