@@ -3,6 +3,24 @@ import { useEffect, useState, FormEvent } from "react";
 import { db, Property, TYPES } from "@/lib/data";
 import { isMapsUrl } from "@/lib/maps";
 import ThemeSelector from "@/components/ThemeSelector";
+async function optimizePropertyImage(file: File): Promise<File> {
+  if (!file.type.startsWith("image/") || typeof createImageBitmap === "undefined") return file;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1920 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const context = canvas.getContext("2d");
+    if (!context) { bitmap.close(); return file; }
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", 0.82));
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\\.[^.]+$/, "") + ".webp", { type: "image/webp", lastModified: Date.now() });
+  } catch { return file; }
+}
+
 export default function Admin(){
   const [ok,setOk]=useState(false),[rows,setRows]=useState<Property[]>([]),[leads,setLeads]=useState<any[]>([]),[profiles,setProfiles]=useState<any[]>([]),[documents,setDocuments]=useState<any[]>([]),[edit,setEdit]=useState<Partial<Property>>({}),[msg,setMsg]=useState(""),[busy,setBusy]=useState(false);
   async function load(){
@@ -28,8 +46,10 @@ export default function Admin(){
       const images=String(f.get("images")).split("\n").map(s=>s.trim()).filter(Boolean);
       for(const file of f.getAll("files") as File[]){
         if(!file.size) continue;
-        const path=`${crypto.randomUUID()}.${file.name.split(".").pop()}`;
-        const {error}=await db!.storage.from("properties").upload(path,file); if(error) throw error;
+        const optimized = await optimizePropertyImage(file);
+        const extension = optimized.name.split(".").pop() || "webp";
+        const path = crypto.randomUUID() + "." + extension;
+        const {error}=await db!.storage.from("properties").upload(path,optimized,{contentType:optimized.type || file.type,cacheControl:"31536000",upsert:false}); if(error) throw error;
         images.push(db!.storage.from("properties").getPublicUrl(path).data.publicUrl);
       }
       const s=(k:string)=>String(f.get(k)??"").trim();
