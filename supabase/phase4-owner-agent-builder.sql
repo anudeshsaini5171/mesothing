@@ -16,7 +16,7 @@ create policy member_profiles_read_own on public.member_profiles for select to a
 drop policy if exists member_profiles_insert_own on public.member_profiles;
 create policy member_profiles_insert_own on public.member_profiles for insert to authenticated with check (user_id = (select auth.uid()) and role in ('owner','agent','builder') and role_status = 'pending');
 drop policy if exists member_profiles_update_own on public.member_profiles;
-create policy member_profiles_update_own on public.member_profiles for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()) and role_status = 'pending');
+create policy member_profiles_update_own on public.member_profiles for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 drop policy if exists member_profiles_admin_all on public.member_profiles;
 create policy member_profiles_admin_all on public.member_profiles for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
