@@ -5,28 +5,7 @@ import List from "@/components/List";
 import { Lead } from "@/components/Client";
 const PAGES:Record<string,[string,string,string?]>={properties:["Properties","संपत्तियाँ"],"residential-plots":["Residential Plots","आवासीय प्लॉट","plot"],"commercial-properties":["Commercial Properties","व्यावसायिक संपत्तियाँ","commercial"],townships:["Townships & Projects","टाउनशिप और प्रोजेक्ट","township"],about:["About Anudesh Saini","अनुदेश सैनी के बारे में"],"investment-guide":["Property Guide","प्रॉपर्टी गाइड"],contact:["Contact Us","संपर्क करें"]};
 type P={params:Promise<{page:string}>;searchParams:Promise<{q?:string}>};
-const PAGE_DESCRIPTIONS: Record<string, string> = {
-  properties: "Browse residential plots, commercial spaces, townships, flats and villas available in Jaipur, Rajasthan. Filter property options and contact meSothing.",
-  "residential-plots": "Explore residential plots in Jaipur, Rajasthan. Review location, plot area, asking price and project details with meSothing.",
-  "commercial-properties": "Explore commercial property opportunities in Jaipur, Rajasthan, with location, area and listing details from meSothing.",
-  townships: "Discover township and real estate projects in Jaipur, Rajasthan. Explore project information and connect with meSothing.",
-  about: "Meet Anudesh Saini, founder of meSothing, and learn about the Jaipur real estate brand and its approach to property discovery.",
-  "investment-guide": "Learn the basics of property buying in Rajasthan, including RERA, JDA approvals, land records and due diligence resources.",
-  contact: "Contact meSothing and Anudesh Saini for Jaipur property details, buyer enquiries and site-visit assistance.",
-};
-export async function generateMetadata({params}:P){
-  const {page}=await params;
-  const title=PAGES[page]?.[0];
-  if(!title) return {};
-  const description=PAGE_DESCRIPTIONS[page] || "Explore real estate information and property opportunities in Jaipur with meSothing.";
-  return {
-    title,
-    description,
-    alternates:{canonical:`/${page}`},
-    openGraph:{title:`${title} | meSothing`,description,url:`/${page}`,siteName:"meSothing",type:"website"},
-    twitter:{card:"summary",title:`${title} | meSothing`,description},
-  };
-}
+export async function generateMetadata({params}:P){const {page}=await params;return {title:PAGES[page]?.[0],alternates:{canonical:`/${page}`}};}
 export default async function Page({params,searchParams}:P){
   const {page}=await params; const meta=PAGES[page]; if(!meta) notFound();
   const {hi,t}=await getT(); const [en,h,type]=meta;

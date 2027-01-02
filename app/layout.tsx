@@ -11,7 +11,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 export const metadata={
   metadataBase:new URL(SITE_URL),
   applicationName:"meSothing",
-  alternates:{canonical:SITE_URL},
+  alternates:{canonical:"./"},
   title:{default:"meSothing | Jaipur Real Estate, Plots & Townships",template:"%s | meSothing"},
   description:"meSothing is a Jaipur real estate brand for residential plots, commercial properties, townships, flats and villas in Rajasthan.",
   keywords:["meSothing","meSothing Jaipur","meSothing real estate","Jaipur plots","Jaipur townships","Jaipur property"],
@@ -20,14 +20,12 @@ export const metadata={
     siteName:"meSothing",
     title:"meSothing | Jaipur Real Estate, Plots & Townships",
     description:"Explore residential plots, commercial properties, townships, flats and villas in Jaipur with meSothing.",
-    type:"website" as const,
-    images:[{url:"/new-logo.PNG",width:512,height:512,alt:"meSothing Jaipur real estate"}]
+    type:"website" as const
   },
   twitter:{
     card:"summary_large_image" as const,
     title:"meSothing | Jaipur Real Estate",
-    description:"Explore plots, townships and properties in Jaipur with meSothing.",
-    images:["/new-logo.PNG"]
+    description:"Explore plots, townships and properties in Jaipur with meSothing."
   }
 };
 export default async function Layout({children}:{children:React.ReactNode}){
