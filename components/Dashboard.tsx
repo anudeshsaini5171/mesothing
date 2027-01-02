@@ -35,7 +35,7 @@ export default function Dashboard() {
     router.refresh();
   }
 
-  const displayName = email ? email.split("@")[0].replace(/[._-]+/g, " ").replace(/\\b\\w/g, c => c.toUpperCase()).trim() : "Member";
+  const displayName = email ? email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()).trim() : "Member";
   if (loading) return <main className="dashboard-loading">Opening your personal space…</main>;
 
   return (
