@@ -37,7 +37,8 @@ export default async function Detail({params}:P){
     [t("Listing price","लिस्टिंग कीमत"),inr(p.price)],
     ...(p.rera?[[t("RERA registration","RERA पंजीकरण"),p.rera]]:[]),
   ];
-  return <article className="wrap rise space-y-8 py-8 sm:py-10">\n    <PropertyViewTracker propertyId={p.id}/>
+  return <article className="wrap rise space-y-8 py-8 sm:py-10">
+    <PropertyViewTracker propertyId={p.id}/>
     <div className="flex flex-wrap items-center justify-between gap-3 text-sm"><Link href="/properties" className="text-gold hover:underline">← {t("Back to properties","प्रॉपर्टीज़ पर वापस जाएँ")}</Link><p className="text-neutral-400">{t("meSothing · Property details","meSothing · प्रॉपर्टी विवरण")}</p></div>
     {p.is_demo&&<p className="rounded-lg border border-gold/40 bg-gold/10 p-3 text-sm font-semibold text-gold">{t("DEMO LISTING — This is sample information, not a real property offer.","डेमो लिस्टिंग — यह नमूना जानकारी है, वास्तविक प्रॉपर्टी ऑफ़र नहीं।")}</p>}
     <header className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
