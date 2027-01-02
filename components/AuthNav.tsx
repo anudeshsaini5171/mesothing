@@ -41,6 +41,7 @@ export default function AuthNav() {
   if (!email) return <Link href="/login" className="rounded-full border border-gold/50 px-4 py-2 text-gold hover:bg-gold hover:text-ink">Sign In</Link>;
   return <div className="flex items-center gap-2">
     <Link href="/dashboard" className="rounded-full border border-gold/50 px-4 py-2 text-gold hover:bg-gold hover:text-ink">My Account</Link>
+    <Link href="/partner" className="rounded-full border border-gold/50 px-4 py-2 text-gold hover:bg-gold hover:text-ink">Partner</Link>
     <button type="button" onClick={signOut} disabled={busy} className="rounded-full border border-white/20 px-3 py-2 text-xs text-neutral-300 hover:border-gold hover:text-gold disabled:opacity-50">{busy ? "Signing out…" : "Sign Out"}</button>
   </div>;
 }
