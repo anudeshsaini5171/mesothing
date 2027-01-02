@@ -146,3 +146,18 @@ using (bucket_id = 'listing-documents' and ((storage.foldername(name))[1] = (sel
 drop policy if exists admin_update_leads on public.leads;
 create policy admin_update_leads on public.leads for update to authenticated
 using (public.is_admin()) with check (public.is_admin());
+
+-- Only approved partners who own the selected property may upload documents.
+drop policy if exists listing_documents_upload_own on storage.objects;
+create policy listing_documents_upload_own on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'listing-documents'
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+  and exists (
+    select 1 from public.properties p
+    join public.member_profiles m on m.user_id = p.owner_id
+    where p.id = (storage.foldername(name))[2]
+      and p.owner_id = (select auth.uid())
+      and m.role_status = 'approved'
+  )
+);
