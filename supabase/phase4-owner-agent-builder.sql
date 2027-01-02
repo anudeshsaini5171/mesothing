@@ -140,3 +140,9 @@ using (bucket_id = 'listing-documents' and ((storage.foldername(name))[1] = (sel
 drop policy if exists listing_documents_delete_own on storage.objects;
 create policy listing_documents_delete_own on storage.objects for delete to authenticated
 using (bucket_id = 'listing-documents' and ((storage.foldername(name))[1] = (select auth.uid())::text or public.is_admin()));
+
+
+-- Admins can assign and manage partner enquiries.
+drop policy if exists admin_update_leads on public.leads;
+create policy admin_update_leads on public.leads for update to authenticated
+using (public.is_admin()) with check (public.is_admin());
