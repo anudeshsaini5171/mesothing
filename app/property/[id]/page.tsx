@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getT } from "@/lib/i18n";
 import { getProperties, inr, unit, wa } from "@/lib/data";
 import ProjectLocation from "@/components/ProjectLocation";
+import PropertyActions from "@/components/PropertyActions";
 import { Lead } from "@/components/Client";
 type P={params:Promise<{id:string}>};
 const find=async(p:P["params"])=>{const {id}=await p;return (await getProperties()).find(x=>x.id===id);};
@@ -45,5 +46,5 @@ export default async function Detail({params}:P){
     {yt?<iframe title="Property video" allowFullScreen className="aspect-video w-full" src={`https://www.youtube-nocookie.com/embed/${yt}`}/>:p.video_url&&<video controls className="w-full" src={p.video_url}/>}
     <p>{(hi&&p.description_hi)||p.description}</p>{p.rera&&<p>RERA: {p.rera}</p>}
     <ProjectLocation address={p.address||p.location} mapUrl={p.map_url} hi={hi}/></div>
-    <aside className="space-y-4"><a className="btn w-full text-center" href={wa(`I am interested in ${p.title} (${p.location})`)}>{t("Ask on WhatsApp","व्हाट्सऐप पर पूछें")}</a><Lead hi={hi} property={p.title}/></aside></article>;
+    <aside className="space-y-4"><PropertyActions id={p.id}/><a className="btn w-full text-center" href={wa(`I am interested in ${p.title} (${p.location})`)}>{t("Ask on WhatsApp","व्हाट्सऐप पर पूछें")}</a><Lead hi={hi} property={p.title}/></aside></article>;
 }
