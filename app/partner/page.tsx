@@ -26,11 +26,10 @@ export default function PartnerDashboard(){
   if(own.error){setMessage(own.error.message);return;}
   const ids=(own.data??[]).map(x=>x.id);
   setListings((own.data??[]) as Listing[]);
-  if(!ids.length){setLeads([]);setDocs([]);setViews([]);return;}
   const [l,d,v]=await Promise.all([
    db.from("leads").select("id,name,phone,message,property,lead_status,created_at").eq("assigned_to",uid).order("created_at",{ascending:false}),
    db.from("property_documents").select("*").eq("owner_id",uid).order("created_at",{ascending:false}),
-   db.from("property_views").select("property_id").in("property_id",ids)
+   ids.length?db.from("property_views").select("property_id").in("property_id",ids):Promise.resolve({data:[],error:null})
   ]);
   if(l.error)setMessage(l.error.message);else setLeads((l.data??[]) as Lead[]);
   if(d.error)setMessage(d.error.message);else setDocs((d.data??[]) as Doc[]);
