@@ -57,7 +57,7 @@ export default function PartnerDashboard(){
    ?await db.from("member_profiles").update({full_name:payload.full_name,phone:payload.phone,company_name:payload.company_name}).eq("user_id",userId)
    :await db.from("member_profiles").insert(payload);
   setBusy(false);if(result.error){setMessage(result.error.message);return;}
-  setRoleStatus("pending");setMessage("Application submitted. Admin approval is required before posting properties."); 
+  setMessage(roleStatus==="rejected"?"Your application remains rejected. Please contact the admin team.":"Contact details updated. Your application is awaiting admin approval."); 
  }
  async function postProperty(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(!db)return;const form=e.currentTarget;setBusy(true);setMessage("");
@@ -95,14 +95,14 @@ export default function PartnerDashboard(){
  if(!role||roleStatus!=="approved")return <main className="partner-page"><section className="partner-onboard">
   <Link href="/" className="partner-brand">meSothing<span>.</span></Link><p className="partner-kicker">PARTNER REGISTRATION</p>
   <h1>{role?"Your partner application":"Join as a property partner."}</h1>
-  {roleStatus==="pending"&&role?<><p>Your account type is <b>{role}</b>. Your application is waiting for admin verification. Property posting will unlock after approval.</p><span className="partner-status pending">Approval pending</span></>:roleStatus==="rejected"?<p>Your partner application was not approved. Contact the admin team for clarification.</p>:<p>Choose the account type that matches how you work.</p>}
+  {roleStatus==="pending"&&role?<><p>Your account type is <b>{role}</b>. Your application is waiting for admin verification. Property posting will unlock after approval.</p><span className="partner-status pending">Approval pending</span></>:roleStatus==="rejected"?<p>Your partner application was not approved. Please contact the admin team for clarification and resubmission.</p>:<p>Choose the account type that matches how you work.</p>}
   <form onSubmit={saveProfile} className="partner-form">
    <label>Account type<select required value={role??""} onChange={e=>setRole(e.target.value as Role)} disabled={!!role&&roleStatus==="pending"}><option value="">Select your role</option><option value="owner">Property Owner</option><option value="agent">Real Estate Agent</option><option value="builder">Builder / Developer</option></select></label>
    <label>Full name<input required value={profileName} onChange={e=>setProfileName(e.target.value)}/></label>
    <label>Mobile number<input required value={phone} onChange={e=>setPhone(e.target.value)} inputMode="tel"/></label>
    <label>Company / Agency (optional)<input value={company} onChange={e=>setCompany(e.target.value)}/></label>
    <p className="partner-muted">Signed in as {email}</p>
-   {(!role||roleStatus==="rejected")&&<button disabled={busy||!role}>{busy?"Submitting…":"Submit for admin approval"}</button>}
+   {!role&&<button disabled={busy||!role}>{busy?"Submitting…":"Submit for admin approval"}</button>}
    {roleStatus==="pending"&&role&&<button disabled={busy}>{busy?"Saving…":"Update contact details"}</button>}
    {message&&<p role="status">{message}</p>}
   </form></section></main>;
