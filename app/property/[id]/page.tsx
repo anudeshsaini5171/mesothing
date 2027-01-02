@@ -29,7 +29,7 @@ export default async function Detail({params}:P){
   const {hi,t}=await getT();
   const title=(hi&&p.title_hi)||p.title;
   const description=(hi&&p.description_hi)||p.description;
-  const yt=p.video_url?.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/)?.[1];
+  const yt=p.video_url?.match(/(?:youtu\\.be\\/|[?&]v=)([\\w-]{11})/)?.[1];
   const facts=[
     [t("Property type","प्रॉपर्टी का प्रकार"),p.type.charAt(0).toUpperCase()+p.type.slice(1)],
     [t("Location","लोकेशन"),p.location],
@@ -37,7 +37,31 @@ export default async function Detail({params}:P){
     [t("Listing price","लिस्टिंग कीमत"),inr(p.price)],
     ...(p.rera?[[t("RERA registration","RERA पंजीकरण"),p.rera]]:[]),
   ];
+  const propertyStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "Offer",
+    "name": title,
+    "description": description.slice(0, 500),
+    "url": `https://mesothing.vercel.app/property/${p.id}`,
+    "price": p.price,
+    "priceCurrency": "INR",
+    "itemOffered": {
+      "@type": p.type === "flat" || p.type === "villa" ? "Residence" : "Place",
+      "name": title,
+      "description": description.slice(0, 500),
+      "address": {
+        "@type": "PostalAddress",
+        ...(p.address ? { "streetAddress": p.address } : {}),
+        "addressLocality": p.location || "Jaipur",
+        "addressRegion": "Rajasthan",
+        "addressCountry": "IN"
+      },
+      "floorSize": p.area > 0 ? { "@type": "QuantitativeValue", "value": p.area, "unitText": unit(p.type) } : undefined
+    },
+    "seller": { "@type": "RealEstateAgent", "name": "meSothing", "url": "https://mesothing.vercel.app" }
+  };
   return <article className="wrap rise space-y-8 py-8 sm:py-10">
+    {!p.is_demo&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(propertyStructuredData).replace(/</g,"\\\\u003c")}}/>}
     <PropertyViewTracker propertyId={p.id}/>
     <div className="flex flex-wrap items-center justify-between gap-3 text-sm"><Link href="/properties" className="text-gold hover:underline">← {t("Back to properties","प्रॉपर्टीज़ पर वापस जाएँ")}</Link><p className="text-neutral-400">{t("meSothing · Property details","meSothing · प्रॉपर्टी विवरण")}</p></div>
     {p.is_demo&&<p className="rounded-lg border border-gold/40 bg-gold/10 p-3 text-sm font-semibold text-gold">{t("DEMO LISTING — This is sample information, not a real property offer.","डेमो लिस्टिंग — यह नमूना जानकारी है, वास्तविक प्रॉपर्टी ऑफ़र नहीं।")}</p>}
