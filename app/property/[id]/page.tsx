@@ -7,18 +7,37 @@ import PropertyActions from "@/components/PropertyActions";
 import PropertyGallery from "@/components/PropertyGallery";
 import { Card } from "@/components/List";
 import { Lead } from "@/components/Client";
+import { SITE_URL } from "@/lib/site";
 type P={params:Promise<{id:string}>};
 const find=async(p:P["params"])=>{const {id}=await p;return (await getProperties()).find(x=>x.id===id);};
 export async function generateMetadata({ params }: P) {
   const p = await find(params);
-  if (!p) return {};
-  const description = p.description.slice(0, 155);
+  if (!p) return { robots: { index: false, follow: false } };
+  const description = (p.description || `Explore ${p.title} in ${p.location}, Jaipur. Contact meSothing for verified property details and a site visit.`).replace(/\\s+/g, " ").slice(0, 160);
+  const images = (p.images || []).filter(Boolean).slice(0, 4).map((image) => ({
+    url: image.startsWith("http") ? image : new URL(image.startsWith("/") ? image : `/${image}`, SITE_URL).toString(),
+    alt: p.title,
+  }));
   return {
-    title: `${p.title} | Property in Jaipur`,
+    title: `${p.title} in ${p.location}`,
     description,
-    alternates: { canonical: `/property/${p.id}` },
+    alternates: { canonical: `/property/${encodeURIComponent(p.id)}` },
+    robots: p.is_demo ? { index: false, follow: false } : { index: true, follow: true },
     keywords: [p.title,p.location,"Property in Jaipur","Residential Plots in Jaipur","Real Estate Investment in Jaipur"],
-    openGraph: { title: `${p.title} | meSothing`,description,url:`/property/${p.id}`,siteName:"meSothing",type:"website",images:p.images.slice(0,1) },
+    openGraph: {
+      title: `${p.title} in ${p.location} | meSothing`,
+      description,
+      url: `/property/${encodeURIComponent(p.id)}`,
+      siteName: "meSothing",
+      type: "website",
+      images: images.length ? images : [{ url: "/new-logo.PNG", alt: "meSothing Jaipur real estate" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${p.title} in ${p.location} | meSothing`,
+      description,
+      images: images.length ? images.map((image) => image.url) : ["/new-logo.PNG"],
+    },
   };
 }
 export default async function Detail({params}:P){
@@ -36,7 +55,51 @@ export default async function Detail({params}:P){
     [t("Listing price","लिस्टिंग कीमत"),inr(p.price)],
     ...(p.rera?[[t("RERA registration","RERA पंजीकरण"),p.rera]]:[]),
   ];
-  return <article className="wrap rise space-y-8 py-8 sm:py-10">
+  const canonicalUrl = `${SITE_URL}/property/${encodeURIComponent(p.id)}`;
+  const propertyImages = (p.images || []).filter(Boolean).map((image) =>
+    image.startsWith("http") ? image : new URL(image.startsWith("/") ? image : `/${image}`, SITE_URL).toString()
+  );
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": canonicalUrl + "#webpage",
+        url: canonicalUrl,
+        name: `${p.title} in ${p.location} | meSothing`,
+        description: p.description,
+        inLanguage: ["en", "hi"],
+        mainEntity: {
+          "@type": "Offer",
+          price: p.price,
+          priceCurrency: "INR",
+          itemOffered: {
+            "@type": "Place",
+            name: p.title,
+            description: p.description,
+            ...(propertyImages.length ? { image: propertyImages } : {}),
+            address: {
+              "@type": "PostalAddress",
+              ...(p.address ? { streetAddress: p.address } : {}),
+              addressLocality: p.location,
+              addressRegion: "Rajasthan",
+              addressCountry: "IN",
+            },
+          },
+          seller: { "@type": "RealEstateAgent", name: "meSothing", url: SITE_URL },
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Properties", item: SITE_URL + "/properties" },
+          { "@type": "ListItem", position: 3, name: p.title, item: canonicalUrl },
+        ],
+      },
+    ],
+  };
+  return <article className="wrap rise space-y-8 py-8 sm:py-10">\n    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\\\u003c") }} />
     <div className="flex flex-wrap items-center justify-between gap-3 text-sm"><Link href="/properties" className="text-gold hover:underline">← {t("Back to properties","प्रॉपर्टीज़ पर वापस जाएँ")}</Link><p className="text-neutral-400">{t("meSothing · Property details","meSothing · प्रॉपर्टी विवरण")}</p></div>
     {p.is_demo&&<p className="rounded-lg border border-gold/40 bg-gold/10 p-3 text-sm font-semibold text-gold">{t("DEMO LISTING — This is sample information, not a real property offer.","डेमो लिस्टिंग — यह नमूना जानकारी है, वास्तविक प्रॉपर्टी ऑफ़र नहीं।")}</p>}
     <header className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
