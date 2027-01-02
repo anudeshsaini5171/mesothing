@@ -119,8 +119,9 @@ export default function PartnerDashboard() {
 
   const totalViews=views.reduce((s,v)=>s+v.count,0);
   const statusLabel=(s:string)=>s==="approved"?"Approved":s==="rejected"?"Needs changes":s==="pending"?"Under review":"Draft";
+  async function signOut(){if(!db)return;await db.auth.signOut();window.location.href="/";}
   return <main className="partner-page"><div className="partner-wrap">
-    <header className="partner-header"><Link href="/" className="partner-brand">meSothing<span>.</span></Link><div className="partner-header-right"><span className="partner-role">{role.toUpperCase()} WORKSPACE</span><ThemeSelector compact/><button className="partner-logout" onClick={async()=>{await db.auth.signOut();window.location.href="/";}}>Sign out</button></div></header>
+    <header className="partner-header"><Link href="/" className="partner-brand">meSothing<span>.</span></Link><div className="partner-header-right"><span className="partner-role">{role.toUpperCase()} WORKSPACE</span><ThemeSelector compact/><button className="partner-logout" onClick={signOut}>Sign out</button></div></header>
     <section className="partner-welcome"><div><p className="partner-kicker">PARTNER CONTROL CENTRE</p><h1>Welcome, {profileName||role}.</h1><p>Manage listings, documents, enquiries and property performance in one place.</p></div><span className="partner-role-pill">{role}</span></section>
     <nav className="partner-tabs" aria-label="Partner dashboard sections">{tabs.map(t=><button key={t} className={tab===t?"active":""} onClick={()=>setTab(t)}>{t}</button>)}</nav>
     {message&&<p className="partner-message" role="status">{message}</p>}
