@@ -4,7 +4,7 @@ import { db } from "@/lib/data";
 export function Lang({hi}:{hi:boolean}){
   return <button className="text-gold" onClick={()=>{document.cookie=`lang=${hi?"en":"hi"};path=/;max-age=31536000`;location.reload()}}>{hi?"English":"हिंदी"}</button>;
 }
-export function Lead({hi,property=""}:{hi:boolean;property?:string}){
+export function Lead({hi,property="",propertyId=""}:{hi:boolean;property?:string;propertyId?:string}){
   const [msg,setMsg]=useState(""),[busy,setBusy]=useState(false);
   const t=(e:string,h:string)=>hi?h:e;
   async function send(e:FormEvent<HTMLFormElement>){
@@ -18,7 +18,7 @@ export function Lead({hi,property=""}:{hi:boolean;property?:string}){
     const budget=String(fd.get("budget")||"");
     const note=String(fd.get("message")||"");
     const message=[requirement&&`Requirement: ${requirement}`,budget&&`Budget: ${budget}`,note].filter(Boolean).join("\n");
-    const {error}=await db.from("leads").insert({name,phone,message,property});
+    const {error}=await db.from("leads").insert({name,phone,message,property,property_id:propertyId||null});
     setBusy(false);
     if(error) return setMsg(t("Could not send. Please try again or contact us on WhatsApp.","भेजा नहीं जा सका। दोबारा कोशिश करें या व्हाट्सऐप पर संपर्क करें।"));
     form.reset(); setMsg(t("Thank you! Your enquiry has been received.","धन्यवाद! आपकी पूछताछ हमें मिल गई है।"));
